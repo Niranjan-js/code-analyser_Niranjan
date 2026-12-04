@@ -1,0 +1,3 @@
+# Avoid doing eval(user_input) in production!
+def safe_add(a: int, b: int) -> int:
+    return a + b

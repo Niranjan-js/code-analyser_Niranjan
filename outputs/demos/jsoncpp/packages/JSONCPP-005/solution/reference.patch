@@ -1,0 +1,112 @@
+diff --git a/include/json/json.h b/include/json/json.h
+index 5c776a1..0b84c6d 100644
+--- a/include/json/json.h
++++ b/include/json/json.h
+@@ -11,5 +11,6 @@
+ #include "reader.h"
+ #include "value.h"
+ #include "writer.h"
++#include "validator.h"
+ 
+ #endif // JSON_JSON_H_INCLUDED
+diff --git a/include/json/validator.h b/include/json/validator.h
+new file mode 100644
+index 0000000..f8693cc
+--- /dev/null
++++ b/include/json/validator.h
+@@ -0,0 +1,27 @@
++#ifndef JSON_VALIDATOR_H_INCLUDED
++#define JSON_VALIDATOR_H_INCLUDED
++
++#if !defined(JSON_IS_AMALGAMATION)
++#include "value.h"
++#endif
++#include <vector>
++
++namespace Json {
++
++struct JSON_API SchemaFieldRule {
++  String name;
++  ValueType expectedType;
++  bool required;
++};
++
++class JSON_API JsonShapeValidator {
++public:
++  static std::vector<String> validate(
++      const Value& doc,
++      const std::vector<SchemaFieldRule>& rules,
++      bool strictUnknownKeys = false);
++};
++
++} // namespace Json
++
++#endif // JSON_VALIDATOR_H_INCLUDED
+diff --git a/src/lib_json/CMakeLists.txt b/src/lib_json/CMakeLists.txt
+index 1526353..bff11d6 100644
+--- a/src/lib_json/CMakeLists.txt
++++ b/src/lib_json/CMakeLists.txt
+@@ -36,6 +36,7 @@ set(PUBLIC_HEADERS
+     ${JSONCPP_INCLUDE_DIR}/json/version.h
+     ${JSONCPP_INCLUDE_DIR}/json/writer.h
+     ${JSONCPP_INCLUDE_DIR}/json/assertions.h
++    ${JSONCPP_INCLUDE_DIR}/json/validator.h
+ )
+ 
+ source_group("Public API" FILES ${PUBLIC_HEADERS})
+@@ -46,6 +47,7 @@ set(JSONCPP_SOURCES
+     json_valueiterator.inl
+     json_value.cpp
+     json_writer.cpp
++    json_validator.cpp
+ )
+ 
+ # Install instructions for this target
+diff --git a/src/lib_json/json_validator.cpp b/src/lib_json/json_validator.cpp
+new file mode 100644
+index 0000000..9f02f92
+--- /dev/null
++++ b/src/lib_json/json_validator.cpp
+@@ -0,0 +1,42 @@
++#include <json/validator.h>
++#include <set>
++
++namespace Json {
++
++std::vector<String> JsonShapeValidator::validate(
++    const Value& doc,
++    const std::vector<SchemaFieldRule>& rules,
++    bool strictUnknownKeys) {
++  std::vector<String> errors;
++  if (!doc.isObject()) {
++    errors.push_back("Root value must be a JSON object");
++    return errors;
++  }
++  std::set<String> declared;
++  for (const SchemaFieldRule& rule : rules) {
++    declared.insert(rule.name);
++    if (!doc.isMember(rule.name)) {
++      if (rule.required) {
++        errors.push_back("Missing required key: " + rule.name);
++      }
++      continue;
++    }
++    const Value& val = doc[rule.name];
++    if (val.type() != rule.expectedType) {
++      bool numericCompat = (rule.expectedType == realValue && (val.isInt() || val.isUInt()));
++      if (!numericCompat) {
++        errors.push_back("Type mismatch for key: " + rule.name);
++      }
++    }
++  }
++  if (strictUnknownKeys) {
++    for (const String& key : doc.getMemberNames()) {
++      if (declared.find(key) == declared.end()) {
++        errors.push_back("Unknown key in strict mode: " + key);
++      }
++    }
++  }
++  return errors;
++}
++
++} // namespace Json

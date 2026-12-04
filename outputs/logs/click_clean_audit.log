@@ -1,0 +1,48 @@
+2026-12-03 19:08:45,050 [INFO] [CleanAudit] Step 1: Cloning Click baseline from C:\Users\Niranjan\Downloads\niran code evaluater\NIRAN-TASKFORGE-AI\workspace\click -> C:\Users\Niranjan\AppData\Local\Temp\taskforge_clean_audit_dwt5dbvk\click_clean
+2026-12-03 19:08:52,779 [INFO] [CleanAudit] Step 2: Verified SHA=cf19179e8e2fd54c601378cec9e0d21bb12b6fb1 clean=True
+2026-12-03 19:10:43,670 [INFO] [CleanAudit] Step 3: Upstream pytest PASS (rc=0, passed=2350, skipped=108, xfailed=1)
+2026-12-03 19:10:44,616 [INFO] [HarborRunner] CLICK-001 schema_valid=True lint_findings=0
+2026-12-03 19:10:44,801 [INFO] [HarborRunner] CLICK-002 schema_valid=True lint_findings=0
+2026-12-03 19:10:44,968 [INFO] [HarborRunner] CLICK-003 schema_valid=True lint_findings=0
+2026-12-03 19:10:45,141 [INFO] [HarborRunner] CLICK-004 schema_valid=True lint_findings=0
+2026-12-03 19:10:45,322 [INFO] [HarborRunner] CLICK-005 schema_valid=True lint_findings=0
+2026-12-03 19:10:47,849 [INFO] [NoveltyChecker] CLICK-001 — NOVEL (confidence=1.00)
+2026-12-03 19:10:58,401 [INFO] [RegressionRunner] CLICK-001 — NOP_VERIFIED=True, ORACLE_VERIFIED=True (feature tests passed=4)
+2026-12-03 19:11:04,130 [INFO] [MutationTester] CLICK-001 M01 (return_none @ line 57): KILLED by test_click_001_feature.py::test_precedence_profile_inactive_and_singleton
+2026-12-03 19:11:06,351 [INFO] [MutationTester] CLICK-001 M02 (return_none @ line 30): KILLED by test_click_001_feature.py::test_precedence_profile_cli_override_and_ctx_meta
+2026-12-03 19:11:08,877 [INFO] [MutationTester] CLICK-001 M03 (return_none @ line 37): KILLED by test_click_001_feature.py::test_precedence_profile_inactive_and_singleton
+2026-12-03 19:11:11,721 [INFO] [MutationTester] CLICK-001 M04 (return_none @ line 36): KILLED by test_click_001_feature.py::test_precedence_profile_cli_override_and_ctx_meta
+2026-12-03 19:11:16,502 [INFO] [MutationTester] CLICK-001 M05 (return_none @ line 43): KILLED by test_click_001_feature.py::test_precedence_profile_cli_override_and_ctx_meta
+2026-12-03 19:11:17,666 [INFO] [CleanAudit] CLICK-001 -> novel=True nop=True oracle=True (4 feature + 40 p2p) mut=5/5 schema=True
+2026-12-03 19:11:20,988 [INFO] [NoveltyChecker] CLICK-002 — NOVEL (confidence=1.00)
+2026-12-03 19:11:35,368 [INFO] [RegressionRunner] CLICK-002 — NOP_VERIFIED=True, ORACLE_VERIFIED=True (feature tests passed=3)
+2026-12-03 19:11:42,672 [INFO] [MutationTester] CLICK-002 M01 (return_none @ line 17): KILLED by test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse
+2026-12-03 19:11:45,351 [INFO] [MutationTester] CLICK-002 M02 (return_none @ line 93): KILLED by test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse
+2026-12-03 19:11:47,927 [INFO] [MutationTester] CLICK-002 M03 (return_none @ line 106): KILLED by test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse
+2026-12-03 19:11:50,039 [INFO] [MutationTester] CLICK-002 M04 (return_none @ line 45): KILLED by test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse
+2026-12-03 19:11:52,260 [INFO] [MutationTester] CLICK-002 M05 (negate_bool @ line 70): KILLED by test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse
+2026-12-03 19:11:54,213 [INFO] [MutationTester] CLICK-002 M06 (return_none @ line 73): KILLED by test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse
+2026-12-03 19:11:56,651 [INFO] [MutationTester] CLICK-002 M07 (return_none @ line 79): KILLED by test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse
+2026-12-03 19:11:59,544 [INFO] [MutationTester] CLICK-002 M08 (return_none @ line 91): KILLED by test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse
+2026-12-03 19:12:00,648 [INFO] [CleanAudit] CLICK-002 -> novel=True nop=True oracle=True (3 feature + 40 p2p) mut=8/8 schema=True
+2026-12-03 19:12:02,275 [INFO] [NoveltyChecker] CLICK-003 — NOVEL (confidence=1.00)
+2026-12-03 19:12:11,523 [INFO] [RegressionRunner] CLICK-003 — NOP_VERIFIED=True, ORACLE_VERIFIED=True (feature tests passed=3)
+2026-12-03 19:12:18,021 [INFO] [MutationTester] CLICK-003 M01 (return_none @ line 39): KILLED by test_click_003_feature.py::test_invocation_record_serialization_and_validation
+2026-12-03 19:12:20,205 [INFO] [MutationTester] CLICK-003 M02 (invert_not_in @ line 32): KILLED by test_click_003_feature.py::test_invocation_record_sources_cli_env_default
+2026-12-03 19:12:22,959 [INFO] [MutationTester] CLICK-003 M03 (suppress_raise @ line 33): KILLED by test_click_003_feature.py::test_invocation_record_serialization_and_validation
+2026-12-03 19:12:23,746 [INFO] [CleanAudit] CLICK-003 -> novel=True nop=True oracle=True (3 feature + 40 p2p) mut=3/3 schema=True
+2026-12-03 19:12:25,368 [INFO] [NoveltyChecker] CLICK-004 — NOVEL (confidence=1.00)
+2026-12-03 19:12:35,311 [INFO] [RegressionRunner] CLICK-004 — NOP_VERIFIED=True, ORACLE_VERIFIED=True (feature tests passed=4)
+2026-12-03 19:12:41,596 [INFO] [MutationTester] CLICK-004 M01 (return_none @ line 11): KILLED by test_click_004_feature.py::test_option_normalizer_before_type_conversion
+2026-12-03 19:12:44,317 [INFO] [MutationTester] CLICK-004 M02 (return_none @ line 16): KILLED by test_click_004_feature.py::test_option_normalizer_before_type_conversion
+2026-12-03 19:12:46,992 [INFO] [MutationTester] CLICK-004 M03 (return_none @ line 21): KILLED by test_click_004_feature.py::test_normalizer_with_multiple_and_nargs
+2026-12-03 19:12:49,949 [INFO] [MutationTester] CLICK-004 M04 (return_none @ line 31): KILLED by test_click_004_feature.py::test_argument_normalizer_and_slugify
+2026-12-03 19:12:53,657 [INFO] [MutationTester] CLICK-004 M05 (return_none @ line 43): KILLED by test_click_004_feature.py::test_option_normalizer_before_type_conversion
+2026-12-03 19:12:56,644 [INFO] [MutationTester] CLICK-004 M06 (return_none @ line 41): KILLED by test_click_004_feature.py::test_option_normalizer_before_type_conversion
+2026-12-03 19:12:57,743 [INFO] [CleanAudit] CLICK-004 -> novel=True nop=True oracle=True (4 feature + 40 p2p) mut=6/6 schema=True
+2026-12-03 19:12:59,446 [INFO] [NoveltyChecker] CLICK-005 — NOVEL (confidence=1.00)
+2026-12-03 19:13:09,566 [INFO] [RegressionRunner] CLICK-005 — NOP_VERIFIED=True, ORACLE_VERIFIED=True (feature tests passed=4)
+2026-12-03 19:13:16,256 [INFO] [MutationTester] CLICK-005 M01 (return_none @ line 17): KILLED by test_click_005_feature.py::test_command_hooks_isolated_between_commands
+2026-12-03 19:13:18,694 [INFO] [MutationTester] CLICK-005 M02 (return_none @ line 23): KILLED by test_click_005_feature.py::test_command_hooks_isolated_between_commands
+2026-12-03 19:13:21,120 [INFO] [MutationTester] CLICK-005 M03 (return_none @ line 27): KILLED by test_click_005_feature.py::test_command_hooks_isolated_between_commands
+2026-12-03 19:13:22,064 [INFO] [CleanAudit] CLICK-005 -> novel=True nop=True oracle=True (4 feature + 40 p2p) mut=3/3 schema=True

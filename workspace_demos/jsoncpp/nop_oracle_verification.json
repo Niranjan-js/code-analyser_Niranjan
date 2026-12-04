@@ -1,0 +1,42 @@
+{
+  "JSONCPP-001": {
+    "nop_verified": true,
+    "nop_failed_count": 1,
+    "nop_error_count": 0,
+    "oracle_verified": true,
+    "oracle_passed_count": 2,
+    "oracle_failed_count": 0
+  },
+  "JSONCPP-002": {
+    "nop_verified": true,
+    "nop_failed_count": 1,
+    "nop_error_count": 0,
+    "oracle_verified": true,
+    "oracle_passed_count": 2,
+    "oracle_failed_count": 0
+  },
+  "JSONCPP-003": {
+    "nop_verified": true,
+    "nop_failed_count": 1,
+    "nop_error_count": 0,
+    "oracle_verified": true,
+    "oracle_passed_count": 2,
+    "oracle_failed_count": 0
+  },
+  "JSONCPP-004": {
+    "nop_verified": true,
+    "nop_failed_count": 1,
+    "nop_error_count": 0,
+    "oracle_verified": true,
+    "oracle_passed_count": 2,
+    "oracle_failed_count": 0
+  },
+  "JSONCPP-005": {
+    "nop_verified": true,
+    "nop_failed_count": 1,
+    "nop_error_count": 0,
+    "oracle_verified": true,
+    "oracle_passed_count": 2,
+    "oracle_failed_count": 0
+  }
+}

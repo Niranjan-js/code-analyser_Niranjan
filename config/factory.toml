@@ -1,0 +1,45 @@
+# NIRAN TASKFORGE AI — Factory Configuration
+
+[factory]
+name = "NIRAN TASKFORGE AI — Architecture Intelligence Edition"
+version = "2.0.0"
+default_repo = "click"
+default_tag = "8.5.1"
+required_task_count = 5
+
+[repositories.click]
+url = "https://github.com/pallets/click.git"
+language = "python"
+test_framework = "pytest"
+default_tag = "8.5.1"
+supported = true
+task_generation_supported = true
+
+[repositories.zod]
+url = "https://github.com/colinhacks/zod.git"
+language = "typescript"
+test_framework = "vitest"
+default_tag = "v3.24.2"
+supported = true
+task_generation_supported = true
+
+[repositories.jsoncpp]
+url = "https://github.com/open-source-parsers/jsoncpp.git"
+language = "cpp"
+test_framework = "ctest"
+default_tag = "1.9.6"
+supported = true
+task_generation_supported = true
+
+[validation]
+nop_expected_reward = 0.0
+oracle_expected_reward = 1.0
+min_mutation_score = 0.7
+max_regression_tests_in_manifest = 50
+
+[harbor]
+schema_version = "1.4"
+python_version = "3.12"
+verifier_timeout_sec = 600.0
+agent_timeout_sec = 900.0
+build_timeout_sec = 600.0

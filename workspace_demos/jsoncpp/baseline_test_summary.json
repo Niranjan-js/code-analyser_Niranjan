@@ -1,0 +1,31 @@
+{
+  "returncode": 0,
+  "framework": "ctest",
+  "passed": 3,
+  "failed": 0,
+  "skipped": 0,
+  "errors": 0,
+  "total_tests": 3,
+  "elapsed_seconds": 195.26,
+  "tests": [
+    {
+      "id": 1,
+      "name": "jsoncpp_readerwriter",
+      "status": "Passed",
+      "seconds": 101.28
+    },
+    {
+      "id": 2,
+      "name": "jsoncpp_readerwriter_json_checker",
+      "status": "Passed",
+      "seconds": 93.8
+    },
+    {
+      "id": 3,
+      "name": "jsoncpp_test",
+      "status": "Passed",
+      "seconds": 0.09
+    }
+  ],
+  "output_tail": "Test project C:/Users/Niranjan/AppData/Local/Temp/taskforge_cmake_builds/jsoncpp_b75cd0dec77b\n    Start 1: jsoncpp_readerwriter\n1/3 Test #1: jsoncpp_readerwriter ................   Passed  101.28 sec\n    Start 2: jsoncpp_readerwriter_json_checker\n2/3 Test #2: jsoncpp_readerwriter_json_checker ...   Passed   93.80 sec\n    Start 3: jsoncpp_test\n3/3 Test #3: jsoncpp_test ........................   Passed    0.09 sec\n\n100% tests passed out of 3\n\nTotal Test time (real) = 195.26 sec"
+}

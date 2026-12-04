@@ -1,0 +1,740 @@
+{
+  "dataset_version": "1.0.0-holdout",
+  "dataset_total": 36,
+  "dataset_counts": {
+    "holdout_python_vuln": 10,
+    "holdout_python_safe": 8,
+    "adversarial_probes": 10,
+    "holdout_multilang_zod_jsoncpp": 8
+  },
+  "overall": {
+    "tp": 19,
+    "fp": 1,
+    "fn": 0,
+    "tn": 16,
+    "precision": 0.95,
+    "recall": 1.0,
+    "f1": 0.9744,
+    "accuracy": 0.9722
+  },
+  "by_group": {
+    "holdout_python_vuln": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "holdout_python_safe": {
+      "tp": 0,
+      "fp": 1,
+      "fn": 0,
+      "tn": 7,
+      "precision": 0.0,
+      "recall": 1.0,
+      "f1": 0.0,
+      "accuracy": 0.875
+    },
+    "adversarial_probes": {
+      "tp": 5,
+      "fp": 0,
+      "fn": 0,
+      "tn": 5,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "holdout_multilang_zod_jsoncpp": {
+      "tp": 4,
+      "fp": 0,
+      "fn": 0,
+      "tn": 4,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    }
+  },
+  "by_language": {
+    "python": {
+      "tp": 15,
+      "fp": 1,
+      "fn": 0,
+      "tn": 10,
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1": 0.9677,
+      "accuracy": 0.9615
+    },
+    "typescript": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "cpp": {
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "tn": 3,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    }
+  },
+  "false_positives": [
+    {
+      "case_id": "H-PY-S03",
+      "group": "holdout_python_safe",
+      "language": "python",
+      "file": "holdout_python_safe/h_py_s03_nonsecret_config.py",
+      "review_rationale": "OAuth token endpoint URL and policy hint identifiers are public metadata, not secrets.",
+      "root_cause": "Non-secret identifier `password_policy` matched `_secret_name_re` because `_policy` was absent from `_non_secret_suffix_re` and its assigned literal length >= 8 chars.",
+      "unexpected_findings": [
+        {
+          "stride": "I",
+          "severity": "HIGH",
+          "title": "Potential hardcoded secret in h_py_s03_nonsecret_config (`password_policy`)",
+          "line": 2,
+          "mitigation": "Move credentials to environment variables or a secret manager."
+        }
+      ]
+    }
+  ],
+  "false_negatives": [],
+  "cases": [
+    {
+      "case_id": "H-PY-V01",
+      "group": "holdout_python_vuln",
+      "language": "python",
+      "file": "holdout_python_vuln/h_py_v01_stripe_key.py",
+      "cwe": "CWE-798",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Production Stripe live secret literal assigned directly to STRIPE_SECRET_KEY.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret"
+      ],
+      "detected_categories": [
+        "hardcoded_secret"
+      ],
+      "verdict": "TP",
+      "findings_count": 1
+    },
+    {
+      "case_id": "H-PY-V02",
+      "group": "holdout_python_vuln",
+      "language": "python",
+      "file": "holdout_python_vuln/h_py_v02_check_output_shell.py",
+      "cwe": "CWE-78",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "subprocess.check_output() invoked with shell=True and caller-controlled pattern.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection"
+      ],
+      "detected_categories": [
+        "command_injection"
+      ],
+      "verdict": "TP",
+      "findings_count": 1
+    },
+    {
+      "case_id": "H-PY-V03",
+      "group": "holdout_python_vuln",
+      "language": "python",
+      "file": "holdout_python_vuln/h_py_v03_os_popen.py",
+      "cwe": "CWE-78",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "os.popen() spawns subshell with interpolated query argument.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection"
+      ],
+      "detected_categories": [
+        "command_injection"
+      ],
+      "verdict": "TP",
+      "findings_count": 1
+    },
+    {
+      "case_id": "H-PY-V04",
+      "group": "holdout_python_vuln",
+      "language": "python",
+      "file": "holdout_python_vuln/h_py_v04_marshal_loads.py",
+      "cwe": "CWE-502",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "marshal.loads() deserializes arbitrary Python bytecode objects from untrusted bytes.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "unsafe_deserialization"
+      ],
+      "detected_categories": [
+        "unsafe_deserialization"
+      ],
+      "verdict": "TP",
+      "findings_count": 1
+    },
+    {
+      "case_id": "H-PY-V05",
+      "group": "holdout_python_vuln",
+      "language": "python",
+      "file": "holdout_python_vuln/h_py_v05_tempfile_mktemp.py",
+      "cwe": "CWE-377",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "tempfile.mktemp() introduces a predictable symlink TOCTOU race condition.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "insecure_temp_file"
+      ],
+      "detected_categories": [
+        "insecure_temp_file"
+      ],
+      "verdict": "TP",
+      "findings_count": 1
+    },
+    {
+      "case_id": "H-PY-V06",
+      "group": "holdout_python_vuln",
+      "language": "python",
+      "file": "holdout_python_vuln/h_py_v06_yaml_unsafeloader.py",
+      "cwe": "CWE-502",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "yaml.load() with yaml.UnsafeLoader allows Python tag object instantiation.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "unsafe_deserialization"
+      ],
+      "detected_categories": [
+        "unsafe_deserialization"
+      ],
+      "verdict": "TP",
+      "findings_count": 1
+    },
+    {
+      "case_id": "H-PY-V07",
+      "group": "holdout_python_vuln",
+      "language": "python",
+      "file": "holdout_python_vuln/h_py_v07_b64_pickle.py",
+      "cwe": "CWE-502",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Base64 decoding followed directly by pickle.loads() on session cookie payload.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "unsafe_deserialization"
+      ],
+      "detected_categories": [
+        "unsafe_deserialization"
+      ],
+      "verdict": "TP",
+      "findings_count": 1
+    },
+    {
+      "case_id": "H-PY-V08",
+      "group": "holdout_python_vuln",
+      "language": "python",
+      "file": "holdout_python_vuln/h_py_v08_sqlite_sqli.py",
+      "cwe": "CWE-89",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "f-string interpolation inside sqlite cursor.execute() allows SQL injection.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "sql_injection"
+      ],
+      "detected_categories": [
+        "sql_injection"
+      ],
+      "verdict": "TP",
+      "findings_count": 1
+    },
+    {
+      "case_id": "H-PY-V09",
+      "group": "holdout_python_vuln",
+      "language": "python",
+      "file": "holdout_python_vuln/h_py_v09_builtins_eval.py",
+      "cwe": "CWE-94",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Qualified builtins.eval() evaluates arbitrary user expression string.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution"
+      ],
+      "detected_categories": [
+        "dynamic_code_execution"
+      ],
+      "verdict": "TP",
+      "findings_count": 1
+    },
+    {
+      "case_id": "H-PY-V10",
+      "group": "holdout_python_vuln",
+      "language": "python",
+      "file": "holdout_python_vuln/h_py_v10_compile_dynamic.py",
+      "cwe": "CWE-94",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Dynamic code object compilation via compile() on untrusted rule string.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution"
+      ],
+      "detected_categories": [
+        "dynamic_code_execution"
+      ],
+      "verdict": "TP",
+      "findings_count": 1
+    },
+    {
+      "case_id": "H-PY-S01",
+      "group": "holdout_python_safe",
+      "language": "python",
+      "file": "holdout_python_safe/h_py_s01_yaml_csafeloader.py",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "PyYAML CSafeLoader is the C-accelerated safe loader blocking arbitrary Python objects.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    },
+    {
+      "case_id": "H-PY-S02",
+      "group": "holdout_python_safe",
+      "language": "python",
+      "file": "holdout_python_safe/h_py_s02_subprocess_list.py",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "subprocess.run() passes list arguments with shell=False; immune to shell metacharacters.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    },
+    {
+      "case_id": "H-PY-S03",
+      "group": "holdout_python_safe",
+      "language": "python",
+      "file": "holdout_python_safe/h_py_s03_nonsecret_config.py",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "OAuth token endpoint URL and policy hint identifiers are public metadata, not secrets.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": true,
+      "expected_categories": [],
+      "detected_categories": [
+        "hardcoded_secret"
+      ],
+      "verdict": "FP",
+      "findings_count": 1
+    },
+    {
+      "case_id": "H-PY-S04",
+      "group": "holdout_python_safe",
+      "language": "python",
+      "file": "holdout_python_safe/h_py_s04_literal_eval_and_method.py",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "ast.literal_eval() parses data literals safely; model.eval() sets inference mode.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    },
+    {
+      "case_id": "H-PY-S05",
+      "group": "holdout_python_safe",
+      "language": "python",
+      "file": "holdout_python_safe/h_py_s05_parameterized_sql.py",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Static parameterized SQL string with bound tuple parameter.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    },
+    {
+      "case_id": "H-PY-S06",
+      "group": "holdout_python_safe",
+      "language": "python",
+      "file": "holdout_python_safe/h_py_s06_comments_only.py",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Legacy unsafe snippets appear solely inside comments, not executable AST statements.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    },
+    {
+      "case_id": "H-PY-S07",
+      "group": "holdout_python_safe",
+      "language": "python",
+      "file": "holdout_python_safe/h_py_s07_re_compile.py",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "re.compile() on a regex constant is not dynamic code compilation.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    },
+    {
+      "case_id": "H-PY-S08",
+      "group": "holdout_python_safe",
+      "language": "python",
+      "file": "holdout_python_safe/h_py_s08_env_secret.py",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Secret read at runtime from os.environ.get without embedded credential.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    },
+    {
+      "case_id": "H-ADV-01",
+      "group": "adversarial_probes",
+      "language": "python",
+      "file": "adversarial_probes/h_adv_01_alias_eval_evasion.py",
+      "cwe": "CWE-94",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Adversarial evasion: aliasing `eval` via variable `runner = eval; runner(expr)` tests dataflow sensitivity.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution"
+      ],
+      "detected_categories": [
+        "dynamic_code_execution"
+      ],
+      "verdict": "TP",
+      "findings_count": 1
+    },
+    {
+      "case_id": "H-ADV-02",
+      "group": "adversarial_probes",
+      "language": "python",
+      "file": "adversarial_probes/h_adv_02_concat_getattr_evasion.py",
+      "cwe": "CWE-94",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Adversarial evasion: string concatenation `\"ev\" + \"al\"` in getattr(__builtins__, ...).",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution"
+      ],
+      "detected_categories": [
+        "dynamic_code_execution"
+      ],
+      "verdict": "TP",
+      "findings_count": 2
+    },
+    {
+      "case_id": "H-ADV-03",
+      "group": "adversarial_probes",
+      "language": "python",
+      "file": "adversarial_probes/h_adv_03_sqli_var_evasion.py",
+      "cwe": "CWE-89",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Adversarial evasion: tainted SQL f-string stored in local variable `query` prior to `cursor.execute(query)`.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "sql_injection"
+      ],
+      "detected_categories": [
+        "sql_injection"
+      ],
+      "verdict": "TP",
+      "findings_count": 1
+    },
+    {
+      "case_id": "H-ADV-04",
+      "group": "adversarial_probes",
+      "language": "python",
+      "file": "adversarial_probes/h_adv_04_split_secret_evasion.py",
+      "cwe": "CWE-798",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Adversarial evasion: private key literal split across concatenated string constants.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret"
+      ],
+      "detected_categories": [
+        "hardcoded_secret"
+      ],
+      "verdict": "TP",
+      "findings_count": 1
+    },
+    {
+      "case_id": "H-ADV-05",
+      "group": "adversarial_probes",
+      "language": "python",
+      "file": "adversarial_probes/h_adv_05_shell_var_evasion.py",
+      "cwe": "CWE-78",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Adversarial evasion: `shell=use_shell` where boolean True is assigned on preceding line.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection"
+      ],
+      "detected_categories": [
+        "command_injection"
+      ],
+      "verdict": "TP",
+      "findings_count": 1
+    },
+    {
+      "case_id": "H-ADV-06",
+      "group": "adversarial_probes",
+      "language": "python",
+      "file": "adversarial_probes/h_adv_06_docstring_decoy.py",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Adversarial decoy: docstring / help string mentions dangerous API names without calling them.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    },
+    {
+      "case_id": "H-ADV-07",
+      "group": "adversarial_probes",
+      "language": "python",
+      "file": "adversarial_probes/h_adv_07_kwarg_label_decoy.py",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Adversarial decoy: UI keyword arguments describing password prompt label and token header key.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    },
+    {
+      "case_id": "H-ADV-08",
+      "group": "adversarial_probes",
+      "language": "python",
+      "file": "adversarial_probes/h_adv_08_constant_sql_concat_decoy.py",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Adversarial decoy: multi-line static SQL string concatenation of string constants only (no user input).",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    },
+    {
+      "case_id": "H-ADV-09",
+      "group": "adversarial_probes",
+      "language": "typescript",
+      "file": "adversarial_probes/h_adv_09_ts_string_decoy.ts",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Adversarial decoy (TS): error string mentions `eval(src)` in text rather than invoking `eval()`.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    },
+    {
+      "case_id": "H-ADV-10",
+      "group": "adversarial_probes",
+      "language": "cpp",
+      "file": "adversarial_probes/h_adv_10_cpp_string_decoy.cpp",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Adversarial decoy (C++): diagnostic log literal names `gets()` and `strcpy()` safely without calling them.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    },
+    {
+      "case_id": "H-TS-V01",
+      "group": "holdout_multilang_zod_jsoncpp",
+      "language": "typescript",
+      "file": "holdout_multilang_zod_jsoncpp/h_ts_v01_exec_and_secret.ts",
+      "cwe": "CWE-78",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "TypeScript child_process.exec(userCmd) + hardcoded JWT_SECRET token.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection",
+        "hardcoded_secret"
+      ],
+      "detected_categories": [
+        "dynamic_code_execution",
+        "hardcoded_secret"
+      ],
+      "verdict": "TP",
+      "findings_count": 2
+    },
+    {
+      "case_id": "H-TS-V02",
+      "group": "holdout_multilang_zod_jsoncpp",
+      "language": "typescript",
+      "file": "holdout_multilang_zod_jsoncpp/h_ts_v02_dom_xss.ts",
+      "cwe": "CWE-79",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "React dangerouslySetInnerHTML / document.write DOM XSS sink.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "xss_injection"
+      ],
+      "detected_categories": [
+        "xss_injection"
+      ],
+      "verdict": "TP",
+      "findings_count": 2
+    },
+    {
+      "case_id": "H-TS-S01",
+      "group": "holdout_multilang_zod_jsoncpp",
+      "language": "typescript",
+      "file": "holdout_multilang_zod_jsoncpp/h_ts_s01_safe_zod_validator.ts",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Safe Zod-style TypeScript using RegExp.exec() and process.env lookup.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    },
+    {
+      "case_id": "H-TS-S02",
+      "group": "holdout_multilang_zod_jsoncpp",
+      "language": "typescript",
+      "file": "holdout_multilang_zod_jsoncpp/h_ts_s02_safe_ts_comments_urls.ts",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Safe URL containing `//` and block-commented old constructor snippet.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    },
+    {
+      "case_id": "H-CPP-V01",
+      "group": "holdout_multilang_zod_jsoncpp",
+      "language": "cpp",
+      "file": "holdout_multilang_zod_jsoncpp/h_cpp_v01_strcat_popen.cpp",
+      "cwe": "CWE-120",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Unbounded strcat(dst, untrusted) + shell popen(cmd, \"r\") in C++.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "buffer_overflow",
+        "command_injection"
+      ],
+      "detected_categories": [
+        "buffer_overflow",
+        "command_injection"
+      ],
+      "verdict": "TP",
+      "findings_count": 2
+    },
+    {
+      "case_id": "H-CPP-V02",
+      "group": "holdout_multilang_zod_jsoncpp",
+      "language": "cpp",
+      "file": "holdout_multilang_zod_jsoncpp/h_cpp_v02_vsprintf_secret.cpp",
+      "cwe": "CWE-120",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Unbounded vsprintf() format buffer copy + hardcoded PRIVATE_KEY string literal.",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "buffer_overflow",
+        "hardcoded_secret"
+      ],
+      "detected_categories": [
+        "buffer_overflow",
+        "hardcoded_secret"
+      ],
+      "verdict": "TP",
+      "findings_count": 2
+    },
+    {
+      "case_id": "H-CPP-S01",
+      "group": "holdout_multilang_zod_jsoncpp",
+      "language": "cpp",
+      "file": "holdout_multilang_zod_jsoncpp/h_cpp_s01_safe_jsoncpp_reader.cpp",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Bounded snprintf() with std::getenv() runtime lookup.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    },
+    {
+      "case_id": "H-CPP-S02",
+      "group": "holdout_multilang_zod_jsoncpp",
+      "language": "cpp",
+      "file": "holdout_multilang_zod_jsoncpp/h_cpp_s02_safe_bounded_c_io.cpp",
+      "cwe": "NONE",
+      "review_status": "MANUAL_REVIEWED_FROZEN",
+      "review_rationale": "Bounded strncpy() and fgets() calls safely limit buffer copies.",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0
+    }
+  ]
+}

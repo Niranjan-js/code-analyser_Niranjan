@@ -1,0 +1,17 @@
+diff --git a/src/click/normalizers.py b/src/click/normalizers.py
+new file mode 100644
+index 0000000..1111111
+--- /dev/null
++++ b/src/click/normalizers.py
+@@ -0,0 +1,11 @@
++from __future__ import annotations
++
++import typing as t
++
++
++def strip(value: str) -> str:
++    return value.strip()
++
++
++def lower(value: str) -> str:
++    return value.lower()

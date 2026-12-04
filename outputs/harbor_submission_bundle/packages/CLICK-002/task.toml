@@ -1,0 +1,45 @@
+schema_version = "1.4"
+
+[task]
+name = "niran-taskforge/click-002"
+version = "1.0.0"
+description = "Reusable Command Configuration Presets — decorator / command composition (click.decorators)"
+keywords = ["click", "python", "feature-development", "niran-taskforge"]
+
+[[task.authors]]
+name = "NIRAN Team"
+
+[metadata]
+task_id = "CLICK-002"
+title = "Reusable Command Configuration Presets"
+repo_url = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+difficulty = "medium"
+estimated_loc = 125
+feature_area = "decorator / command composition"
+extension_point = "click.decorators"
+patch_checksum = "c3b8b7748fc38d5119868041b89d50f88099876cf996e931384949c1c305b52b"
+nop_expected_reward = 0.0
+oracle_expected_reward = 1.0
+fail_to_pass = "tests/fail_to_pass.json"
+pass_to_pass = "tests/pass_to_pass.json"
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = 600.0
+user = "root"
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 900.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 600.0
+workdir = "/repo"
+cpus = 2
+memory_mb = 2048
+
+[solution]

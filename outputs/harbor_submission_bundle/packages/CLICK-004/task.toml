@@ -1,0 +1,45 @@
+schema_version = "1.4"
+
+[task]
+name = "niran-taskforge/click-004"
+version = "1.0.0"
+description = "Configurable Argument Normalization Hooks — type system / argument value processing (click.core.Parameter)"
+keywords = ["click", "python", "feature-development", "niran-taskforge"]
+
+[[task.authors]]
+name = "NIRAN Team"
+
+[metadata]
+task_id = "CLICK-004"
+title = "Configurable Argument Normalization Hooks"
+repo_url = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+difficulty = "easy"
+estimated_loc = 95
+feature_area = "type system / argument value processing"
+extension_point = "click.core.Parameter"
+patch_checksum = "ff2afdf63b76e8931eef99127d9296863180408a67eced563d40c4810c17269f"
+nop_expected_reward = 0.0
+oracle_expected_reward = 1.0
+fail_to_pass = "tests/fail_to_pass.json"
+pass_to_pass = "tests/pass_to_pass.json"
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = 600.0
+user = "root"
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 900.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 600.0
+workdir = "/repo"
+cpus = 2
+memory_mb = 2048
+
+[solution]

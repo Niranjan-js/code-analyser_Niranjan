@@ -1,0 +1,157 @@
+{
+  "CLICK-001": {
+    "unmutated_passed": true,
+    "score": 1.0,
+    "killed": 5,
+    "survived": 0,
+    "details": [
+      {
+        "mutant_id": 0,
+        "description": "return None @ line 57",
+        "killed": true
+      },
+      {
+        "mutant_id": 1,
+        "description": "return None @ line 30",
+        "killed": true
+      },
+      {
+        "mutant_id": 2,
+        "description": "return None @ line 37",
+        "killed": true
+      },
+      {
+        "mutant_id": 3,
+        "description": "return None @ line 36",
+        "killed": true
+      },
+      {
+        "mutant_id": 4,
+        "description": "return None @ line 43",
+        "killed": true
+      }
+    ]
+  },
+  "CLICK-002": {
+    "unmutated_passed": true,
+    "score": 1.0,
+    "killed": 6,
+    "survived": 0,
+    "details": [
+      {
+        "mutant_id": 0,
+        "description": "return None @ line 17",
+        "killed": true
+      },
+      {
+        "mutant_id": 1,
+        "description": "return None @ line 93",
+        "killed": true
+      },
+      {
+        "mutant_id": 2,
+        "description": "return None @ line 106",
+        "killed": true
+      },
+      {
+        "mutant_id": 3,
+        "description": "return None @ line 45",
+        "killed": true
+      },
+      {
+        "mutant_id": 4,
+        "description": "return None @ line 73",
+        "killed": true
+      },
+      {
+        "mutant_id": 5,
+        "description": "return None @ line 79",
+        "killed": true
+      }
+    ]
+  },
+  "CLICK-003": {
+    "unmutated_passed": true,
+    "score": 1.0,
+    "killed": 3,
+    "survived": 0,
+    "details": [
+      {
+        "mutant_id": 0,
+        "description": "return None @ line 39",
+        "killed": true
+      },
+      {
+        "mutant_id": 1,
+        "description": "invert 'not in' @ line 32",
+        "killed": true
+      },
+      {
+        "mutant_id": 2,
+        "description": "suppress raise @ line 33",
+        "killed": true
+      }
+    ]
+  },
+  "CLICK-004": {
+    "unmutated_passed": true,
+    "score": 1.0,
+    "killed": 6,
+    "survived": 0,
+    "details": [
+      {
+        "mutant_id": 0,
+        "description": "return None @ line 11",
+        "killed": true
+      },
+      {
+        "mutant_id": 1,
+        "description": "return None @ line 16",
+        "killed": true
+      },
+      {
+        "mutant_id": 2,
+        "description": "return None @ line 21",
+        "killed": true
+      },
+      {
+        "mutant_id": 3,
+        "description": "return None @ line 31",
+        "killed": true
+      },
+      {
+        "mutant_id": 4,
+        "description": "return None @ line 43",
+        "killed": true
+      },
+      {
+        "mutant_id": 5,
+        "description": "return None @ line 41",
+        "killed": true
+      }
+    ]
+  },
+  "CLICK-005": {
+    "unmutated_passed": true,
+    "score": 1.0,
+    "killed": 3,
+    "survived": 0,
+    "details": [
+      {
+        "mutant_id": 0,
+        "description": "return None @ line 17",
+        "killed": true
+      },
+      {
+        "mutant_id": 1,
+        "description": "return None @ line 23",
+        "killed": true
+      },
+      {
+        "mutant_id": 2,
+        "description": "return None @ line 27",
+        "killed": true
+      }
+    ]
+  }
+}

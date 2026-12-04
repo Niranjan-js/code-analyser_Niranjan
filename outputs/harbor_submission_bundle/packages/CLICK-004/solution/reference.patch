@@ -1,0 +1,117 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..2e6d612 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -39,6 +39,7 @@ from .exceptions import NoSuchOption as NoSuchOption
+ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
++from . import normalizers as normalizers
+ from .globals import get_current_context as get_current_context
+ from .termui import clear as clear
+ from .termui import confirm as confirm
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..687ed90 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -2352,6 +2352,7 @@ class Parameter(ABC):
+         | None = None,
+         deprecated: bool | str = False,
+         help: str | None = None,
++        normalizer: t.Callable[[str], str] | None = None,
+     ) -> None:
+         self.name, self.opts, self.secondary_opts = self._parse_decls(
+             param_decls or (), expose_value
+@@ -2382,6 +2383,7 @@ class Parameter(ABC):
+         self.envvar = envvar
+         self._custom_shell_complete = shell_complete
+         self.deprecated = deprecated
++        self.normalizer = normalizer
+ 
+         if help:
+             help = inspect.cleandoc(help)
+@@ -2586,15 +2588,24 @@ class Parameter(ABC):
+ 
+         # Define the conversion function based on nargs and type.
+ 
++        def _norm(val: t.Any) -> t.Any:
++            if self.normalizer is None:
++                return val
++            if isinstance(val, str):
++                return self.normalizer(val)
++            if isinstance(val, tuple):
++                return tuple(self.normalizer(el) if isinstance(el, str) else el for el in val)
++            return val
++
+         if self.nargs == 1 or self.type.is_composite:
+ 
+             def convert(value: t.Any) -> t.Any:
+-                return self.type(value, param=self, ctx=ctx)
++                return self.type(_norm(value), param=self, ctx=ctx)
+ 
+         elif self.nargs == -1:
+ 
+             def convert(value: t.Any) -> t.Any:  # tuple[t.Any, ...]
+-                return tuple(self.type(x, self, ctx) for x in check_iter(value))
++                return tuple(self.type(_norm(x), self, ctx) for x in check_iter(value))
+ 
+         else:  # nargs > 1
+ 
+@@ -2612,7 +2623,7 @@ class Parameter(ABC):
+                         param=self,
+                     )
+ 
+-                return tuple(self.type(x, self, ctx) for x in value)
++                return tuple(self.type(_norm(x), self, ctx) for x in value)
+ 
+         if self.multiple:
+             return tuple(convert(x) for x in check_iter(value))
+diff --git a/src/click/normalizers.py b/src/click/normalizers.py
+new file mode 100644
+index 0000000..507ee63
+--- /dev/null
++++ b/src/click/normalizers.py
+@@ -0,0 +1,43 @@
++from __future__ import annotations
++
++import re
++import typing as t
++
++Normalizer = t.Callable[[str], str]
++
++
++def strip(value: str) -> str:
++    """Strip leading and trailing whitespace."""
++    return value.strip()
++
++
++def lower(value: str) -> str:
++    """Convert string to lowercase."""
++    return value.lower()
++
++
++def upper(value: str) -> str:
++    """Convert string to uppercase."""
++    return value.upper()
++
++
++def slugify(value: str) -> str:
++    """Normalize string into a lowercase ASCII hyphenated slug."""
++    import unicodedata
++
++    normalized = unicodedata.normalize("NFKD", value)
++    ascii_text = normalized.encode("ascii", "ignore").decode("ascii")
++    cleaned = re.sub(r"[^\w\s-]", "", ascii_text).strip().lower()
++    return re.sub(r"[\s_-]+", "-", cleaned)
++
++
++def chain(*normalizers: Normalizer) -> Normalizer:
++    """Compose multiple normalizer callables left-to-right."""
++
++    def _chained(value: str) -> str:
++        result = value
++        for fn in normalizers:
++            result = fn(result)
++        return result
++
++    return _chained

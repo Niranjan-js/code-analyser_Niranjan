@@ -1,0 +1,5 @@
+[
+  "/tests/feature_tests/test_zod_001_feature.test.ts::fingerprintSchema returns deterministic zf1 digest",
+  "/tests/feature_tests/test_zod_001_feature.test.ts::object schemas ignore key declaration order",
+  "/tests/feature_tests/test_zod_001_feature.test.ts::distinct wrappers produce distinct fingerprints"
+]

@@ -1,0 +1,44 @@
+# Python virtual environments & bytecode
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Test, lint, and coverage caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Environment variables, API keys & local user session files (NEVER commit)
+.env
+.env.*
+api_keys.json
+workspace/api_keys.json
+workspace/*/api_keys.json
+workspace/uploads/
+workspace_demos/*/uploads/
+workspace/analysis_history.json
+workspace_demos/*/analysis_history.json
+
+# Cloned upstream target repositories & compiled third-party artifacts
+# (automatically fetched/built on demand by `taskforge prepare` / `taskforge run`)
+workspace/click/
+workspace_demos/zod/zod/
+workspace_demos/jsoncpp/jsoncpp/
+**/node_modules/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

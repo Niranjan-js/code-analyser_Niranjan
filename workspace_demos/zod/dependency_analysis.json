@@ -1,0 +1,293 @@
+{
+  "cycles": [],
+  "edges": [
+    {
+      "source": "ZodError",
+      "target": "helpers.typeAliases"
+    },
+    {
+      "source": "ZodError",
+      "target": "helpers.util"
+    },
+    {
+      "source": "errors",
+      "target": "locales.en"
+    },
+    {
+      "source": "external",
+      "target": "ZodError"
+    },
+    {
+      "source": "external",
+      "target": "errors"
+    },
+    {
+      "source": "external",
+      "target": "helpers.parseUtil"
+    },
+    {
+      "source": "external",
+      "target": "helpers.typeAliases"
+    },
+    {
+      "source": "external",
+      "target": "helpers.util"
+    },
+    {
+      "source": "external",
+      "target": "types"
+    },
+    {
+      "source": "helpers.parseUtil",
+      "target": "errors"
+    },
+    {
+      "source": "helpers.parseUtil",
+      "target": "locales.en"
+    },
+    {
+      "source": "index",
+      "target": "external"
+    },
+    {
+      "source": "locales.en",
+      "target": "ZodError"
+    },
+    {
+      "source": "locales.en",
+      "target": "helpers.util"
+    },
+    {
+      "source": "types",
+      "target": "errors"
+    },
+    {
+      "source": "types",
+      "target": "helpers.enumUtil"
+    },
+    {
+      "source": "types",
+      "target": "helpers.errorUtil"
+    },
+    {
+      "source": "types",
+      "target": "helpers.partialUtil"
+    },
+    {
+      "source": "types",
+      "target": "helpers.typeAliases"
+    },
+    {
+      "source": "types",
+      "target": "helpers.util"
+    }
+  ],
+  "coupling": [
+    {
+      "module": "types",
+      "fan_in": 1,
+      "fan_out": 6,
+      "instability": 0.857
+    },
+    {
+      "module": "external",
+      "fan_in": 1,
+      "fan_out": 6,
+      "instability": 0.857
+    },
+    {
+      "module": "locales.en",
+      "fan_in": 2,
+      "fan_out": 2,
+      "instability": 0.5
+    },
+    {
+      "module": "helpers.util",
+      "fan_in": 4,
+      "fan_out": 0,
+      "instability": 0.0
+    },
+    {
+      "module": "errors",
+      "fan_in": 3,
+      "fan_out": 1,
+      "instability": 0.25
+    },
+    {
+      "module": "ZodError",
+      "fan_in": 2,
+      "fan_out": 2,
+      "instability": 0.5
+    },
+    {
+      "module": "helpers.typeAliases",
+      "fan_in": 3,
+      "fan_out": 0,
+      "instability": 0.0
+    },
+    {
+      "module": "helpers.parseUtil",
+      "fan_in": 1,
+      "fan_out": 2,
+      "instability": 0.667
+    },
+    {
+      "module": "index",
+      "fan_in": 0,
+      "fan_out": 1,
+      "instability": 1.0
+    },
+    {
+      "module": "helpers.partialUtil",
+      "fan_in": 1,
+      "fan_out": 0,
+      "instability": 0.0
+    },
+    {
+      "module": "helpers.errorUtil",
+      "fan_in": 1,
+      "fan_out": 0,
+      "instability": 0.0
+    },
+    {
+      "module": "helpers.enumUtil",
+      "fan_in": 1,
+      "fan_out": 0,
+      "instability": 0.0
+    },
+    {
+      "module": "standard-schema",
+      "fan_in": 0,
+      "fan_out": 0,
+      "instability": 0.0
+    }
+  ],
+  "complexity_hotspots": [
+    {
+      "module": "types",
+      "path": "src/types.ts",
+      "loc": 5477,
+      "functions": 16,
+      "classes": 39,
+      "cyclomatic_complexity": 394,
+      "complexity_score": 8032
+    },
+    {
+      "module": "ZodError",
+      "path": "src/ZodError.ts",
+      "loc": 342,
+      "functions": 0,
+      "classes": 1,
+      "cyclomatic_complexity": 20,
+      "complexity_score": 457
+    },
+    {
+      "module": "helpers.util",
+      "path": "src/helpers/util.ts",
+      "loc": 220,
+      "functions": 1,
+      "classes": 0,
+      "cyclomatic_complexity": 32,
+      "complexity_score": 380
+    },
+    {
+      "module": "locales.en",
+      "path": "src/locales/en.ts",
+      "loc": 150,
+      "functions": 0,
+      "classes": 0,
+      "cyclomatic_complexity": 33,
+      "complexity_score": 315
+    },
+    {
+      "module": "helpers.parseUtil",
+      "path": "src/helpers/parseUtil.ts",
+      "loc": 192,
+      "functions": 1,
+      "classes": 1,
+      "cyclomatic_complexity": 19,
+      "complexity_score": 302
+    },
+    {
+      "module": "standard-schema",
+      "path": "src/standard-schema.ts",
+      "loc": 119,
+      "functions": 0,
+      "classes": 0,
+      "cyclomatic_complexity": 1,
+      "complexity_score": 124
+    },
+    {
+      "module": "helpers.partialUtil",
+      "path": "src/helpers/partialUtil.ts",
+      "loc": 78,
+      "functions": 0,
+      "classes": 0,
+      "cyclomatic_complexity": 1,
+      "complexity_score": 83
+    },
+    {
+      "module": "helpers.enumUtil",
+      "path": "src/helpers/enumUtil.ts",
+      "loc": 19,
+      "functions": 0,
+      "classes": 0,
+      "cyclomatic_complexity": 1,
+      "complexity_score": 24
+    },
+    {
+      "module": "errors",
+      "path": "src/errors.ts",
+      "loc": 13,
+      "functions": 2,
+      "classes": 0,
+      "cyclomatic_complexity": 1,
+      "complexity_score": 18
+    },
+    {
+      "module": "helpers.errorUtil",
+      "path": "src/helpers/errorUtil.ts",
+      "loc": 7,
+      "functions": 0,
+      "classes": 0,
+      "cyclomatic_complexity": 2,
+      "complexity_score": 17
+    },
+    {
+      "module": "helpers.typeAliases",
+      "path": "src/helpers/typeAliases.ts",
+      "loc": 9,
+      "functions": 0,
+      "classes": 0,
+      "cyclomatic_complexity": 1,
+      "complexity_score": 14
+    },
+    {
+      "module": "external",
+      "path": "src/external.ts",
+      "loc": 6,
+      "functions": 0,
+      "classes": 0,
+      "cyclomatic_complexity": 1,
+      "complexity_score": 11
+    },
+    {
+      "module": "index",
+      "path": "src/index.ts",
+      "loc": 4,
+      "functions": 0,
+      "classes": 0,
+      "cyclomatic_complexity": 1,
+      "complexity_score": 9
+    }
+  ],
+  "dead_code_candidates": [],
+  "summary": {
+    "total_modules": 13,
+    "total_edges": 20,
+    "cycle_count": 0,
+    "max_fan_in": 4,
+    "max_fan_out": 6,
+    "unreferenced_modules": 0
+  }
+}

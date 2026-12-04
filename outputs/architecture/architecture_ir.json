@@ -1,0 +1,949 @@
+{
+  "repo_name": "click",
+  "repo_url": "https://github.com/pallets/click.git",
+  "tag": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "nodes": [
+    {
+      "id": "click",
+      "label": "click",
+      "path": "src/click/__init__.py",
+      "kind": "package",
+      "loc": 144,
+      "cyclomatic_complexity": 8,
+      "public_api": [],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": true
+    },
+    {
+      "id": "click._compat",
+      "label": "_compat",
+      "path": "src/click/_compat.py",
+      "kind": "module",
+      "loc": 590,
+      "cyclomatic_complexity": 117,
+      "public_api": [
+        "is_ascii_encoding",
+        "get_best_encoding",
+        "get_binary_stdin",
+        "get_binary_stdout",
+        "get_binary_stderr",
+        "get_text_stdin",
+        "get_text_stdout",
+        "get_text_stderr",
+        "open_stream",
+        "strip_ansi",
+        "should_strip_ansi",
+        "term_len",
+        "isatty"
+      ],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": true
+    },
+    {
+      "id": "click._termui_impl",
+      "label": "_termui_impl",
+      "path": "src/click/_termui_impl.py",
+      "kind": "module",
+      "loc": 970,
+      "cyclomatic_complexity": 169,
+      "public_api": [
+        "get_pager_file",
+        "open_url"
+      ],
+      "classes": [
+        "ProgressBar",
+        "Editor"
+      ],
+      "extension_point": false,
+      "has_tests": true
+    },
+    {
+      "id": "click._textwrap",
+      "label": "_textwrap",
+      "path": "src/click/_textwrap.py",
+      "kind": "module",
+      "loc": 188,
+      "cyclomatic_complexity": 43,
+      "public_api": [],
+      "classes": [
+        "TextWrapper"
+      ],
+      "extension_point": false,
+      "has_tests": true
+    },
+    {
+      "id": "click._utils",
+      "label": "_utils",
+      "path": "src/click/_utils.py",
+      "kind": "module",
+      "loc": 45,
+      "cyclomatic_complexity": 5,
+      "public_api": [],
+      "classes": [
+        "Sentinel"
+      ],
+      "extension_point": false,
+      "has_tests": true
+    },
+    {
+      "id": "click._winconsole",
+      "label": "_winconsole",
+      "path": "src/click/_winconsole.py",
+      "kind": "module",
+      "loc": 292,
+      "cyclomatic_complexity": 40,
+      "public_api": [],
+      "classes": [
+        "ConsoleStream"
+      ],
+      "extension_point": false,
+      "has_tests": false
+    },
+    {
+      "id": "click.core",
+      "label": "core",
+      "path": "src/click/core.py",
+      "kind": "module",
+      "loc": 3825,
+      "cyclomatic_complexity": 654,
+      "public_api": [
+        "batch",
+        "augment_usage_errors",
+        "iter_params_for_processing"
+      ],
+      "classes": [
+        "ParameterSource",
+        "Context",
+        "Command",
+        "Group",
+        "CommandCollection",
+        "Parameter",
+        "Option",
+        "Argument"
+      ],
+      "extension_point": true,
+      "has_tests": true
+    },
+    {
+      "id": "click.decorators",
+      "label": "decorators",
+      "path": "src/click/decorators.py",
+      "kind": "module",
+      "loc": 625,
+      "cyclomatic_complexity": 70,
+      "public_api": [
+        "pass_context",
+        "pass_obj",
+        "make_pass_decorator",
+        "pass_meta_key",
+        "command",
+        "command",
+        "command",
+        "command",
+        "command",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "argument",
+        "option",
+        "confirmation_option",
+        "password_option",
+        "version_option",
+        "custom_version_option",
+        "help_option"
+      ],
+      "classes": [],
+      "extension_point": true,
+      "has_tests": true
+    },
+    {
+      "id": "click.exceptions",
+      "label": "exceptions",
+      "path": "src/click/exceptions.py",
+      "kind": "module",
+      "loc": 378,
+      "cyclomatic_complexity": 60,
+      "public_api": [],
+      "classes": [
+        "ClickException",
+        "UsageError",
+        "BadParameter",
+        "MissingParameter",
+        "NoSuchOption",
+        "NoSuchCommand",
+        "BadOptionUsage",
+        "BadArgumentUsage",
+        "NoArgsIsHelpError",
+        "FileError",
+        "Abort",
+        "Exit"
+      ],
+      "extension_point": false,
+      "has_tests": true
+    },
+    {
+      "id": "click.formatting",
+      "label": "formatting",
+      "path": "src/click/formatting.py",
+      "kind": "module",
+      "loc": 320,
+      "cyclomatic_complexity": 48,
+      "public_api": [
+        "measure_table",
+        "iter_rows",
+        "wrap_text",
+        "join_options"
+      ],
+      "classes": [
+        "HelpFormatter"
+      ],
+      "extension_point": false,
+      "has_tests": true
+    },
+    {
+      "id": "click.globals",
+      "label": "globals",
+      "path": "src/click/globals.py",
+      "kind": "module",
+      "loc": 67,
+      "cyclomatic_complexity": 11,
+      "public_api": [
+        "get_current_context",
+        "get_current_context",
+        "get_current_context",
+        "push_context",
+        "pop_context",
+        "resolve_color_default"
+      ],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": true
+    },
+    {
+      "id": "click.parser",
+      "label": "parser",
+      "path": "src/click/parser.py",
+      "kind": "module",
+      "loc": 533,
+      "cyclomatic_complexity": 90,
+      "public_api": [],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": true
+    },
+    {
+      "id": "click.shell_completion",
+      "label": "shell_completion",
+      "path": "src/click/shell_completion.py",
+      "kind": "module",
+      "loc": 796,
+      "cyclomatic_complexity": 88,
+      "public_api": [
+        "shell_complete",
+        "add_completion_class",
+        "get_completion_class",
+        "get_completion_class",
+        "get_completion_class",
+        "get_completion_class",
+        "get_completion_class",
+        "split_arg_string"
+      ],
+      "classes": [
+        "CompletionItem",
+        "ShellComplete",
+        "BashComplete",
+        "ZshComplete",
+        "FishComplete",
+        "PowerShellComplete"
+      ],
+      "extension_point": false,
+      "has_tests": true
+    },
+    {
+      "id": "click.termui",
+      "label": "termui",
+      "path": "src/click/termui.py",
+      "kind": "module",
+      "loc": 1024,
+      "cyclomatic_complexity": 118,
+      "public_api": [
+        "hidden_prompt_func",
+        "prompt",
+        "prompt",
+        "prompt",
+        "confirm",
+        "get_pager_file",
+        "echo_via_pager",
+        "progressbar",
+        "progressbar",
+        "progressbar",
+        "clear",
+        "style",
+        "unstyle",
+        "secho",
+        "edit",
+        "edit",
+        "edit",
+        "edit",
+        "launch",
+        "getchar",
+        "raw_terminal",
+        "pause"
+      ],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": true
+    },
+    {
+      "id": "click.testing",
+      "label": "testing",
+      "path": "src/click/testing.py",
+      "kind": "module",
+      "loc": 796,
+      "cyclomatic_complexity": 88,
+      "public_api": [
+        "make_input_stream"
+      ],
+      "classes": [
+        "EchoingStdin",
+        "BytesIOCopy",
+        "StreamMixer",
+        "Result",
+        "CliRunner"
+      ],
+      "extension_point": true,
+      "has_tests": true
+    },
+    {
+      "id": "click.types",
+      "label": "types",
+      "path": "src/click/types.py",
+      "kind": "module",
+      "loc": 1437,
+      "cyclomatic_complexity": 201,
+      "public_api": [
+        "convert_type",
+        "convert_type",
+        "convert_type",
+        "convert_type"
+      ],
+      "classes": [
+        "ParamTypeInfoDict",
+        "ParamType",
+        "CompositeParamType",
+        "FuncParamType",
+        "UnprocessedParamType",
+        "StringParamType",
+        "Choice",
+        "DateTimeInfoDict",
+        "DateTime",
+        "IntParamType",
+        "IntRange",
+        "FloatParamType",
+        "FloatRange",
+        "BoolParamType",
+        "UUIDParameterType",
+        "FileInfoDict",
+        "File",
+        "PathInfoDict",
+        "Path",
+        "TupleInfoDict",
+        "Tuple",
+        "OptionHelpExtra"
+      ],
+      "extension_point": false,
+      "has_tests": true
+    },
+    {
+      "id": "click.utils",
+      "label": "utils",
+      "path": "src/click/utils.py",
+      "kind": "module",
+      "loc": 676,
+      "cyclomatic_complexity": 88,
+      "public_api": [
+        "make_str",
+        "echo",
+        "open_file",
+        "format_filename",
+        "get_app_dir"
+      ],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "click",
+      "target": "click.core",
+      "relation": "imports"
+    },
+    {
+      "source": "click",
+      "target": "click.decorators",
+      "relation": "imports"
+    },
+    {
+      "source": "click",
+      "target": "click.exceptions",
+      "relation": "imports"
+    },
+    {
+      "source": "click",
+      "target": "click.formatting",
+      "relation": "imports"
+    },
+    {
+      "source": "click",
+      "target": "click.globals",
+      "relation": "imports"
+    },
+    {
+      "source": "click",
+      "target": "click.parser",
+      "relation": "imports"
+    },
+    {
+      "source": "click",
+      "target": "click.termui",
+      "relation": "imports"
+    },
+    {
+      "source": "click",
+      "target": "click.types",
+      "relation": "imports"
+    },
+    {
+      "source": "click",
+      "target": "click.utils",
+      "relation": "imports"
+    },
+    {
+      "source": "click._compat",
+      "target": "click._winconsole",
+      "relation": "imports"
+    },
+    {
+      "source": "click._termui_impl",
+      "target": "click._compat",
+      "relation": "imports"
+    },
+    {
+      "source": "click._termui_impl",
+      "target": "click.exceptions",
+      "relation": "imports"
+    },
+    {
+      "source": "click._termui_impl",
+      "target": "click.utils",
+      "relation": "imports"
+    },
+    {
+      "source": "click._textwrap",
+      "target": "click._compat",
+      "relation": "imports"
+    },
+    {
+      "source": "click._winconsole",
+      "target": "click._compat",
+      "relation": "imports"
+    },
+    {
+      "source": "click.core",
+      "target": "click",
+      "relation": "imports"
+    },
+    {
+      "source": "click.core",
+      "target": "click._utils",
+      "relation": "imports"
+    },
+    {
+      "source": "click.core",
+      "target": "click.decorators",
+      "relation": "imports"
+    },
+    {
+      "source": "click.core",
+      "target": "click.exceptions",
+      "relation": "imports"
+    },
+    {
+      "source": "click.core",
+      "target": "click.formatting",
+      "relation": "imports"
+    },
+    {
+      "source": "click.core",
+      "target": "click.globals",
+      "relation": "imports"
+    },
+    {
+      "source": "click.core",
+      "target": "click.parser",
+      "relation": "imports"
+    },
+    {
+      "source": "click.core",
+      "target": "click.shell_completion",
+      "relation": "imports"
+    },
+    {
+      "source": "click.core",
+      "target": "click.termui",
+      "relation": "imports"
+    },
+    {
+      "source": "click.core",
+      "target": "click.types",
+      "relation": "imports"
+    },
+    {
+      "source": "click.core",
+      "target": "click.utils",
+      "relation": "imports"
+    },
+    {
+      "source": "click.decorators",
+      "target": "click.core",
+      "relation": "imports"
+    },
+    {
+      "source": "click.decorators",
+      "target": "click.globals",
+      "relation": "imports"
+    },
+    {
+      "source": "click.decorators",
+      "target": "click.utils",
+      "relation": "imports"
+    },
+    {
+      "source": "click.exceptions",
+      "target": "click._compat",
+      "relation": "imports"
+    },
+    {
+      "source": "click.exceptions",
+      "target": "click.globals",
+      "relation": "imports"
+    },
+    {
+      "source": "click.exceptions",
+      "target": "click.utils",
+      "relation": "imports"
+    },
+    {
+      "source": "click.formatting",
+      "target": "click._compat",
+      "relation": "imports"
+    },
+    {
+      "source": "click.formatting",
+      "target": "click._textwrap",
+      "relation": "imports"
+    },
+    {
+      "source": "click.formatting",
+      "target": "click.parser",
+      "relation": "imports"
+    },
+    {
+      "source": "click.parser",
+      "target": "click._utils",
+      "relation": "imports"
+    },
+    {
+      "source": "click.parser",
+      "target": "click.exceptions",
+      "relation": "imports"
+    },
+    {
+      "source": "click.parser",
+      "target": "click.shell_completion",
+      "relation": "imports"
+    },
+    {
+      "source": "click.shell_completion",
+      "target": "click.core",
+      "relation": "imports"
+    },
+    {
+      "source": "click.shell_completion",
+      "target": "click.utils",
+      "relation": "imports"
+    },
+    {
+      "source": "click.termui",
+      "target": "click",
+      "relation": "imports"
+    },
+    {
+      "source": "click.termui",
+      "target": "click._compat",
+      "relation": "imports"
+    },
+    {
+      "source": "click.termui",
+      "target": "click._termui_impl",
+      "relation": "imports"
+    },
+    {
+      "source": "click.termui",
+      "target": "click.exceptions",
+      "relation": "imports"
+    },
+    {
+      "source": "click.termui",
+      "target": "click.globals",
+      "relation": "imports"
+    },
+    {
+      "source": "click.termui",
+      "target": "click.types",
+      "relation": "imports"
+    },
+    {
+      "source": "click.termui",
+      "target": "click.utils",
+      "relation": "imports"
+    },
+    {
+      "source": "click.testing",
+      "target": "click",
+      "relation": "imports"
+    },
+    {
+      "source": "click.testing",
+      "target": "click._compat",
+      "relation": "imports"
+    },
+    {
+      "source": "click.testing",
+      "target": "click.formatting",
+      "relation": "imports"
+    },
+    {
+      "source": "click.testing",
+      "target": "click.termui",
+      "relation": "imports"
+    },
+    {
+      "source": "click.testing",
+      "target": "click.utils",
+      "relation": "imports"
+    },
+    {
+      "source": "click.types",
+      "target": "click._compat",
+      "relation": "imports"
+    },
+    {
+      "source": "click.types",
+      "target": "click.exceptions",
+      "relation": "imports"
+    },
+    {
+      "source": "click.types",
+      "target": "click.shell_completion",
+      "relation": "imports"
+    },
+    {
+      "source": "click.types",
+      "target": "click.utils",
+      "relation": "imports"
+    },
+    {
+      "source": "click.utils",
+      "target": "click._compat",
+      "relation": "imports"
+    },
+    {
+      "source": "click.utils",
+      "target": "click.exceptions",
+      "relation": "imports"
+    },
+    {
+      "source": "click.utils",
+      "target": "click.globals",
+      "relation": "imports"
+    }
+  ],
+  "extension_points": [
+    "click.core.Context",
+    "click.core.Command",
+    "click.core.Group",
+    "click.core.Parameter",
+    "click.core.Option",
+    "click.decorators",
+    "click.testing.CliRunner"
+  ],
+  "extension_point_details": [
+    {
+      "qualified_name": "click.core.Context",
+      "module": "click.core",
+      "class_name": "Context",
+      "file_path": "src/click/core.py",
+      "lineno": 213,
+      "hook_methods": [
+        "get_help",
+        "invoke",
+        "invoke",
+        "invoke"
+      ],
+      "init_params": [
+        "self",
+        "command",
+        "parent",
+        "info_name",
+        "obj",
+        "auto_envvar_prefix",
+        "default_map",
+        "terminal_width",
+        "max_content_width",
+        "resilient_parsing",
+        "allow_extra_args",
+        "allow_interspersed_args",
+        "ignore_unknown_options",
+        "help_option_names",
+        "token_normalize_func",
+        "color",
+        "show_default"
+      ],
+      "bases": []
+    },
+    {
+      "qualified_name": "click.core.Command",
+      "module": "click.core",
+      "class_name": "Command",
+      "file_path": "src/click/core.py",
+      "lineno": 960,
+      "hook_methods": [
+        "get_params",
+        "format_usage",
+        "make_parser",
+        "get_help",
+        "make_context",
+        "parse_args",
+        "invoke",
+        "main",
+        "main",
+        "main"
+      ],
+      "init_params": [
+        "self",
+        "name",
+        "context_settings",
+        "callback",
+        "params",
+        "help",
+        "epilog",
+        "short_help",
+        "options_metavar",
+        "add_help_option",
+        "no_args_is_help",
+        "hidden",
+        "deprecated"
+      ],
+      "bases": []
+    },
+    {
+      "qualified_name": "click.core.Group",
+      "module": "click.core",
+      "class_name": "Group",
+      "file_path": "src/click/core.py",
+      "lineno": 1671,
+      "hook_methods": [
+        "result_callback",
+        "parse_args",
+        "invoke"
+      ],
+      "init_params": [
+        "self",
+        "name",
+        "commands",
+        "invoke_without_command",
+        "no_args_is_help",
+        "subcommand_metavar",
+        "chain",
+        "result_callback",
+        "**kwargs"
+      ],
+      "bases": [
+        "Command"
+      ]
+    },
+    {
+      "qualified_name": "click.core.Parameter",
+      "module": "click.core",
+      "class_name": "Parameter",
+      "file_path": "src/click/core.py",
+      "lineno": 2209,
+      "hook_methods": [
+        "consume_value",
+        "type_cast_value",
+        "process_value",
+        "resolve_envvar_value",
+        "handle_parse_result"
+      ],
+      "init_params": [
+        "self",
+        "param_decls",
+        "type",
+        "required",
+        "default",
+        "callback",
+        "nargs",
+        "multiple",
+        "metavar",
+        "expose_value",
+        "is_eager",
+        "envvar",
+        "shell_complete",
+        "deprecated",
+        "help"
+      ],
+      "bases": [
+        "ABC"
+      ]
+    },
+    {
+      "qualified_name": "click.core.Option",
+      "module": "click.core",
+      "class_name": "Option",
+      "file_path": "src/click/core.py",
+      "lineno": 2891,
+      "hook_methods": [
+        "resolve_envvar_value",
+        "consume_value",
+        "process_value"
+      ],
+      "init_params": [
+        "self",
+        "param_decls",
+        "show_default",
+        "prompt",
+        "confirmation_prompt",
+        "prompt_required",
+        "hide_input",
+        "is_flag",
+        "flag_value",
+        "multiple",
+        "count",
+        "allow_from_autoenv",
+        "type",
+        "help",
+        "hidden",
+        "show_choices",
+        "show_envvar",
+        "deprecated",
+        "**attrs"
+      ],
+      "bases": [
+        "Parameter"
+      ]
+    },
+    {
+      "qualified_name": "click.decorators",
+      "module": "click.decorators",
+      "class_name": "(decorator module)",
+      "file_path": "src/click/decorators.py",
+      "lineno": 1,
+      "hook_methods": [
+        "pass_context",
+        "pass_obj",
+        "make_pass_decorator",
+        "pass_meta_key",
+        "command",
+        "command",
+        "command",
+        "command",
+        "command",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "argument",
+        "option",
+        "confirmation_option",
+        "password_option",
+        "version_option",
+        "custom_version_option",
+        "help_option"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "click.testing.CliRunner",
+      "module": "click.testing",
+      "class_name": "CliRunner",
+      "file_path": "src/click/testing.py",
+      "lineno": 317,
+      "hook_methods": [
+        "invoke"
+      ],
+      "init_params": [
+        "self",
+        "charset",
+        "env",
+        "echo_stdin",
+        "catch_exceptions",
+        "capture"
+      ],
+      "bases": []
+    }
+  ],
+  "hotspots": [
+    "click.core",
+    "click.types",
+    "click._termui_impl",
+    "click.termui",
+    "click.shell_completion"
+  ],
+  "cycles": [
+    [
+      "click._compat",
+      "click._winconsole"
+    ],
+    [
+      "click.exceptions",
+      "click.utils"
+    ],
+    [
+      "click",
+      "click.core",
+      "click.decorators",
+      "click.formatting",
+      "click.parser",
+      "click.shell_completion",
+      "click.termui",
+      "click.types"
+    ]
+  ],
+  "summary": {
+    "total_nodes": 17,
+    "total_edges": 59,
+    "extension_points": 7,
+    "extension_point_modules": [
+      "click.core",
+      "click.decorators",
+      "click.testing"
+    ],
+    "hotspots": [
+      "click.core",
+      "click.types",
+      "click._termui_impl",
+      "click.termui",
+      "click.shell_completion"
+    ],
+    "cycles": 3
+  }
+}

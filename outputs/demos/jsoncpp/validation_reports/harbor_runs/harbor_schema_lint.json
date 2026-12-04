@@ -1,0 +1,32 @@
+{
+  "JSONCPP-001": {
+    "harbor_installed": true,
+    "schema_valid": true,
+    "lint_findings": [],
+    "error": ""
+  },
+  "JSONCPP-002": {
+    "harbor_installed": true,
+    "schema_valid": true,
+    "lint_findings": [],
+    "error": ""
+  },
+  "JSONCPP-003": {
+    "harbor_installed": true,
+    "schema_valid": true,
+    "lint_findings": [],
+    "error": ""
+  },
+  "JSONCPP-004": {
+    "harbor_installed": true,
+    "schema_valid": true,
+    "lint_findings": [],
+    "error": ""
+  },
+  "JSONCPP-005": {
+    "harbor_installed": true,
+    "schema_valid": true,
+    "lint_findings": [],
+    "error": ""
+  }
+}

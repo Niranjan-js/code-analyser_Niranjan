@@ -1,0 +1,2211 @@
+{
+  "modules": [
+    {
+      "path": "include/json/allocator.h",
+      "module_name": "include.json.allocator",
+      "is_package": false,
+      "loc": 91,
+      "complexity": 2,
+      "has_tests": false,
+      "functions": [
+        {
+          "name": "allocate",
+          "lineno": 30,
+          "end_lineno": 30,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "n"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "deallocate",
+          "lineno": 40,
+          "end_lineno": 40,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "p",
+            "n"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "max_size",
+          "lineno": 55,
+          "end_lineno": 55,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "address",
+          "lineno": 57,
+          "end_lineno": 57,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "x"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "address",
+          "lineno": 59,
+          "end_lineno": 59,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "x"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "destroy",
+          "lineno": 64,
+          "end_lineno": 64,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "p"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        }
+      ],
+      "classes": [
+        {
+          "name": "SecureAllocator",
+          "lineno": 16,
+          "end_lineno": 16,
+          "bases": [],
+          "methods": [
+            "allocate",
+            "deallocate",
+            "memset_s",
+            "max_size",
+            "address",
+            "destroy"
+          ],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "rebind",
+          "lineno": 72,
+          "end_lineno": 72,
+          "bases": [],
+          "methods": [],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        }
+      ],
+      "imports": [],
+      "type_imports": []
+    },
+    {
+      "path": "include/json/assertions.h",
+      "module_name": "include.json.assertions",
+      "is_package": false,
+      "loc": 61,
+      "complexity": 9,
+      "has_tests": false,
+      "functions": [],
+      "classes": [],
+      "imports": [
+        "include.json.config"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "include/json/config.h",
+      "module_name": "include.json.config",
+      "is_package": false,
+      "loc": 150,
+      "complexity": 25,
+      "has_tests": true,
+      "functions": [],
+      "classes": [],
+      "imports": [
+        "include.json.allocator",
+        "include.json.version"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "include/json/forwards.h",
+      "module_name": "include.json.forwards",
+      "is_package": false,
+      "loc": 43,
+      "complexity": 2,
+      "has_tests": false,
+      "functions": [],
+      "classes": [],
+      "imports": [
+        "include.json.config"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "include/json/json.h",
+      "module_name": "include.json.json",
+      "is_package": false,
+      "loc": 15,
+      "complexity": 1,
+      "has_tests": true,
+      "functions": [],
+      "classes": [],
+      "imports": [
+        "include.json.config",
+        "include.json.json_features",
+        "include.json.reader",
+        "include.json.value",
+        "include.json.writer"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "include/json/json_features.h",
+      "module_name": "include.json.json_features",
+      "is_package": false,
+      "loc": 62,
+      "complexity": 2,
+      "has_tests": true,
+      "functions": [],
+      "classes": [
+        {
+          "name": "Features",
+          "lineno": 22,
+          "end_lineno": 22,
+          "bases": [],
+          "methods": [
+            "all",
+            "strictMode"
+          ],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "include.json.forwards"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "include/json/reader.h",
+      "module_name": "include.json.reader",
+      "is_package": false,
+      "loc": 437,
+      "complexity": 4,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "CharReader",
+          "lineno": 296,
+          "end_lineno": 296,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "_impl(std::move(impl)"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        }
+      ],
+      "classes": [
+        {
+          "name": "Reader",
+          "lineno": 37,
+          "end_lineno": 37,
+          "bases": [],
+          "methods": [
+            "parse"
+          ],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "StructuredError",
+          "lineno": 47,
+          "end_lineno": 47,
+          "bases": [],
+          "methods": [
+            "Reader",
+            "parse"
+          ],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "Token",
+          "lineno": 176,
+          "end_lineno": 176,
+          "bases": [],
+          "methods": [
+            "readToken",
+            "readTokenSkippingComments",
+            "skipSpaces",
+            "match",
+            "readComment",
+            "readCStyleComment",
+            "readCppStyleComment",
+            "readString",
+            "readNumber",
+            "readValue",
+            "readObject",
+            "readArray",
+            "decodeNumber",
+            "decodeString",
+            "decodeDouble",
+            "decodeUnicodeCodePoint",
+            "decodeUnicodeEscapeSequence",
+            "addError",
+            "recoverFromError",
+            "addErrorAndRecover",
+            "skipUntilSpace",
+            "currentValue",
+            "getNextChar",
+            "getLocationLineAndColumn",
+            "addComment",
+            "containsNewLine",
+            "normalizeEOL"
+          ],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "ErrorInfo",
+          "lineno": 183,
+          "end_lineno": 183,
+          "bases": [],
+          "methods": [
+            "readToken",
+            "readTokenSkippingComments",
+            "skipSpaces",
+            "match",
+            "readComment",
+            "readCStyleComment",
+            "readCppStyleComment",
+            "readString",
+            "readNumber",
+            "readValue",
+            "readObject",
+            "readArray",
+            "decodeNumber",
+            "decodeString",
+            "decodeDouble",
+            "decodeUnicodeCodePoint",
+            "decodeUnicodeEscapeSequence",
+            "addError",
+            "recoverFromError",
+            "addErrorAndRecover",
+            "skipUntilSpace",
+            "currentValue",
+            "getNextChar",
+            "getLocationLineAndColumn",
+            "addComment",
+            "containsNewLine",
+            "normalizeEOL"
+          ],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "CharReader",
+          "lineno": 245,
+          "end_lineno": 245,
+          "bases": [],
+          "methods": [
+            "parse",
+            "getStructuredErrors",
+            "newCharReader"
+          ],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "StructuredError",
+          "lineno": 247,
+          "end_lineno": 247,
+          "bases": [],
+          "methods": [
+            "parse",
+            "getStructuredErrors",
+            "newCharReader",
+            "CharReader"
+          ],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "Factory",
+          "lineno": 278,
+          "end_lineno": 278,
+          "bases": [],
+          "methods": [
+            "newCharReader",
+            "parse",
+            "getStructuredErrors",
+            "CharReader"
+          ],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "Impl",
+          "lineno": 288,
+          "end_lineno": 288,
+          "bases": [],
+          "methods": [
+            "parse",
+            "getStructuredErrors",
+            "CharReader"
+          ],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "CharReaderBuilder",
+          "lineno": 314,
+          "end_lineno": 314,
+          "bases": [
+            "CharReader::Factory"
+          ],
+          "methods": [
+            "newCharReader",
+            "validate"
+          ],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "include.json.json_features",
+        "include.json.value"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "include/json/value.h",
+      "module_name": "include.json.value",
+      "is_package": false,
+      "loc": 967,
+      "complexity": 30,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "StaticString",
+          "lineno": 150,
+          "end_lineno": 150,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "c_str_(czstring"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "c_str",
+          "lineno": 154,
+          "end_lineno": 154,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "setComment",
+          "lineno": 570,
+          "end_lineno": 570,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "comment",
+            "placement"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "setComment",
+          "lineno": 574,
+          "end_lineno": 574,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "comment",
+            "len",
+            "placement"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "setType",
+          "lineno": 619,
+          "end_lineno": 619,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "v"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "isAllocated",
+          "lineno": 622,
+          "end_lineno": 622,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "setIsAllocated",
+          "lineno": 623,
+          "end_lineno": 623,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "v"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "swap",
+          "lineno": 949,
+          "end_lineno": 949,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "a",
+            "b"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        }
+      ],
+      "classes": [
+        {
+          "name": "Exception",
+          "lineno": 68,
+          "end_lineno": 68,
+          "bases": [
+            "std::exception"
+          ],
+          "methods": [
+            "what",
+            "RuntimeError",
+            "LogicError",
+            "throwRuntimeError",
+            "throwLogicError",
+            "StaticString",
+            "c_str"
+          ],
+          "method_signatures": {},
+          "complexity": 10,
+          "decorators": []
+        },
+        {
+          "name": "RuntimeError",
+          "lineno": 84,
+          "end_lineno": 84,
+          "bases": [
+            "Exception"
+          ],
+          "methods": [
+            "LogicError",
+            "throwRuntimeError",
+            "throwLogicError",
+            "StaticString",
+            "c_str"
+          ],
+          "method_signatures": {},
+          "complexity": 10,
+          "decorators": []
+        },
+        {
+          "name": "LogicError",
+          "lineno": 95,
+          "end_lineno": 95,
+          "bases": [
+            "Exception"
+          ],
+          "methods": [
+            "throwRuntimeError",
+            "throwLogicError",
+            "StaticString",
+            "c_str"
+          ],
+          "method_signatures": {},
+          "complexity": 10,
+          "decorators": []
+        },
+        {
+          "name": "StaticString",
+          "lineno": 148,
+          "end_lineno": 148,
+          "bases": [],
+          "methods": [
+            "c_str",
+            "nullSingleton"
+          ],
+          "method_signatures": {},
+          "complexity": 10,
+          "decorators": []
+        },
+        {
+          "name": "Value",
+          "lineno": 194,
+          "end_lineno": 194,
+          "bases": [],
+          "methods": [
+            "nullSingleton",
+            "LargestInt"
+          ],
+          "method_signatures": {},
+          "complexity": 10,
+          "decorators": []
+        },
+        {
+          "name": "CZString",
+          "lineno": 261,
+          "end_lineno": 261,
+          "bases": [],
+          "methods": [
+            "index",
+            "data",
+            "length",
+            "isStaticString",
+            "swap",
+            "Value"
+          ],
+          "method_signatures": {},
+          "complexity": 10,
+          "decorators": []
+        },
+        {
+          "name": "StringStorage",
+          "lineno": 283,
+          "end_lineno": 283,
+          "bases": [],
+          "methods": [
+            "Value",
+            "swap",
+            "swapPayload",
+            "copy"
+          ],
+          "method_signatures": {},
+          "complexity": 10,
+          "decorators": []
+        },
+        {
+          "name": "Comments",
+          "lineno": 658,
+          "end_lineno": 658,
+          "bases": [],
+          "methods": [
+            "has",
+            "get",
+            "set",
+            "asCString",
+            "PathArgument"
+          ],
+          "method_signatures": {},
+          "complexity": 10,
+          "decorators": []
+        },
+        {
+          "name": "PathArgument",
+          "lineno": 714,
+          "end_lineno": 714,
+          "bases": [],
+          "methods": [
+            "Path",
+            "resolve",
+            "make",
+            "makePath",
+            "addPathInArg",
+            "invalidPath",
+            "key",
+            "index"
+          ],
+          "method_signatures": {},
+          "complexity": 10,
+          "decorators": []
+        },
+        {
+          "name": "Path",
+          "lineno": 741,
+          "end_lineno": 741,
+          "bases": [],
+          "methods": [
+            "resolve",
+            "make",
+            "makePath",
+            "addPathInArg",
+            "invalidPath",
+            "key",
+            "index",
+            "name",
+            "JSONCPP_DEPRECATED",
+            "memberName"
+          ],
+          "method_signatures": {},
+          "complexity": 10,
+          "decorators": []
+        },
+        {
+          "name": "ValueIteratorBase",
+          "lineno": 770,
+          "end_lineno": 770,
+          "bases": [],
+          "methods": [
+            "key",
+            "index",
+            "name",
+            "JSONCPP_DEPRECATED",
+            "memberName",
+            "deref",
+            "increment",
+            "decrement",
+            "computeDistance",
+            "isEqual",
+            "copy"
+          ],
+          "method_signatures": {},
+          "complexity": 10,
+          "decorators": []
+        },
+        {
+          "name": "ValueConstIterator",
+          "lineno": 844,
+          "end_lineno": 844,
+          "bases": [
+            "ValueIteratorBase"
+          ],
+          "methods": [
+            "temp",
+            "decrement",
+            "increment",
+            "ValueIterator",
+            "swap"
+          ],
+          "method_signatures": {},
+          "complexity": 10,
+          "decorators": []
+        },
+        {
+          "name": "ValueIterator",
+          "lineno": 895,
+          "end_lineno": 895,
+          "bases": [
+            "ValueIteratorBase"
+          ],
+          "methods": [
+            "temp",
+            "decrement",
+            "increment",
+            "swap"
+          ],
+          "method_signatures": {},
+          "complexity": 10,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "include.json.forwards"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "include/json/version.h",
+      "module_name": "include.json.version",
+      "is_package": false,
+      "loc": 27,
+      "complexity": 2,
+      "has_tests": false,
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "type_imports": []
+    },
+    {
+      "path": "include/json/writer.h",
+      "module_name": "include.json.writer",
+      "is_package": false,
+      "loc": 368,
+      "complexity": 12,
+      "has_tests": true,
+      "functions": [],
+      "classes": [
+        {
+          "name": "StreamWriter",
+          "lineno": 42,
+          "end_lineno": 42,
+          "bases": [],
+          "methods": [
+            "write",
+            "newStreamWriter",
+            "writeString"
+          ],
+          "method_signatures": {},
+          "complexity": 4,
+          "decorators": []
+        },
+        {
+          "name": "Factory",
+          "lineno": 59,
+          "end_lineno": 59,
+          "bases": [],
+          "methods": [
+            "newStreamWriter",
+            "writeString"
+          ],
+          "method_signatures": {},
+          "complexity": 4,
+          "decorators": []
+        },
+        {
+          "name": "StreamWriterBuilder",
+          "lineno": 90,
+          "end_lineno": 90,
+          "bases": [
+            "StreamWriter::Factory"
+          ],
+          "methods": [
+            "newStreamWriter",
+            "validate",
+            "setDefaults",
+            "write"
+          ],
+          "method_signatures": {},
+          "complexity": 4,
+          "decorators": []
+        },
+        {
+          "name": "Writer",
+          "lineno": 151,
+          "end_lineno": 151,
+          "bases": [],
+          "methods": [
+            "write",
+            "FastWriter",
+            "enableYAMLCompatibility",
+            "dropNullPlaceholders",
+            "omitEndingLineFeed",
+            "writeValue"
+          ],
+          "method_signatures": {},
+          "complexity": 4,
+          "decorators": []
+        },
+        {
+          "name": "FastWriter",
+          "lineno": 171,
+          "end_lineno": 171,
+          "bases": [
+            "Writer"
+          ],
+          "methods": [
+            "enableYAMLCompatibility",
+            "dropNullPlaceholders",
+            "omitEndingLineFeed",
+            "write",
+            "writeValue",
+            "StyledWriter",
+            "writeArrayValue",
+            "isMultilineArray",
+            "pushValue",
+            "writeIndent",
+            "writeWithIndent",
+            "indent"
+          ],
+          "method_signatures": {},
+          "complexity": 4,
+          "decorators": []
+        },
+        {
+          "name": "StyledWriter",
+          "lineno": 230,
+          "end_lineno": 230,
+          "bases": [
+            "Writer"
+          ],
+          "methods": [
+            "write",
+            "writeValue",
+            "writeArrayValue",
+            "isMultilineArray",
+            "pushValue",
+            "writeIndent",
+            "writeWithIndent",
+            "indent",
+            "unindent",
+            "writeCommentBeforeValue",
+            "writeCommentAfterValueOnSameLine",
+            "hasCommentForValue",
+            "normalizeEOL",
+            "StyledStreamWriter"
+          ],
+          "method_signatures": {},
+          "complexity": 4,
+          "decorators": []
+        },
+        {
+          "name": "StyledStreamWriter",
+          "lineno": 298,
+          "end_lineno": 298,
+          "bases": [],
+          "methods": [
+            "write",
+            "writeValue",
+            "writeArrayValue",
+            "isMultilineArray",
+            "pushValue",
+            "writeIndent",
+            "writeWithIndent",
+            "indent",
+            "unindent",
+            "writeCommentBeforeValue",
+            "writeCommentAfterValueOnSameLine",
+            "hasCommentForValue",
+            "normalizeEOL",
+            "valueToString",
+            "valueToQuotedString"
+          ],
+          "method_signatures": {},
+          "complexity": 4,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "include.json.value"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "src/lib_json/json_reader.cpp",
+      "module_name": "src.lib_json.json_reader",
+      "is_package": false,
+      "loc": 2016,
+      "complexity": 411,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "parseFromStream",
+          "lineno": 1994,
+          "end_lineno": 1994,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "fact",
+            "sin",
+            "root",
+            "errs"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        }
+      ],
+      "classes": [
+        {
+          "name": "OurFeatures",
+          "lineno": 853,
+          "end_lineno": 853,
+          "bases": [],
+          "methods": [
+            "all",
+            "OurReader",
+            "parse",
+            "getFormattedErrorMessages",
+            "getStructuredErrors",
+            "readToken",
+            "readTokenSkippingComments",
+            "skipSpaces",
+            "skipBom",
+            "match",
+            "readComment",
+            "readCStyleComment",
+            "readCppStyleComment",
+            "readString",
+            "readStringSingleQuote",
+            "readNumber",
+            "readValue",
+            "readObject",
+            "readArray",
+            "decodeNumber",
+            "decodeString",
+            "decodeDouble",
+            "decodeUnicodeCodePoint",
+            "decodeUnicodeEscapeSequence"
+          ],
+          "method_signatures": {},
+          "complexity": 137,
+          "decorators": []
+        },
+        {
+          "name": "OurReader",
+          "lineno": 876,
+          "end_lineno": 876,
+          "bases": [],
+          "methods": [
+            "parse",
+            "getFormattedErrorMessages",
+            "getStructuredErrors",
+            "readToken",
+            "readTokenSkippingComments",
+            "skipSpaces",
+            "skipBom",
+            "match",
+            "readComment",
+            "readCStyleComment",
+            "readCppStyleComment",
+            "readString",
+            "readStringSingleQuote",
+            "readNumber",
+            "readValue",
+            "readObject",
+            "readArray",
+            "decodeNumber",
+            "decodeString",
+            "decodeDouble",
+            "decodeUnicodeCodePoint",
+            "decodeUnicodeEscapeSequence",
+            "addError",
+            "recoverFromError",
+            "addErrorAndRecover",
+            "skipUntilSpace",
+            "currentValue",
+            "getNextChar",
+            "getLocationLineAndColumn"
+          ],
+          "method_signatures": {},
+          "complexity": 137,
+          "decorators": []
+        },
+        {
+          "name": "Token",
+          "lineno": 911,
+          "end_lineno": 911,
+          "bases": [],
+          "methods": [
+            "readToken",
+            "readTokenSkippingComments",
+            "skipSpaces",
+            "skipBom",
+            "match",
+            "readComment",
+            "readCStyleComment",
+            "readCppStyleComment",
+            "readString",
+            "readStringSingleQuote",
+            "readNumber",
+            "readValue",
+            "readObject",
+            "readArray",
+            "decodeNumber",
+            "decodeString",
+            "decodeDouble",
+            "decodeUnicodeCodePoint",
+            "decodeUnicodeEscapeSequence",
+            "addError",
+            "recoverFromError",
+            "addErrorAndRecover",
+            "skipUntilSpace",
+            "currentValue",
+            "getNextChar",
+            "getLocationLineAndColumn",
+            "addComment",
+            "normalizeEOL",
+            "containsNewLine"
+          ],
+          "method_signatures": {},
+          "complexity": 137,
+          "decorators": []
+        },
+        {
+          "name": "ErrorInfo",
+          "lineno": 918,
+          "end_lineno": 918,
+          "bases": [],
+          "methods": [
+            "readToken",
+            "readTokenSkippingComments",
+            "skipSpaces",
+            "skipBom",
+            "match",
+            "readComment",
+            "readCStyleComment",
+            "readCppStyleComment",
+            "readString",
+            "readStringSingleQuote",
+            "readNumber",
+            "readValue",
+            "readObject",
+            "readArray",
+            "decodeNumber",
+            "decodeString",
+            "decodeDouble",
+            "decodeUnicodeCodePoint",
+            "decodeUnicodeEscapeSequence",
+            "addError",
+            "recoverFromError",
+            "addErrorAndRecover",
+            "skipUntilSpace",
+            "currentValue",
+            "getNextChar",
+            "getLocationLineAndColumn",
+            "addComment",
+            "normalizeEOL",
+            "containsNewLine"
+          ],
+          "method_signatures": {},
+          "complexity": 137,
+          "decorators": []
+        },
+        {
+          "name": "OurCharReader",
+          "lineno": 1845,
+          "end_lineno": 1845,
+          "bases": [
+            "CharReader"
+          ],
+          "methods": [
+            "OurImpl",
+            "parse",
+            "getStructuredErrors"
+          ],
+          "method_signatures": {},
+          "complexity": 137,
+          "decorators": []
+        },
+        {
+          "name": "OurImpl",
+          "lineno": 1853,
+          "end_lineno": 1853,
+          "bases": [
+            "Impl"
+          ],
+          "methods": [
+            "parse",
+            "getStructuredErrors",
+            "OurCharReader"
+          ],
+          "method_signatures": {},
+          "complexity": 137,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "include.json.assertions",
+        "include.json.reader",
+        "include.json.value",
+        "src.lib_json.json_tool"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "src/lib_json/json_tool.h",
+      "module_name": "src.lib_json.json_tool",
+      "is_package": false,
+      "loc": 138,
+      "complexity": 19,
+      "has_tests": false,
+      "functions": [
+        {
+          "name": "getDecimalPoint",
+          "lineno": 29,
+          "end_lineno": 29,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "codePointToUTF8",
+          "lineno": 39,
+          "end_lineno": 39,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "cp"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "uintToString",
+          "lineno": 81,
+          "end_lineno": 81,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value",
+            "current"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "fixZerosInTheEnd",
+          "lineno": 120,
+          "end_lineno": 120,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "begin",
+            "end",
+            "precision"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        }
+      ],
+      "classes": [],
+      "imports": [
+        "include.json.config"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "src/lib_json/json_value.cpp",
+      "module_name": "src.lib_json.json_value",
+      "is_package": false,
+      "loc": 1636,
+      "complexity": 336,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "msvc_pre1900_c99_vsnprintf",
+          "lineno": 23,
+          "end_lineno": 23,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "outBuf",
+            "size",
+            "format",
+            "ap"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "msvc_pre1900_c99_snprintf",
+          "lineno": 33,
+          "end_lineno": 33,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "outBuf",
+            "size",
+            "format",
+            "..."
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "cloneUnique",
+          "lineno": 52,
+          "end_lineno": 52,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "p"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "InRange",
+          "lineno": 87,
+          "end_lineno": 87,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "d",
+            "min",
+            "max"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "integerToDouble",
+          "lineno": 93,
+          "end_lineno": 93,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "InRange",
+          "lineno": 103,
+          "end_lineno": 103,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "d",
+            "min",
+            "max"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "duplicateStringValue",
+          "lineno": 115,
+          "end_lineno": 115,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value",
+            "length"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "duplicateAndPrefixStringValue",
+          "lineno": 133,
+          "end_lineno": 133,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value",
+            "length"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "decodePrefixedString",
+          "lineno": 153,
+          "end_lineno": 153,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "isPrefixed",
+            "prefixed",
+            "length",
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "releasePrefixedStringValue",
+          "lineno": 167,
+          "end_lineno": 167,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "releaseStringValue",
+          "lineno": 175,
+          "end_lineno": 175,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value",
+            "length"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "releasePrefixedStringValue",
+          "lineno": 182,
+          "end_lineno": 182,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "releaseStringValue",
+          "lineno": 183,
+          "end_lineno": 183,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value",
+            "unsigned"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "throwRuntimeError",
+          "lineno": 208,
+          "end_lineno": 208,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "msg"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "throwLogicError",
+          "lineno": 211,
+          "end_lineno": 211,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "msg"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "throwRuntimeError",
+          "lineno": 215,
+          "end_lineno": 215,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "msg"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "throwLogicError",
+          "lineno": 219,
+          "end_lineno": 219,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "msg"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "bool",
+          "lineno": 888,
+          "end_lineno": 888,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "IsIntegral",
+          "lineno": 1252,
+          "end_lineno": 1252,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "d"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        }
+      ],
+      "classes": [],
+      "imports": [
+        "include.json.assertions",
+        "include.json.value",
+        "include.json.writer"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "src/lib_json/json_writer.cpp",
+      "module_name": "src.lib_json.json_writer",
+      "is_package": false,
+      "loc": 1264,
+      "complexity": 214,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "valueToString",
+          "lineno": 94,
+          "end_lineno": 94,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "valueToString",
+          "lineno": 110,
+          "end_lineno": 110,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "valueToString",
+          "lineno": 120,
+          "end_lineno": 120,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "valueToString",
+          "lineno": 122,
+          "end_lineno": 122,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "valueToString",
+          "lineno": 127,
+          "end_lineno": 127,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value",
+            "useSpecialFloats",
+            "precision",
+            "precisionType"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "valueToString",
+          "lineno": 174,
+          "end_lineno": 174,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value",
+            "precision",
+            "precisionType"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "valueToString",
+          "lineno": 179,
+          "end_lineno": 179,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "doesAnyCharRequireEscaping",
+          "lineno": 181,
+          "end_lineno": 181,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "s",
+            "n"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "utf8ToCodepoint",
+          "lineno": 189,
+          "end_lineno": 189,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "s",
+            "e"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "toHex16Bit",
+          "lineno": 257,
+          "end_lineno": 257,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "x"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "appendRaw",
+          "lineno": 268,
+          "end_lineno": 268,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "result",
+            "ch"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "appendHex",
+          "lineno": 272,
+          "end_lineno": 272,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "result",
+            "ch"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "valueToQuotedStringN",
+          "lineno": 276,
+          "end_lineno": 276,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value",
+            "length",
+            "false"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "valueToQuotedString",
+          "lineno": 353,
+          "end_lineno": 353,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "valueToQuotedString",
+          "lineno": 357,
+          "end_lineno": 357,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value",
+            "length"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "writeString",
+          "lineno": 1250,
+          "end_lineno": 1250,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "factory",
+            "root"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        }
+      ],
+      "classes": [
+        {
+          "name": "CommentStyle",
+          "lineno": 874,
+          "end_lineno": 874,
+          "bases": [],
+          "methods": [
+            "BuiltStyledStreamWriter",
+            "write",
+            "writeValue",
+            "writeArrayValue",
+            "isMultilineArray",
+            "pushValue",
+            "writeIndent",
+            "writeWithIndent",
+            "indent",
+            "unindent",
+            "writeCommentBeforeValue",
+            "writeCommentAfterValueOnSameLine",
+            "hasCommentForValue",
+            "colonSymbol_",
+            "endingLineFeedSymbol_",
+            "addChildValues_",
+            "useSpecialFloats_",
+            "precision_"
+          ],
+          "method_signatures": {},
+          "complexity": 71,
+          "decorators": []
+        },
+        {
+          "name": "BuiltStyledStreamWriter",
+          "lineno": 883,
+          "end_lineno": 883,
+          "bases": [
+            "StreamWriter"
+          ],
+          "methods": [
+            "write",
+            "writeValue",
+            "writeArrayValue",
+            "isMultilineArray",
+            "pushValue",
+            "writeIndent",
+            "writeWithIndent",
+            "indent",
+            "unindent",
+            "writeCommentBeforeValue",
+            "writeCommentAfterValueOnSameLine",
+            "hasCommentForValue",
+            "colonSymbol_",
+            "endingLineFeedSymbol_",
+            "addChildValues_",
+            "useSpecialFloats_",
+            "precision_"
+          ],
+          "method_signatures": {},
+          "complexity": 71,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "include.json.writer",
+        "src.lib_json.json_tool"
+      ],
+      "type_imports": []
+    }
+  ],
+  "all_public_functions": [
+    "include.json.allocator.allocate",
+    "include.json.allocator.deallocate",
+    "include.json.allocator.max_size",
+    "include.json.allocator.address",
+    "include.json.allocator.address",
+    "include.json.allocator.destroy",
+    "include.json.reader.CharReader",
+    "include.json.value.StaticString",
+    "include.json.value.c_str",
+    "include.json.value.setComment",
+    "include.json.value.setComment",
+    "include.json.value.setType",
+    "include.json.value.isAllocated",
+    "include.json.value.setIsAllocated",
+    "include.json.value.swap",
+    "src.lib_json.json_reader.parseFromStream",
+    "src.lib_json.json_tool.getDecimalPoint",
+    "src.lib_json.json_tool.codePointToUTF8",
+    "src.lib_json.json_tool.uintToString",
+    "src.lib_json.json_tool.fixZerosInTheEnd",
+    "src.lib_json.json_value.msvc_pre1900_c99_vsnprintf",
+    "src.lib_json.json_value.msvc_pre1900_c99_snprintf",
+    "src.lib_json.json_value.cloneUnique",
+    "src.lib_json.json_value.InRange",
+    "src.lib_json.json_value.integerToDouble",
+    "src.lib_json.json_value.InRange",
+    "src.lib_json.json_value.duplicateStringValue",
+    "src.lib_json.json_value.duplicateAndPrefixStringValue",
+    "src.lib_json.json_value.decodePrefixedString",
+    "src.lib_json.json_value.releasePrefixedStringValue",
+    "src.lib_json.json_value.releaseStringValue",
+    "src.lib_json.json_value.releasePrefixedStringValue",
+    "src.lib_json.json_value.releaseStringValue",
+    "src.lib_json.json_value.throwRuntimeError",
+    "src.lib_json.json_value.throwLogicError",
+    "src.lib_json.json_value.throwRuntimeError",
+    "src.lib_json.json_value.throwLogicError",
+    "src.lib_json.json_value.bool",
+    "src.lib_json.json_value.IsIntegral",
+    "src.lib_json.json_writer.valueToString",
+    "src.lib_json.json_writer.valueToString",
+    "src.lib_json.json_writer.valueToString",
+    "src.lib_json.json_writer.valueToString",
+    "src.lib_json.json_writer.valueToString",
+    "src.lib_json.json_writer.valueToString",
+    "src.lib_json.json_writer.valueToString",
+    "src.lib_json.json_writer.doesAnyCharRequireEscaping",
+    "src.lib_json.json_writer.utf8ToCodepoint",
+    "src.lib_json.json_writer.toHex16Bit",
+    "src.lib_json.json_writer.appendRaw",
+    "src.lib_json.json_writer.appendHex",
+    "src.lib_json.json_writer.valueToQuotedStringN",
+    "src.lib_json.json_writer.valueToQuotedString",
+    "src.lib_json.json_writer.valueToQuotedString",
+    "src.lib_json.json_writer.writeString"
+  ],
+  "all_public_classes": [
+    "include.json.allocator.SecureAllocator",
+    "include.json.allocator.rebind",
+    "include.json.json_features.Features",
+    "include.json.reader.Reader",
+    "include.json.reader.StructuredError",
+    "include.json.reader.Token",
+    "include.json.reader.ErrorInfo",
+    "include.json.reader.CharReader",
+    "include.json.reader.StructuredError",
+    "include.json.reader.Factory",
+    "include.json.reader.Impl",
+    "include.json.reader.CharReaderBuilder",
+    "include.json.value.Exception",
+    "include.json.value.RuntimeError",
+    "include.json.value.LogicError",
+    "include.json.value.StaticString",
+    "include.json.value.Value",
+    "include.json.value.CZString",
+    "include.json.value.StringStorage",
+    "include.json.value.Comments",
+    "include.json.value.PathArgument",
+    "include.json.value.Path",
+    "include.json.value.ValueIteratorBase",
+    "include.json.value.ValueConstIterator",
+    "include.json.value.ValueIterator",
+    "include.json.writer.StreamWriter",
+    "include.json.writer.Factory",
+    "include.json.writer.StreamWriterBuilder",
+    "include.json.writer.Writer",
+    "include.json.writer.FastWriter",
+    "include.json.writer.StyledWriter",
+    "include.json.writer.StyledStreamWriter",
+    "src.lib_json.json_reader.OurFeatures",
+    "src.lib_json.json_reader.OurReader",
+    "src.lib_json.json_reader.Token",
+    "src.lib_json.json_reader.ErrorInfo",
+    "src.lib_json.json_reader.OurCharReader",
+    "src.lib_json.json_reader.OurImpl",
+    "src.lib_json.json_writer.CommentStyle",
+    "src.lib_json.json_writer.BuiltStyledStreamWriter"
+  ],
+  "decorator_usage": {},
+  "extension_points": [
+    "include.json.reader.Reader",
+    "include.json.reader.StructuredError",
+    "include.json.reader.CharReader",
+    "include.json.reader.Factory",
+    "include.json.reader.Impl",
+    "include.json.reader.CharReaderBuilder",
+    "include.json.value.Exception",
+    "include.json.value.Comments",
+    "include.json.value.ValueIteratorBase",
+    "include.json.writer.StreamWriter",
+    "include.json.writer.Factory",
+    "include.json.writer.StreamWriterBuilder",
+    "include.json.writer.Writer",
+    "include.json.writer.FastWriter",
+    "include.json.writer.StyledWriter",
+    "include.json.writer.StyledStreamWriter",
+    "src.lib_json.json_reader.OurFeatures",
+    "src.lib_json.json_reader.OurReader",
+    "src.lib_json.json_reader.OurCharReader",
+    "src.lib_json.json_reader.OurImpl",
+    "src.lib_json.json_writer.CommentStyle",
+    "src.lib_json.json_writer.BuiltStyledStreamWriter"
+  ],
+  "extension_point_details": [
+    {
+      "qualified_name": "include.json.reader.Reader",
+      "module": "include.json.reader",
+      "class_name": "Reader",
+      "file_path": "include/json/reader.h",
+      "lineno": 37,
+      "hook_methods": [
+        "parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "include.json.reader.StructuredError",
+      "module": "include.json.reader",
+      "class_name": "StructuredError",
+      "file_path": "include/json/reader.h",
+      "lineno": 47,
+      "hook_methods": [
+        "parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "include.json.reader.CharReader",
+      "module": "include.json.reader",
+      "class_name": "CharReader",
+      "file_path": "include/json/reader.h",
+      "lineno": 245,
+      "hook_methods": [
+        "parse",
+        "newCharReader"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "include.json.reader.Factory",
+      "module": "include.json.reader",
+      "class_name": "Factory",
+      "file_path": "include/json/reader.h",
+      "lineno": 278,
+      "hook_methods": [
+        "newCharReader",
+        "parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "include.json.reader.Impl",
+      "module": "include.json.reader",
+      "class_name": "Impl",
+      "file_path": "include/json/reader.h",
+      "lineno": 288,
+      "hook_methods": [
+        "parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "include.json.reader.CharReaderBuilder",
+      "module": "include.json.reader",
+      "class_name": "CharReaderBuilder",
+      "file_path": "include/json/reader.h",
+      "lineno": 314,
+      "hook_methods": [
+        "newCharReader"
+      ],
+      "init_params": [],
+      "bases": [
+        "CharReader::Factory"
+      ]
+    },
+    {
+      "qualified_name": "include.json.value.Exception",
+      "module": "include.json.value",
+      "class_name": "Exception",
+      "file_path": "include/json/value.h",
+      "lineno": 68,
+      "hook_methods": [
+        "what",
+        "RuntimeError",
+        "LogicError",
+        "throwRuntimeError",
+        "throwLogicError"
+      ],
+      "init_params": [],
+      "bases": [
+        "std::exception"
+      ]
+    },
+    {
+      "qualified_name": "include.json.value.Comments",
+      "module": "include.json.value",
+      "class_name": "Comments",
+      "file_path": "include/json/value.h",
+      "lineno": 658,
+      "hook_methods": [
+        "get"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "include.json.value.ValueIteratorBase",
+      "module": "include.json.value",
+      "class_name": "ValueIteratorBase",
+      "file_path": "include/json/value.h",
+      "lineno": 770,
+      "hook_methods": [
+        "key",
+        "index",
+        "name",
+        "JSONCPP_DEPRECATED",
+        "memberName"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "include.json.writer.StreamWriter",
+      "module": "include.json.writer",
+      "class_name": "StreamWriter",
+      "file_path": "include/json/writer.h",
+      "lineno": 42,
+      "hook_methods": [
+        "write",
+        "newStreamWriter"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "include.json.writer.Factory",
+      "module": "include.json.writer",
+      "class_name": "Factory",
+      "file_path": "include/json/writer.h",
+      "lineno": 59,
+      "hook_methods": [
+        "newStreamWriter"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "include.json.writer.StreamWriterBuilder",
+      "module": "include.json.writer",
+      "class_name": "StreamWriterBuilder",
+      "file_path": "include/json/writer.h",
+      "lineno": 90,
+      "hook_methods": [
+        "newStreamWriter",
+        "write"
+      ],
+      "init_params": [],
+      "bases": [
+        "StreamWriter::Factory"
+      ]
+    },
+    {
+      "qualified_name": "include.json.writer.Writer",
+      "module": "include.json.writer",
+      "class_name": "Writer",
+      "file_path": "include/json/writer.h",
+      "lineno": 151,
+      "hook_methods": [
+        "write"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "include.json.writer.FastWriter",
+      "module": "include.json.writer",
+      "class_name": "FastWriter",
+      "file_path": "include/json/writer.h",
+      "lineno": 171,
+      "hook_methods": [
+        "write"
+      ],
+      "init_params": [],
+      "bases": [
+        "Writer"
+      ]
+    },
+    {
+      "qualified_name": "include.json.writer.StyledWriter",
+      "module": "include.json.writer",
+      "class_name": "StyledWriter",
+      "file_path": "include/json/writer.h",
+      "lineno": 230,
+      "hook_methods": [
+        "write"
+      ],
+      "init_params": [],
+      "bases": [
+        "Writer"
+      ]
+    },
+    {
+      "qualified_name": "include.json.writer.StyledStreamWriter",
+      "module": "include.json.writer",
+      "class_name": "StyledStreamWriter",
+      "file_path": "include/json/writer.h",
+      "lineno": 298,
+      "hook_methods": [
+        "write"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "src.lib_json.json_reader.OurFeatures",
+      "module": "src.lib_json.json_reader",
+      "class_name": "OurFeatures",
+      "file_path": "src/lib_json/json_reader.cpp",
+      "lineno": 853,
+      "hook_methods": [
+        "parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "src.lib_json.json_reader.OurReader",
+      "module": "src.lib_json.json_reader",
+      "class_name": "OurReader",
+      "file_path": "src/lib_json/json_reader.cpp",
+      "lineno": 876,
+      "hook_methods": [
+        "parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "src.lib_json.json_reader.OurCharReader",
+      "module": "src.lib_json.json_reader",
+      "class_name": "OurCharReader",
+      "file_path": "src/lib_json/json_reader.cpp",
+      "lineno": 1845,
+      "hook_methods": [
+        "parse"
+      ],
+      "init_params": [],
+      "bases": [
+        "CharReader"
+      ]
+    },
+    {
+      "qualified_name": "src.lib_json.json_reader.OurImpl",
+      "module": "src.lib_json.json_reader",
+      "class_name": "OurImpl",
+      "file_path": "src/lib_json/json_reader.cpp",
+      "lineno": 1853,
+      "hook_methods": [
+        "parse"
+      ],
+      "init_params": [],
+      "bases": [
+        "Impl"
+      ]
+    },
+    {
+      "qualified_name": "src.lib_json.json_writer.CommentStyle",
+      "module": "src.lib_json.json_writer",
+      "class_name": "CommentStyle",
+      "file_path": "src/lib_json/json_writer.cpp",
+      "lineno": 874,
+      "hook_methods": [
+        "write"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "src.lib_json.json_writer.BuiltStyledStreamWriter",
+      "module": "src.lib_json.json_writer",
+      "class_name": "BuiltStyledStreamWriter",
+      "file_path": "src/lib_json/json_writer.cpp",
+      "lineno": 883,
+      "hook_methods": [
+        "write"
+      ],
+      "init_params": [],
+      "bases": [
+        "StreamWriter"
+      ]
+    }
+  ]
+}

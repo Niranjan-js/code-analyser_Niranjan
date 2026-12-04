@@ -1,0 +1,4 @@
+[
+  "/tests/feature_tests/test_zod_004_feature.test.ts::getSchemaDepth and collectSchemaPaths measure nested shapes",
+  "/tests/feature_tests/test_zod_004_feature.test.ts::assertMaxSchemaDepth handles unions and throws when depth exceeds maxDepth"
+]

@@ -1,0 +1,227 @@
+[
+  {
+    "task_id": "JSONCPP-001",
+    "is_novel": true,
+    "confidence": 1.0,
+    "verdict": "NOVEL (confidence=1.00)",
+    "evidence_for": [
+      "Target modules ['include/json/pointer.h', 'src/lib_json/json_pointer.cpp'] do not exist in baseline",
+      "Symbols ['resolvePointer', 'setPointer'] absent from production AST",
+      "Keywords ['resolvePointer', 'setPointer'] absent across 14 source files",
+      "Test functions ['jsoncpp_001_cpp_contract'] absent across 6 test files",
+      "Semantic similarity max=0.098 < 0.78 (nearest baseline concept: include/json/allocator.h)"
+    ],
+    "evidence_against": [],
+    "checks": {
+      "module_hits": [],
+      "symbol_hits": [],
+      "signature_hits": [],
+      "keyword_hits": [],
+      "test_hits": [],
+      "semantic_similarity": {
+        "executed": true,
+        "max_similarity": 0.098,
+        "threshold": 0.78,
+        "nearest_unit": "include/json/allocator.h",
+        "top_matches": [
+          {
+            "unit": "include/json/allocator.h",
+            "similarity": 0.098
+          },
+          {
+            "unit": "include/json/reader.h",
+            "similarity": 0.0902
+          },
+          {
+            "unit": "include/json/forwards.h",
+            "similarity": 0.0875
+          }
+        ],
+        "collision": false
+      },
+      "prod_files_scanned": 14,
+      "test_files_scanned": 6,
+      "language": "cpp"
+    }
+  },
+  {
+    "task_id": "JSONCPP-002",
+    "is_novel": true,
+    "confidence": 1.0,
+    "verdict": "NOVEL (confidence=1.00)",
+    "evidence_for": [
+      "Target modules ['include/json/canonical_writer.h', 'src/lib_json/json_canonical_writer.cpp'] do not exist in baseline",
+      "Symbols ['CanonicalWriter', 'writeCanonical'] absent from production AST",
+      "Keywords ['CanonicalWriter', 'writeCanonical'] absent across 14 source files",
+      "Test functions ['jsoncpp_002_cpp_contract'] absent across 6 test files",
+      "Semantic similarity max=0.160 < 0.78 (nearest baseline concept: include/json/writer.h)"
+    ],
+    "evidence_against": [],
+    "checks": {
+      "module_hits": [],
+      "symbol_hits": [],
+      "signature_hits": [],
+      "keyword_hits": [],
+      "test_hits": [],
+      "semantic_similarity": {
+        "executed": true,
+        "max_similarity": 0.1601,
+        "threshold": 0.78,
+        "nearest_unit": "include/json/writer.h",
+        "top_matches": [
+          {
+            "unit": "include/json/writer.h",
+            "similarity": 0.1601
+          },
+          {
+            "unit": "include/json/forwards.h",
+            "similarity": 0.1572
+          },
+          {
+            "unit": "include/json/reader.h",
+            "similarity": 0.1152
+          }
+        ],
+        "collision": false
+      },
+      "prod_files_scanned": 14,
+      "test_files_scanned": 6,
+      "language": "cpp"
+    }
+  },
+  {
+    "task_id": "JSONCPP-003",
+    "is_novel": true,
+    "confidence": 1.0,
+    "verdict": "NOVEL (confidence=1.00)",
+    "evidence_for": [
+      "Target modules ['include/json/diff_merge.h', 'src/lib_json/json_diff_merge.cpp'] do not exist in baseline",
+      "Symbols ['applyMergePatch', 'computeMergePatch'] absent from production AST",
+      "Keywords ['applyMergePatch', 'computeMergePatch'] absent across 14 source files",
+      "Test functions ['jsoncpp_003_cpp_contract'] absent across 6 test files",
+      "Semantic similarity max=0.083 < 0.78 (nearest baseline concept: include/json/version.h)"
+    ],
+    "evidence_against": [],
+    "checks": {
+      "module_hits": [],
+      "symbol_hits": [],
+      "signature_hits": [],
+      "keyword_hits": [],
+      "test_hits": [],
+      "semantic_similarity": {
+        "executed": true,
+        "max_similarity": 0.0825,
+        "threshold": 0.78,
+        "nearest_unit": "include/json/version.h",
+        "top_matches": [
+          {
+            "unit": "include/json/version.h",
+            "similarity": 0.0825
+          },
+          {
+            "unit": "include/json/json_features.h",
+            "similarity": 0.0664
+          },
+          {
+            "unit": "include/json/json.h",
+            "similarity": 0.0575
+          }
+        ],
+        "collision": false
+      },
+      "prod_files_scanned": 14,
+      "test_files_scanned": 6,
+      "language": "cpp"
+    }
+  },
+  {
+    "task_id": "JSONCPP-004",
+    "is_novel": true,
+    "confidence": 1.0,
+    "verdict": "NOVEL (confidence=1.00)",
+    "evidence_for": [
+      "Target modules ['include/json/flatten.h', 'src/lib_json/json_flatten.cpp'] do not exist in baseline",
+      "Symbols ['flattenJson', 'countJsonLeaves'] absent from production AST",
+      "Keywords ['flattenJson', 'countJsonLeaves'] absent across 14 source files",
+      "Test functions ['jsoncpp_004_cpp_contract'] absent across 6 test files",
+      "Semantic similarity max=0.094 < 0.78 (nearest baseline concept: include/json/reader.h)"
+    ],
+    "evidence_against": [],
+    "checks": {
+      "module_hits": [],
+      "symbol_hits": [],
+      "signature_hits": [],
+      "keyword_hits": [],
+      "test_hits": [],
+      "semantic_similarity": {
+        "executed": true,
+        "max_similarity": 0.0936,
+        "threshold": 0.78,
+        "nearest_unit": "include/json/reader.h",
+        "top_matches": [
+          {
+            "unit": "include/json/reader.h",
+            "similarity": 0.0936
+          },
+          {
+            "unit": "include/json/json.h",
+            "similarity": 0.063
+          },
+          {
+            "unit": "include/json/value.h",
+            "similarity": 0.0597
+          }
+        ],
+        "collision": false
+      },
+      "prod_files_scanned": 14,
+      "test_files_scanned": 6,
+      "language": "cpp"
+    }
+  },
+  {
+    "task_id": "JSONCPP-005",
+    "is_novel": true,
+    "confidence": 1.0,
+    "verdict": "NOVEL (confidence=1.00)",
+    "evidence_for": [
+      "Target modules ['include/json/validator.h', 'src/lib_json/json_validator.cpp'] do not exist in baseline",
+      "Symbols ['SchemaFieldRule', 'JsonShapeValidator'] absent from production AST",
+      "Keywords ['SchemaFieldRule', 'JsonShapeValidator'] absent across 14 source files",
+      "Test functions ['jsoncpp_005_cpp_contract'] absent across 6 test files",
+      "Semantic similarity max=0.116 < 0.78 (nearest baseline concept: include/json/reader.h)"
+    ],
+    "evidence_against": [],
+    "checks": {
+      "module_hits": [],
+      "symbol_hits": [],
+      "signature_hits": [],
+      "keyword_hits": [],
+      "test_hits": [],
+      "semantic_similarity": {
+        "executed": true,
+        "max_similarity": 0.1158,
+        "threshold": 0.78,
+        "nearest_unit": "include/json/reader.h",
+        "top_matches": [
+          {
+            "unit": "include/json/reader.h",
+            "similarity": 0.1158
+          },
+          {
+            "unit": "include/json/value.h",
+            "similarity": 0.105
+          },
+          {
+            "unit": "src/lib_json/json_reader.cpp",
+            "similarity": 0.0993
+          }
+        ],
+        "collision": false
+      },
+      "prod_files_scanned": 14,
+      "test_files_scanned": 6,
+      "language": "cpp"
+    }
+  }
+]

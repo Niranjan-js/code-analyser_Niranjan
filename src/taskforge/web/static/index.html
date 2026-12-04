@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NIRAN TASKFORGE AI — Architecture Intelligence Edition</title>
+  <link rel="icon" href="data:," />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=Crimson+Pro:wght@600;700&family=Source+Code+Pro:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <link rel="stylesheet" href="/static/styles.css?v=20261204d" />
+  <script src="/static/app.js?v=20261204d" defer></script>
+</head>
+<body class="bp-bg-surface bp-text font-body antialiased">
+  <div class="min-h-screen flex flex-col bp-bg-surface">
+
+    <!-- Persistent Top Bar -->
+    <header class="bp-bg-lowest border-b bp-border px-gutter-lg py-gutter-sm flex flex-wrap items-center justify-between gap-gutter-md sticky top-0 z-30">
+      <div class="flex flex-wrap items-center gap-gutter-md">
+        <!-- Brand -->
+        <button type="button" onclick="navigatePhase(1)" class="flex items-center gap-2.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#95002A]">
+          <div class="w-8 h-8 rounded-sm bp-primary-btn border flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">architecture</span>
+          </div>
+          <div>
+            <div class="font-headline text-title-lg bp-text leading-none">NIRAN TASKFORGE AI</div>
+            <div class="font-label text-label-sm bp-text-muted mt-0.5">Architecture Intelligence Edition</div>
+          </div>
+        </button>
+
+        <div class="h-6 w-px bp-bg-container hidden sm:block"></div>
+
+        <!-- Repository Picker (Dynamic from /api/config) -->
+        <div id="repo-picker" class="flex items-center gap-1.5" role="group" aria-label="Target repository">
+          <span class="font-label text-label-sm bp-text-muted">Loading repos...</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-sm">
+        <!-- Baseline Pill -->
+        <div id="baseline-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bp-bg-low border bp-border bp-text">
+          <span class="material-symbols-outlined text-[15px] bp-text-secondary" aria-hidden="true">verified</span>
+          <span id="baseline-sha" class="font-mono text-mono-sm bp-text-muted">...</span>
+          <span class="bp-text-muted">|</span>
+          <span id="baseline-tests" class="font-label text-label-md bp-text-secondary tabular-nums">Loading baseline...</span>
+        </div>
+
+        <!-- Theme Switcher -->
+        <button id="theme-toggle-btn" type="button" onclick="toggleTheme()" title="Toggle Light / Dark Blueprint Theme" class="inline-flex items-center justify-center w-8 h-8 rounded-sm bp-bg-lowest border bp-border bp-text hover:bp-border-strong transition-colors">
+          <span id="theme-icon" class="material-symbols-outlined text-[17px]" aria-hidden="true">dark_mode</span>
+        </button>
+
+        <!-- Pipeline Console Drawer Toggle -->
+        <button id="console-toggle-btn" type="button" onclick="toggleJobDrawer()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bp-bg-lowest border bp-border bp-text hover:bp-border-strong transition-colors">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">terminal</span>
+          <span class="font-label text-label-md">Console</span>
+          <span id="job-status-badge" class="hidden font-mono text-mono-sm px-1.5 py-0.2 rounded-full bp-chip-active">idle</span>
+        </button>
+
+        <!-- Run Pipeline Action -->
+        <button id="run-pipeline-btn" type="button" onclick="openRunModal()" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-1.5 rounded-sm bp-primary-btn border transition-colors">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+          <span class="font-label text-label-lg">Run Pipeline</span>
+        </button>
+
+        <!-- Upload File & Instant Manual Input -->
+        <button type="button" onclick="openUploadModal()" title="Upload file or paste instant manual code" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-sm bp-bg-lowest border bp-border bp-text hover:bp-border-strong transition-colors">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">upload_file</span>
+          <span class="font-label text-label-md">Upload / Input</span>
+        </button>
+
+        <!-- Download PDF -->
+        <button type="button" onclick="downloadPDF()" title="Download PDF report" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-sm bp-bg-lowest border bp-border bp-text hover:bp-border-strong transition-colors">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">picture_as_pdf</span>
+          <span class="font-label text-label-md">PDF</span>
+        </button>
+
+        <!-- History -->
+        <button type="button" onclick="openHistoryModal()" title="Analysis history" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-sm bp-bg-lowest border bp-border bp-text hover:bp-border-strong transition-colors">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">history</span>
+        </button>
+
+        <!-- Settings (API Keys) -->
+        <button type="button" onclick="openSettingsModal()" title="API Keys & Settings" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-sm bp-bg-lowest border bp-border bp-text hover:bp-border-strong transition-colors">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">settings</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 7-Phase Interactive Pipeline Stepper (P7 = Security) -->
+    <nav aria-label="7-phase pipeline workflow" class="bp-bg-low border-b bp-border px-gutter-lg py-2 overflow-x-auto">
+      <ol id="phase-stepper" class="grid grid-cols-7 gap-2 min-w-[1120px]">
+        <!-- Hydrated dynamically by app.js -->
+      </ol>
+    </nav>
+
+
+  <!-- ================================================================== -->
+    <!-- VIEW 1 (P1): Architecture Intelligence — Archify Explorer          -->
+    <!-- ================================================================== -->
+    <main id="view-archify" class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+      <!-- Left 67%: Canvas & Mermaid Explorer -->
+      <section class="lg:col-span-8 flex flex-col bp-bg-surface border-b lg:border-b-0 lg:border-r bp-border">
+        <!-- Toolbar -->
+        <div class="px-gutter-lg py-gutter-md bp-bg-lowest border-b bp-border flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="font-headline text-headline-md bp-text">Architecture Intelligence</h1>
+              <span id="archify-origin-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bp-bg-low border bp-border bp-text-muted">
+                <span class="material-symbols-outlined text-[13px]" aria-hidden="true">code</span>
+                <span id="archify-origin-text" class="font-label text-label-sm">AST-Generated Archify</span>
+              </span>
+            </div>
+            <p id="arch-subtitle" class="font-body text-body-sm bp-text-muted mt-0.5 tabular-nums">Loading Architecture IR...</p>
+          </div>
+
+          <div role="tablist" aria-label="Architecture canvas view" class="inline-flex items-center bp-bg-low border bp-border rounded-sm p-0.5 gap-1">
+            <button role="tab" id="tab-graph" aria-selected="true" onclick="switchCanvasTab('graph')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bp-bg-lowest bp-text-primary border bp-border transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">hub</span>
+              <span class="font-label text-label-md">Interactive Graph</span>
+            </button>
+            <button role="tab" id="tab-mermaid" aria-selected="false" onclick="switchCanvasTab('mermaid')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bp-text-muted border border-transparent hover:bp-text transition-colors">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">account_tree</span>
+              <span class="font-label text-label-md">Mermaid Diagrams</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Graph Filter & Search Bar -->
+        <div id="graph-filter-bar" class="px-gutter-lg py-2.5 bp-bg-low border-b bp-border flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-label text-label-sm bp-text-muted mr-1">Highlight:</span>
+            <button id="filter-ext" type="button" aria-pressed="true" onclick="toggleGraphFilter('ext')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border bp-chip-active transition-colors">
+              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+              <span id="filter-ext-label" class="font-label text-label-md">Extension Points</span>
+            </button>
+            <button id="filter-cycles" type="button" aria-pressed="false" onclick="toggleGraphFilter('cycles')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bp-bg-lowest bp-text-muted border bp-border hover:bp-border-strong transition-colors">
+              <span id="filter-cycles-label" class="font-label text-label-md">Dependency Cycles</span>
+            </button>
+            <button id="filter-hotspots" type="button" aria-pressed="false" onclick="toggleGraphFilter('hotspots')" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bp-bg-lowest bp-text-muted border bp-border hover:bp-border-strong transition-colors">
+              <span id="filter-hotspots-label" class="font-label text-label-md">Complexity Hotspots</span>
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="relative">
+              <span class="material-symbols-outlined text-[14px] bp-text-muted absolute left-2 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+              <input id="graph-search" type="search" placeholder="Filter modules..." oninput="renderGraph()" class="pl-7 pr-2 py-1 text-mono-sm font-mono rounded-sm bp-bg-lowest border bp-border bp-text w-44 focus:outline-none focus:border-[#95002A]" />
+            </div>
+            <button type="button" onclick="zoomGraph(0.15)" title="Zoom in" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bp-bg-lowest border bp-border bp-text hover:bp-border-strong">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_in</span>
+            </button>
+            <button type="button" onclick="zoomGraph(-0.15)" title="Zoom out" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bp-bg-lowest border bp-border bp-text hover:bp-border-strong">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">zoom_out</span>
+            </button>
+            <button type="button" onclick="resetGraphView()" title="Reset zoom & focus root module" class="inline-flex items-center justify-center w-7 h-7 rounded-sm bp-bg-lowest border bp-border bp-text hover:bp-border-strong">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">center_focus_strong</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Interactive Graph Panel -->
+        <div id="panel-graph" role="tabpanel" class="relative flex-1 min-h-[600px] blueprint-grid p-gutter-lg flex flex-col justify-between gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 z-10">
+            <div class="flex flex-wrap items-center gap-4 bp-bg-lowest border bp-border rounded-sm px-3 py-1.5">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#006A61] inline-block"></span>
+                <span class="font-label text-label-sm bp-text">Extension Point</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-sm bp-bg-lowest border bp-border-strong inline-block"></span>
+                <span class="font-label text-label-sm bp-text-muted">Standard Module</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="w-4 h-0.5 bg-[#95002A] inline-block"></span>
+                <span class="font-label text-label-sm bp-text-primary">SCC Cycle Edge</span>
+              </div>
+            </div>
+            <span id="graph-edge-hint" class="font-mono text-mono-sm bp-bg-lowest border bp-border rounded-sm px-2.5 py-1 bp-text-muted">Click any module node to trace dependencies</span>
+          </div>
+
+          <!-- Dynamic Graph Viewport -->
+          <div id="graph-viewport" class="relative w-full h-[510px] overflow-auto border bp-border bp-bg-surface/40 rounded-sm">
+            <div id="graph-stage" class="relative w-[920px] h-[500px] origin-top-left transition-transform duration-100">
+              <svg id="graph-svg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 920 500"></svg>
+              <div id="graph-nodes" class="absolute inset-0"></div>
+            </div>
+          </div>
+
+          <!-- Selected Node Inspector Strip -->
+          <div id="node-inspector" class="bp-bg-lowest border bp-border rounded-sm p-gutter-md flex flex-wrap items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-1.5 flex-1 min-w-[260px]">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-label text-label-sm bp-text-muted">Selected Module</span>
+                <span id="inspector-name" class="font-mono text-mono-md bp-text-primary">-</span>
+                <span id="inspector-path" class="font-mono text-mono-sm bp-text-muted">-</span>
+                <span id="inspector-kind" class="font-label text-label-sm px-2 py-0.5 rounded-full bp-bg-low border bp-border bp-text-muted">-</span>
+              </div>
+              <div id="inspector-api" class="flex flex-wrap items-center gap-1.5"></div>
+              <div id="inspector-classes" class="flex flex-wrap items-center gap-1.5"></div>
+            </div>
+            <div class="flex items-center gap-5 tabular-nums shrink-0">
+              <div class="text-right">
+                <div class="font-label text-label-sm bp-text-muted">LOC</div>
+                <div id="inspector-loc" class="font-mono text-mono-md bp-text">-</div>
+              </div>
+              <div class="text-right">
+                <div class="font-label text-label-sm bp-text-muted">Complexity</div>
+                <div id="inspector-cc" class="font-mono text-mono-md bp-text">-</div>
+              </div>
+              <div class="text-right">
+                <div class="font-label text-label-sm bp-text-muted">Tests</div>
+                <div id="inspector-tests" class="font-label text-label-md bp-text-secondary">-</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mermaid Diagrams Panel -->
+        <div id="panel-mermaid" role="tabpanel" hidden class="flex-1 min-h-[600px] p-gutter-lg bp-bg-surface flex flex-col gap-gutter-md">
+          <div id="mermaid-doc-buttons" class="flex flex-wrap items-center justify-between gap-2"></div>
+          <div class="flex-1 bp-bg-lowest border bp-border rounded-sm p-gutter-lg flex flex-col gap-gutter-md overflow-hidden">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b bp-border pb-3">
+              <span id="mmd-title" class="font-title text-title-md bp-text">Archify Document</span>
+              <div class="flex items-center gap-2">
+                <button type="button" onclick="toggleMermaidRaw()" class="px-2.5 py-1 rounded-sm bp-bg-low border bp-border font-label text-label-sm bp-text hover:bp-border-strong">Toggle Raw Source</button>
+                <button type="button" onclick="copyCurrentMermaid()" class="px-2.5 py-1 rounded-sm bp-bg-low border bp-border font-label text-label-sm bp-text hover:bp-border-strong">Copy</button>
+              </div>
+            </div>
+            <div id="mmd-render" class="blueprint-grid border bp-border rounded-sm p-4 overflow-auto min-h-[380px] flex items-center justify-center"></div>
+            <pre id="mmd-code" hidden class="font-mono text-mono-sm bp-text bp-bg-low border bp-border rounded-sm p-gutter-md overflow-auto leading-relaxed max-h-[420px] whitespace-pre-wrap"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right 33%: Diagnostics Sidebar -->
+      <aside class="lg:col-span-4 bp-bg-low flex flex-col">
+        <div class="px-gutter-md pt-gutter-md bp-bg-lowest border-b bp-border">
+          <div role="tablist" aria-label="Architecture diagnostics" class="flex items-center gap-5">
+            <button role="tab" id="diag-tab-ext" aria-selected="true" onclick="switchDiagTab('ext')" class="py-2.5 border-b-2 border-[#95002A] bp-text-primary transition-colors">
+              <span id="diag-tab-ext-label" class="font-label text-label-lg">Extension Points</span>
+            </button>
+            <button role="tab" id="diag-tab-cycles" aria-selected="false" onclick="switchDiagTab('cycles')" class="py-2.5 border-b-2 border-transparent bp-text-muted hover:bp-text transition-colors">
+              <span id="diag-tab-cycles-label" class="font-label text-label-lg">Cycles</span>
+            </button>
+            <button role="tab" id="diag-tab-coupling" aria-selected="false" onclick="switchDiagTab('coupling')" class="py-2.5 border-b-2 border-transparent bp-text-muted hover:bp-text transition-colors">
+              <span class="font-label text-label-lg">Coupling</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="diag-panel-ext" class="p-gutter-md flex flex-col gap-gutter-sm overflow-y-auto max-h-[760px]"></div>
+        <div id="diag-panel-cycles" hidden class="p-gutter-md flex flex-col gap-gutter-sm overflow-y-auto max-h-[760px]"></div>
+        <div id="diag-panel-coupling" hidden class="p-gutter-md flex flex-col gap-gutter-sm overflow-y-auto max-h-[760px]"></div>
+      </aside>
+    </main>
+
+  <!-- ================================================================== -->
+    <!-- VIEW 2 (P2): Forged Coding Tasks & Novelty Proof                   -->
+    <!-- ================================================================== -->
+    <main id="view-tasks" hidden class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+      <section class="lg:col-span-5 bp-bg-low border-b lg:border-b-0 lg:border-r bp-border p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 class="font-headline text-headline-md bp-text">Forged Coding Tasks</h1>
+            <p id="tasks-subtitle" class="font-body text-body-sm bp-text-muted tabular-nums">5 tasks · 5 distinct extension points · 4-layer novelty verified</p>
+          </div>
+          <span id="tasks-novel-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bp-chip-active border shrink-0">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-sm">5/5 NOVEL</span>
+          </span>
+        </div>
+        <div id="task-catalog-list" class="flex flex-col gap-gutter-sm"></div>
+      </section>
+
+      <section class="lg:col-span-7 bp-bg-surface p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="bp-bg-lowest border bp-border rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b bp-border pb-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span id="task-detail-id" class="font-mono text-mono-md bp-text-primary">-</span>
+                <span id="task-detail-ext" class="font-mono text-mono-sm px-2.5 py-0.5 rounded-full bp-chip-active">-</span>
+                <span id="task-detail-diff" class="font-label text-label-sm px-2 py-0.5 rounded-full bp-bg-low border bp-border bp-text-muted">-</span>
+              </div>
+              <h2 id="task-detail-title" class="font-headline text-headline-lg bp-text mt-2">-</h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <span id="task-detail-novel-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bp-chip-active border">
+                <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+                <span class="font-label text-label-md tabular-nums">-</span>
+              </span>
+              <button type="button" onclick="jumpToTaskWorkbench()" class="inline-flex items-center gap-1 px-3 py-1 rounded-sm bp-primary-btn border font-label text-label-md">
+                <span>Inspect Patch &amp; Tests</span>
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">arrow_forward</span>
+              </button>
+            </div>
+          </div>
+
+          <div role="tablist" aria-label="Task specification tabs" class="flex items-center border-b bp-border gap-6">
+            <button role="tab" id="task-tab-spec" aria-selected="true" onclick="switchTaskTab('spec')" class="py-2.5 border-b-2 border-[#95002A] bp-text-primary">
+              <span class="font-label text-label-lg">Specification</span>
+            </button>
+            <button role="tab" id="task-tab-grounding" aria-selected="false" onclick="switchTaskTab('grounding')" class="py-2.5 border-b-2 border-transparent bp-text-muted hover:bp-text">
+              <span class="font-label text-label-lg">Archify Grounding</span>
+            </button>
+            <button role="tab" id="task-tab-novelty" aria-selected="false" onclick="switchTaskTab('novelty')" class="py-2.5 border-b-2 border-transparent bp-text-muted hover:bp-text">
+              <span class="font-label text-label-lg">Novelty Audit</span>
+            </button>
+          </div>
+
+          <div id="task-panel-spec" class="flex flex-col gap-gutter-md"></div>
+          <div id="task-panel-grounding" hidden class="flex flex-col gap-gutter-md"></div>
+          <div id="task-panel-novelty" hidden class="flex flex-col gap-gutter-md"></div>
+        </div>
+      </section>
+    </main>
+
+  <!-- ================================================================== -->
+    <!-- VIEW 3 (P3 / P4): Patch, Test & Mutation Workbench                 -->
+    <!-- ================================================================== -->
+    <main id="view-workbench" hidden class="flex-1 flex flex-col">
+      <!-- Sub-bar -->
+      <div class="bp-bg-lowest border-b bp-border px-gutter-lg py-2.5 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="font-headline text-headline-md bp-text mr-2">Patch, Test &amp; Mutation Workbench</h1>
+          <div id="wb-task-buttons" class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Select task patch"></div>
+        </div>
+        <div id="wb-safety-badges" class="flex flex-wrap items-center gap-2 tabular-nums"></div>
+      </div>
+
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12">
+        <!-- Left 7 cols: Unified Diff + Feature Test Code + Regression Manifest -->
+        <section class="lg:col-span-7 bp-bg-surface border-b lg:border-b-0 lg:border-r bp-border p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 id="wb-artifact-path" class="font-mono text-mono-md bp-text">-</h2>
+              <p id="wb-artifact-sub" class="font-body text-body-sm bp-text-muted">-</p>
+            </div>
+            <div class="inline-flex items-center bp-bg-low border bp-border rounded-sm p-0.5 gap-1">
+              <button type="button" id="wb-mode-diff" onclick="switchWorkbenchMode('diff')" class="px-3 py-1 rounded-sm bp-bg-lowest bp-text-primary border bp-border font-label text-label-md">Unified Diff</button>
+              <button type="button" id="wb-mode-tests" onclick="switchWorkbenchMode('tests')" class="px-3 py-1 rounded-sm bp-text-muted font-label text-label-md hover:bp-text">Feature Tests</button>
+              <button type="button" id="wb-mode-p2p" onclick="switchWorkbenchMode('p2p')" class="px-3 py-1 rounded-sm bp-text-muted font-label text-label-md hover:bp-text">pass_to_pass</button>
+            </div>
+          </div>
+
+          <div id="wb-diff-file-chips" class="flex flex-wrap gap-1.5"></div>
+
+          <div id="wb-code-container" class="bp-bg-lowest border bp-border rounded-sm overflow-hidden flex-1 flex flex-col">
+            <div class="bp-bg-low border-b bp-border px-3 py-2 flex items-center justify-between">
+              <span id="wb-code-header" class="font-mono text-mono-sm bp-text">-</span>
+              <div class="flex items-center gap-2">
+                <span id="wb-code-stats" class="font-mono text-mono-sm bp-text-secondary tabular-nums">-</span>
+                <button type="button" onclick="copyWorkbenchCode()" class="px-2 py-0.5 rounded-sm bp-bg-lowest border bp-border font-label text-label-sm bp-text">Copy</button>
+              </div>
+            </div>
+            <div id="wb-code-body" class="p-3 font-mono text-mono-sm leading-relaxed overflow-auto max-h-[560px]"></div>
+          </div>
+        </section>
+
+        <!-- Right 5 cols: NOP vs ORACLE & Mutation Testing -->
+        <section class="lg:col-span-5 bp-bg-low p-gutter-lg flex flex-col gap-gutter-md">
+          <div id="wb-nop-oracle-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm"></div>
+          <div id="wb-mutation-panel" class="bp-bg-lowest border bp-border rounded-sm p-4 flex flex-col gap-3"></div>
+        </section>
+      </div>
+    </main>
+
+  <!-- ================================================================== -->
+    <!-- VIEW 4 (P5 / P6): Harbor v0.25.x Package, Docker Gate & Reports    -->
+    <!-- ================================================================== -->
+    <main id="view-harbor" hidden class="flex-1 flex flex-col">
+      <!-- KPI Row + Honest Docker Gate Banner -->
+      <section class="px-gutter-lg pt-gutter-lg pb-gutter-md flex flex-col gap-gutter-md">
+        <div id="harbor-kpi-row" class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-sm items-stretch tabular-nums"></div>
+        <div id="harbor-docker-banner"></div>
+      </section>
+
+      <!-- Sub-tabs: Harbor Package Explorer vs Validation Matrix / Report -->
+      <div class="px-gutter-lg pb-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <div id="harbor-task-buttons" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="harbor-report-html-link" href="/api/report/html" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bp-bg-lowest border bp-border bp-text hover:bp-border-strong font-label text-label-md">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">open_in_new</span>
+            <span>Open Report HTML</span>
+          </a>
+          <a id="harbor-report-json-link" href="/api/report" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-sm bp-bg-lowest border bp-border bp-text hover:bp-border-strong font-label text-label-md">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">data_object</span>
+            <span>Raw Report JSON</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Main Split: Package Explorer (7 cols) / Linter & Validation Matrix (5 cols) -->
+      <section class="flex-1 px-gutter-lg pb-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+        <!-- Left 7 cols: File Tree + File Viewer -->
+        <div class="lg:col-span-7 bp-bg-lowest border bp-border rounded-sm flex flex-col overflow-hidden min-h-[460px]">
+          <div class="px-gutter-md py-3 bp-bg-low border-b bp-border flex flex-wrap items-center justify-between gap-2">
+            <h2 id="harbor-pkg-title" class="font-title text-title-md bp-text">Harbor Package Explorer</h2>
+            <span class="font-mono text-mono-sm bp-text-secondary">schema_version = "1.4"</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-12 flex-1">
+            <div id="harbor-file-tree" class="md:col-span-5 border-b md:border-b-0 md:border-r bp-border p-3 flex flex-col gap-1 bp-bg-surface overflow-y-auto max-h-[520px]"></div>
+            <div class="md:col-span-7 p-4 bp-bg-lowest overflow-auto max-h-[520px] flex flex-col gap-2">
+              <div class="flex items-center justify-between border-b bp-border pb-2">
+                <span id="harbor-file-name" class="font-mono text-mono-sm bp-text-primary">-</span>
+                <button type="button" onclick="copyHarborFile()" class="px-2 py-0.5 rounded-sm bp-bg-low border bp-border font-label text-label-sm bp-text">Copy</button>
+              </div>
+              <pre id="harbor-file-preview" class="font-mono text-mono-sm bp-text leading-relaxed whitespace-pre-wrap"></pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 5 cols: Harbor Linter + Cross-Task Summary Matrix -->
+        <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+          <div id="harbor-lint-panel" class="bp-bg-lowest border bp-border rounded-sm p-4 flex flex-col gap-3"></div>
+          <div id="harbor-matrix-panel" class="bp-bg-lowest border bp-border rounded-sm p-4 flex flex-col gap-3 overflow-x-auto"></div>
+        </div>
+      </section>
+
+      <!-- Full-width AI Agent Evaluation Leaderboard -->
+      <section class="px-gutter-lg pb-gutter-lg">
+        <div id="harbor-eval-panel" class="bp-bg-lowest border bp-border rounded-sm p-4 flex flex-col gap-3 overflow-x-auto"></div>
+      </section>
+    </main>
+
+    <!-- ================================================================== -->
+  <!-- VIEW 5 (P7): Security — Threat Model, Attack Tree, Improvements   -->
+  <!-- ================================================================== -->
+  <main id="view-security" hidden class="flex-1 flex flex-col">
+    <!-- Sub-header -->
+    <div class="bp-bg-lowest border-b bp-border px-gutter-lg py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+      <div>
+        <h1 class="font-headline text-headline-md bp-text">Security Intelligence</h1>
+        <p id="sec-subtitle" class="font-body text-body-sm bp-text-muted mt-0.5">STRIDE Threat Model · Attack Tree · Improvement Roadmap</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <div role="tablist" class="inline-flex items-center bp-bg-low border bp-border rounded-sm p-0.5 gap-1">
+          <button role="tab" id="sec-tab-threats" onclick="switchSecurityTab('threats')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bp-bg-lowest bp-text-primary border bp-border font-label text-label-md">
+            <span class="material-symbols-outlined text-[15px]">security</span> Threat Model
+          </button>
+          <button role="tab" id="sec-tab-tree" onclick="switchSecurityTab('tree')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bp-text-muted font-label text-label-md hover:bp-text">
+            <span class="material-symbols-outlined text-[15px]">account_tree</span> Attack Tree
+          </button>
+          <button role="tab" id="sec-tab-improve" onclick="switchSecurityTab('improve')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bp-text-muted font-label text-label-md hover:bp-text">
+            <span class="material-symbols-outlined text-[15px]">trending_up</span> Improvements
+          </button>
+          <button role="tab" id="sec-tab-ai" onclick="switchSecurityTab('ai')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bp-text-muted font-label text-label-md hover:bp-text">
+            <span class="material-symbols-outlined text-[15px]">auto_awesome</span> AI Analysis
+          </button>
+        </div>
+        <button type="button" onclick="refreshSecurityData()" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bp-bg-lowest border bp-border bp-text font-label text-label-md hover:bp-border-strong">
+          <span class="material-symbols-outlined text-[15px]">refresh</span> Refresh
+        </button>
+      </div>
+    </div>
+
+    <!-- Risk Score Banner -->
+    <div id="sec-risk-banner" class="px-gutter-lg pt-4 pb-2"></div>
+
+    <!-- Panel: Threat Model -->
+    <div id="sec-panel-threats" class="flex-1 px-gutter-lg pb-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+      <!-- Left: STRIDE summary + component table -->
+      <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <div id="sec-stride-summary" class="grid grid-cols-3 sm:grid-cols-6 gap-2"></div>
+        <div class="bp-bg-lowest border bp-border rounded-sm flex flex-col overflow-hidden">
+          <div class="px-gutter-md py-3 bp-bg-low border-b bp-border flex items-center justify-between">
+            <span class="font-title text-title-md bp-text">Component Threat Matrix</span>
+            <span id="sec-threat-count" class="font-mono text-mono-sm bp-text-muted"></span>
+          </div>
+          <div id="sec-threat-table" class="overflow-auto max-h-[560px]"></div>
+        </div>
+      </section>
+      <!-- Right: Threat detail / inspector -->
+      <section class="lg:col-span-5 flex flex-col gap-gutter-md">
+        <div class="bp-bg-lowest border bp-border rounded-sm p-gutter-md flex flex-col gap-3">
+          <div class="font-title text-title-md bp-text border-b bp-border pb-2">Threat Inspector</div>
+          <div id="sec-threat-inspector">
+            <p class="font-body text-body-sm bp-text-muted">Click a component row to inspect its threats.</p>
+          </div>
+        </div>
+        <div id="sec-top-threats" class="bp-bg-lowest border bp-border rounded-sm p-gutter-md flex flex-col gap-2"></div>
+      </section>
+    </div>
+
+    <!-- Panel: Attack Tree -->
+    <div id="sec-panel-tree" hidden class="flex-1 px-gutter-lg pb-gutter-lg flex flex-col gap-gutter-md">
+      <div class="bp-bg-lowest border bp-border rounded-sm flex flex-col overflow-hidden">
+        <div class="px-gutter-md py-3 bp-bg-low border-b bp-border flex items-center justify-between flex-wrap gap-2">
+          <span class="font-title text-title-md bp-text">Attack Tree — Compromise CLI Application</span>
+          <div id="sec-tree-stats" class="flex items-center gap-4 font-mono text-mono-sm bp-text-muted"></div>
+        </div>
+        <div id="sec-attack-tree-container" class="p-gutter-lg overflow-auto min-h-[480px]"></div>
+      </div>
+    </div>
+
+    <!-- Panel: Improvements -->
+    <div id="sec-panel-improve" hidden class="flex-1 px-gutter-lg pb-gutter-lg flex flex-col gap-gutter-md">
+      <div class="bp-bg-lowest border bp-border rounded-sm flex flex-col overflow-hidden">
+        <div class="px-gutter-md py-3 bp-bg-low border-b bp-border">
+          <span class="font-title text-title-md bp-text">Architecture Improvement Roadmap</span>
+        </div>
+        <div id="sec-improvements-list" class="p-gutter-lg flex flex-col gap-gutter-sm"></div>
+      </div>
+    </div>
+
+    <!-- Panel: AI Analysis -->
+    <div id="sec-panel-ai" hidden class="flex-1 px-gutter-lg pb-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+      <section class="lg:col-span-5 flex flex-col gap-gutter-md">
+        <div class="bp-bg-lowest border bp-border rounded-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="font-title text-title-md bp-text border-b bp-border pb-2">Autonomous AI Analysis</div>
+          <div>
+            <label class="font-label text-label-md bp-text block mb-1">AI Provider</label>
+            <select id="ai-provider-select" onchange="renderAIPanel()" class="w-full rounded-sm bp-bg-low border bp-border font-mono text-mono-sm bp-text px-2.5 py-1.5">
+              <option value="gemini">Google Gemini (gemini-1.5-flash)</option>
+              <option value="openai">OpenAI (gpt-4o-mini)</option>
+              <option value="anthropic">Anthropic (claude-3-haiku)</option>
+              <option value="custom">Custom OpenAI-compatible</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-label text-label-md bp-text block mb-1">Analysis Task</label>
+            <select id="ai-task-select" class="w-full rounded-sm bp-bg-low border bp-border font-mono text-mono-sm bp-text px-2.5 py-1.5">
+              <option value="full">Full Security Analysis</option>
+              <option value="threats">Deep Threat Analysis</option>
+              <option value="improvements">Architecture Improvements</option>
+              <option value="summary">Executive Summary</option>
+            </select>
+          </div>
+          <div>
+            <label class="font-label text-label-md bp-text block mb-1">Additional Context (optional)</label>
+            <textarea id="ai-context-input" rows="3" placeholder="e.g. Focus on authentication flows, or we're deploying to untrusted environments..." class="w-full rounded-sm bp-bg-low border bp-border font-mono text-mono-sm bp-text px-2.5 py-1.5 resize-none"></textarea>
+          </div>
+          <div id="ai-key-status" class="font-body text-body-sm bp-text-muted p-2 bp-bg-low rounded-sm"></div>
+          <button type="button" onclick="runAutonomousAnalysis()" id="ai-run-btn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-sm bp-primary-btn border font-label text-label-lg">
+            <span class="material-symbols-outlined text-[16px]">auto_awesome</span>
+            <span>Run AI Analysis</span>
+          </button>
+          <p class="font-body text-body-sm bp-text-muted">Configure API keys in <button onclick="openSettingsModal()" class="underline bp-text-primary">Settings</button>. Without a key, deterministic analysis is shown.</p>
+        </div>
+      </section>
+      <section class="lg:col-span-7 flex flex-col gap-gutter-md">
+        <div class="bp-bg-lowest border bp-border rounded-sm flex flex-col overflow-hidden min-h-[400px]">
+          <div class="px-gutter-md py-3 bp-bg-low border-b bp-border flex items-center justify-between">
+            <span class="font-title text-title-md bp-text">AI Analysis Result</span>
+            <span id="ai-result-meta" class="font-mono text-mono-sm bp-text-muted"></span>
+          </div>
+          <div id="ai-result-body" class="p-gutter-lg flex-1 overflow-auto">
+            <p class="font-body text-body-sm bp-text-muted">Click "Run AI Analysis" to generate insights.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- SETTINGS MODAL (API Keys)                                          -->
+  <!-- ================================================================== -->
+  <div id="settings-modal" hidden class="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" class="w-full max-w-2xl bp-bg-lowest border bp-border-strong rounded-sm p-gutter-lg flex flex-col gap-gutter-md max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b bp-border pb-3">
+        <div>
+          <h2 class="font-headline text-headline-md bp-text">Settings & API Keys</h2>
+          <p class="font-body text-body-sm bp-text-muted">Keys are stored locally in workspace/api_keys.json</p>
+        </div>
+        <button type="button" onclick="closeSettingsModal()" class="p-1 bp-text-muted hover:bp-text">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Provider cards -->
+      <div class="flex flex-col gap-gutter-sm">
+        <div class="font-label text-label-lg bp-text">AI Providers</div>
+
+        <!-- Gemini -->
+        <div class="bp-bg-low border bp-border rounded-sm p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px] bp-text-primary">auto_awesome</span>
+              <span class="font-title text-title-md bp-text">Google Gemini</span>
+              <span id="key-status-gemini" class="font-label text-label-sm px-2 py-0.5 rounded-full bp-bg-lowest border bp-border bp-text-muted">Not configured</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="font-label text-label-sm bp-text-muted block mb-1">API Key</label>
+              <input type="password" id="key-gemini-key" placeholder="AIza..." class="w-full rounded-sm bp-bg-lowest border bp-border font-mono text-mono-sm bp-text px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="font-label text-label-sm bp-text-muted block mb-1">Model</label>
+              <input type="text" id="key-gemini-model" placeholder="gemini-1.5-flash" class="w-full rounded-sm bp-bg-lowest border bp-border font-mono text-mono-sm bp-text px-2.5 py-1.5" />
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="saveKey('gemini')" class="px-3 py-1 rounded-sm bp-primary-btn border font-label text-label-md">Save</button>
+            <button type="button" onclick="deleteKey('gemini')" class="px-3 py-1 rounded-sm bp-bg-lowest border bp-border font-label text-label-md bp-text">Remove</button>
+          </div>
+        </div>
+
+        <!-- OpenAI -->
+        <div class="bp-bg-low border bp-border rounded-sm p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px] bp-text-primary">psychology</span>
+              <span class="font-title text-title-md bp-text">OpenAI</span>
+              <span id="key-status-openai" class="font-label text-label-sm px-2 py-0.5 rounded-full bp-bg-lowest border bp-border bp-text-muted">Not configured</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="font-label text-label-sm bp-text-muted block mb-1">API Key</label>
+              <input type="password" id="key-openai-key" placeholder="sk-..." class="w-full rounded-sm bp-bg-lowest border bp-border font-mono text-mono-sm bp-text px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="font-label text-label-sm bp-text-muted block mb-1">Model</label>
+              <input type="text" id="key-openai-model" placeholder="gpt-4o-mini" class="w-full rounded-sm bp-bg-lowest border bp-border font-mono text-mono-sm bp-text px-2.5 py-1.5" />
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="saveKey('openai')" class="px-3 py-1 rounded-sm bp-primary-btn border font-label text-label-md">Save</button>
+            <button type="button" onclick="deleteKey('openai')" class="px-3 py-1 rounded-sm bp-bg-lowest border bp-border font-label text-label-md bp-text">Remove</button>
+          </div>
+        </div>
+
+        <!-- Anthropic -->
+        <div class="bp-bg-low border bp-border rounded-sm p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="material-symbols-outlined text-[20px] bp-text-primary">smart_toy</span>
+              <span class="font-title text-title-md bp-text">Anthropic Claude</span>
+              <span id="key-status-anthropic" class="font-label text-label-sm px-2 py-0.5 rounded-full bp-bg-lowest border bp-border bp-text-muted">Not configured</span>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label class="font-label text-label-sm bp-text-muted block mb-1">API Key</label>
+              <input type="password" id="key-anthropic-key" placeholder="sk-ant-..." class="w-full rounded-sm bp-bg-lowest border bp-border font-mono text-mono-sm bp-text px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="font-label text-label-sm bp-text-muted block mb-1">Model</label>
+              <input type="text" id="key-anthropic-model" placeholder="claude-3-haiku-20240307" class="w-full rounded-sm bp-bg-lowest border bp-border font-mono text-mono-sm bp-text px-2.5 py-1.5" />
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="saveKey('anthropic')" class="px-3 py-1 rounded-sm bp-primary-btn border font-label text-label-md">Save</button>
+            <button type="button" onclick="deleteKey('anthropic')" class="px-3 py-1 rounded-sm bp-bg-lowest border bp-border font-label text-label-md bp-text">Remove</button>
+          </div>
+        </div>
+
+        <!-- Custom -->
+        <div class="bp-bg-low border bp-border rounded-sm p-gutter-md flex flex-col gap-2">
+          <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-[20px] bp-text-primary">api</span>
+            <span class="font-title text-title-md bp-text">Custom OpenAI-compatible</span>
+            <span id="key-status-custom" class="font-label text-label-sm px-2 py-0.5 rounded-full bp-bg-lowest border bp-border bp-text-muted">Not configured</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label class="font-label text-label-sm bp-text-muted block mb-1">API Key</label>
+              <input type="password" id="key-custom-key" placeholder="key..." class="w-full rounded-sm bp-bg-lowest border bp-border font-mono text-mono-sm bp-text px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="font-label text-label-sm bp-text-muted block mb-1">Base URL</label>
+              <input type="text" id="key-custom-url" placeholder="https://api.example.com" class="w-full rounded-sm bp-bg-lowest border bp-border font-mono text-mono-sm bp-text px-2.5 py-1.5" />
+            </div>
+            <div>
+              <label class="font-label text-label-sm bp-text-muted block mb-1">Model</label>
+              <input type="text" id="key-custom-model" placeholder="llama-3-8b" class="w-full rounded-sm bp-bg-lowest border bp-border font-mono text-mono-sm bp-text px-2.5 py-1.5" />
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" onclick="saveKey('custom')" class="px-3 py-1 rounded-sm bp-primary-btn border font-label text-label-md">Save</button>
+            <button type="button" onclick="deleteKey('custom')" class="px-3 py-1 rounded-sm bp-bg-lowest border bp-border font-label text-label-md bp-text">Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="settings-msg" class="hidden font-body text-body-sm px-3 py-2 rounded-sm bp-chip-active"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- HISTORY MODAL                                                       -->
+  <!-- ================================================================== -->
+  <div id="history-modal" hidden class="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" class="w-full max-w-2xl bp-bg-lowest border bp-border-strong rounded-sm p-gutter-lg flex flex-col gap-gutter-md max-h-[80vh]">
+      <div class="flex items-center justify-between border-b bp-border pb-3">
+        <h2 class="font-headline text-headline-md bp-text">Analysis History</h2>
+        <div class="flex items-center gap-2">
+          <button type="button" onclick="clearHistory()" class="px-3 py-1 rounded-sm bp-bg-lowest border bp-border font-label text-label-sm bp-text">Clear All</button>
+          <button type="button" onclick="closeHistoryModal()" class="p-1 bp-text-muted hover:bp-text">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+      </div>
+      <div id="history-list" class="flex flex-col gap-2 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- UPLOAD & INSTANT MANUAL INPUT MODAL                                -->
+  <!-- ================================================================== -->
+  <div id="upload-modal" hidden class="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" class="w-full max-w-2xl bp-bg-lowest border bp-border-strong rounded-sm p-gutter-lg flex flex-col gap-gutter-md max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b bp-border pb-3">
+        <div>
+          <h2 class="font-headline text-headline-md bp-text">Upload File or Instant Manual Input</h2>
+          <p class="font-body text-body-sm bp-text-muted">Upload source/archive files or paste code directly for instant AST &amp; STRIDE analysis</p>
+        </div>
+        <button type="button" onclick="closeUploadModal()" class="p-1 bp-text-muted hover:bp-text">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+
+      <!-- Mode Tabs: File Upload vs Instant Manual Input -->
+      <div role="tablist" class="inline-flex self-start items-center bp-bg-low border bp-border rounded-sm p-0.5 gap-1">
+        <button role="tab" id="input-tab-file" type="button" onclick="switchInputMode('file')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bp-bg-lowest bp-text-primary border bp-border font-label text-label-md">
+          <span class="material-symbols-outlined text-[15px]">upload_file</span> File Upload
+        </button>
+        <button role="tab" id="input-tab-manual" type="button" onclick="switchInputMode('manual')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bp-text-muted font-label text-label-md hover:bp-text">
+          <span class="material-symbols-outlined text-[15px]">code</span> Instant Manual Input
+        </button>
+      </div>
+
+      <!-- Panel A: File Upload -->
+      <div id="input-panel-file" class="flex flex-col gap-gutter-md">
+        <div id="upload-dropzone" class="border-2 border-dashed bp-border rounded-sm p-8 flex flex-col items-center justify-center gap-3 text-center cursor-pointer hover:border-[#95002A] transition-colors"
+             onclick="document.getElementById('upload-file-input').click()"
+             ondragover="event.preventDefault();this.classList.add('border-[#95002A]')"
+             ondragleave="this.classList.remove('border-[#95002A]')"
+             ondrop="handleFileDrop(event)">
+          <span class="material-symbols-outlined text-[40px] bp-text-muted">cloud_upload</span>
+          <div>
+            <div class="font-title text-title-md bp-text">Drop files here or click to browse</div>
+            <div class="font-body text-body-sm bp-text-muted mt-1">Supported: .py .js .ts .go .rs .java .c .cpp .h .toml .json .yaml .txt .md .patch .diff .zip .tar .gz (max 10 MB)</div>
+          </div>
+          <input id="upload-file-input" type="file" class="hidden" onchange="handleFileSelect(event)"
+                 accept=".py,.js,.ts,.go,.rs,.java,.c,.cpp,.h,.toml,.json,.yaml,.yml,.txt,.md,.patch,.diff,.zip,.tar,.gz" multiple />
+        </div>
+
+        <div id="upload-progress" class="hidden flex flex-col gap-2">
+          <div class="font-label text-label-md bp-text">Uploading...</div>
+          <div class="h-2 bp-bg-low rounded-full overflow-hidden">
+            <div id="upload-progress-bar" class="h-full bg-[#006A61] transition-all duration-300" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="font-label text-label-md bp-text mb-2">Uploaded Files</div>
+          <div id="uploaded-files-list" class="flex flex-col gap-1 max-h-[160px] overflow-y-auto bp-bg-low rounded-sm p-2"></div>
+        </div>
+      </div>
+
+      <!-- Panel B: Instant Manual Input -->
+      <div id="input-panel-manual" hidden class="flex flex-col gap-3">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 items-end">
+          <div class="sm:col-span-2">
+            <label for="manual-filename-input" class="block font-label text-label-sm bp-text-muted mb-1">Filename (determines parser: .py, .patch, .json, etc.)</label>
+            <input id="manual-filename-input" type="text" value="manual_input.py" class="w-full rounded-sm bp-bg-low border bp-border font-mono text-mono-sm bp-text px-2.5 py-1.5" />
+          </div>
+          <button type="button" onclick="analyzeManualCode()" class="inline-flex items-center justify-center gap-1.5 px-4 py-1.5 rounded-sm bp-primary-btn border font-label text-label-md">
+            <span class="material-symbols-outlined text-[16px]">bolt</span>
+            <span>Analyze Instantly</span>
+          </button>
+        </div>
+        <div>
+          <label for="manual-code-input" class="block font-label text-label-sm bp-text-muted mb-1">Paste or type code / patch / config</label>
+          <textarea id="manual-code-input" rows="8" placeholder="def verify(user_input):&#10;    return eval(user_input)" class="w-full rounded-sm bp-bg-low border bp-border font-mono text-mono-sm bp-text p-3 leading-relaxed"></textarea>
+        </div>
+      </div>
+
+      <!-- Shared Results (for both Uploaded File Analysis & Instant Manual Input) -->
+      <div id="upload-results" class="flex flex-col gap-2 max-h-[220px] overflow-y-auto"></div>
+      <div id="upload-msg" class="hidden font-body text-body-sm px-3 py-2 rounded-sm"></div>
+    </div>
+  </div>
+
+
+  <!-- ================================================================== -->
+  <!-- RUN PIPELINE MODAL                                                 -->
+  <!-- ================================================================== -->
+  <div id="run-modal" hidden class="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="run-modal-title" class="w-full max-w-lg bp-bg-lowest border bp-border-strong rounded-sm p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between border-b bp-border pb-3">
+        <h2 id="run-modal-title" class="font-headline text-headline-md bp-text">Execute TaskForge Pipeline</h2>
+        <button type="button" onclick="closeRunModal()" class="p-1 bp-text-muted hover:bp-text">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="run-action" class="block font-label text-label-md bp-text mb-1">Command</label>
+          <select id="run-action" class="w-full rounded-sm bp-bg-low border bp-border font-mono text-mono-sm bp-text px-2.5 py-1.5">
+            <option value="run">run (Full 6 Phases)</option>
+            <option value="analyze">analyze (AST + Archify)</option>
+            <option value="validate">validate (Harbor Lint + Docker)</option>
+            <option value="prepare">prepare (Git + Baseline Tests)</option>
+          </select>
+        </div>
+        <div>
+          <label for="run-tag" class="block font-label text-label-md bp-text mb-1">Baseline Tag</label>
+          <input id="run-tag" type="text" value="8.5.1" class="w-full rounded-sm bp-bg-low border bp-border font-mono text-mono-sm bp-text px-2.5 py-1.5" />
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-2 bp-bg-low border bp-border rounded-sm p-3">
+        <label class="inline-flex items-center gap-2 font-body text-body-sm bp-text cursor-pointer">
+          <input id="run-skip-harbor" type="checkbox" class="rounded-sm" />
+          <span><code>--skip-harbor</code> (Skip Harbor Docker CLI step)</span>
+        </label>
+        <label class="inline-flex items-center gap-2 font-body text-body-sm bp-text cursor-pointer">
+          <input id="run-skip-mutation" type="checkbox" class="rounded-sm" />
+          <span><code>--skip-mutation</code> (Faster run without AST mutant testing)</span>
+        </label>
+      </div>
+
+      <p id="run-modal-error" hidden class="font-body text-body-sm bp-error-pill px-3 py-2 rounded-sm"></p>
+
+      <div class="flex items-center justify-end gap-2 pt-2 border-t bp-border">
+        <button type="button" onclick="closeRunModal()" class="px-3.5 py-1.5 rounded-sm bp-bg-lowest border bp-border font-label text-label-md bp-text">Cancel</button>
+        <button type="button" onclick="startPipelineJob()" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-sm bp-primary-btn border font-label text-label-lg">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">play_arrow</span>
+          <span>Launch Execution</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================== -->
+  <!-- LIVE SSE CONSOLE DRAWER                                            -->
+  <!-- ================================================================== -->
+  <aside id="job-drawer" hidden class="fixed bottom-0 right-0 left-0 lg:left-auto lg:w-[640px] z-40 bp-bg-lowest border-t lg:border-l bp-border-strong flex flex-col max-h-[58vh]">
+    <div class="px-gutter-md py-2.5 bp-bg-low border-b bp-border flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="material-symbols-outlined text-[18px] bp-text-primary" aria-hidden="true">terminal</span>
+        <span class="font-title text-title-md bp-text">Live Pipeline Stream</span>
+        <span id="drawer-job-meta" class="font-mono text-mono-sm bp-text-muted">No active job</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="drawer-cancel-btn" hidden type="button" onclick="cancelActiveJob()" class="px-2.5 py-1 rounded-sm bp-error-pill font-label text-label-sm">Stop Job</button>
+        <button type="button" onclick="toggleJobDrawer(false)" class="p-1 bp-text-muted hover:bp-text">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </div>
+    <pre id="job-log-output" class="flex-1 p-3 font-mono text-mono-sm bp-text bp-bg-lowest overflow-auto leading-relaxed whitespace-pre-wrap min-h-[200px]">Ready. Click "Run Pipeline" or inspect loaded artifacts.</pre>
+  </aside>
+</body>
+</html>

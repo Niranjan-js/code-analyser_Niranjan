@@ -1,0 +1,938 @@
+{
+  "generated_at": "2026-12-04T08:51:31Z",
+  "software_version": "1.0.0",
+  "repo_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "dataset_total": 60,
+  "dataset_counts": {
+    "vulnerable_cases": 20,
+    "safe_cases": 20,
+    "edge_cases": 10,
+    "multi_vuln_cases": 10
+  },
+  "overall": {
+    "tp": 30,
+    "fp": 0,
+    "fn": 0,
+    "tn": 30,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0
+  },
+  "per_category": {
+    "hardcoded_secret": {
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 50,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "dynamic_code_execution": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "tn": 49,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "unsafe_deserialization": {
+      "tp": 11,
+      "fp": 0,
+      "fn": 0,
+      "tn": 49,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "command_injection": {
+      "tp": 14,
+      "fp": 0,
+      "fn": 0,
+      "tn": 46,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    }
+  },
+  "cases": [
+    {
+      "case_id": "VULN-01",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_01_hardcoded_api_key.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret"
+      ],
+      "detected_categories": [
+        "hardcoded_secret"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-02",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_02_hardcoded_password.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret"
+      ],
+      "detected_categories": [
+        "hardcoded_secret"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-03",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_03_hardcoded_token.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret"
+      ],
+      "detected_categories": [
+        "hardcoded_secret"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-04",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_04_hardcoded_jwt_secret.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret"
+      ],
+      "detected_categories": [
+        "hardcoded_secret"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-05",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_05_eval_input.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution"
+      ],
+      "detected_categories": [
+        "dynamic_code_execution"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-06",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_06_exec_script.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution"
+      ],
+      "detected_categories": [
+        "dynamic_code_execution"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-07",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_07_nested_eval.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution"
+      ],
+      "detected_categories": [
+        "dynamic_code_execution"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-08",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_08_async_exec.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution"
+      ],
+      "detected_categories": [
+        "dynamic_code_execution"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-09",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_09_compile_dynamic.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution"
+      ],
+      "detected_categories": [
+        "dynamic_code_execution"
+      ],
+      "verdict": "TP",
+      "findings_count": 2,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-10",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_10_pickle_loads.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "unsafe_deserialization"
+      ],
+      "detected_categories": [
+        "unsafe_deserialization"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-11",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_11_yaml_load.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "unsafe_deserialization"
+      ],
+      "detected_categories": [
+        "unsafe_deserialization"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-12",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_12_yaml_unsafe_loader.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "unsafe_deserialization"
+      ],
+      "detected_categories": [
+        "unsafe_deserialization"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-13",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_13_pickle_in_class.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "unsafe_deserialization"
+      ],
+      "detected_categories": [
+        "unsafe_deserialization"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-14",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_14_os_system.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection"
+      ],
+      "detected_categories": [
+        "command_injection"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-15",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_15_subprocess_run_shell.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection"
+      ],
+      "detected_categories": [
+        "command_injection"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-16",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_16_subprocess_popen_shell.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection"
+      ],
+      "detected_categories": [
+        "command_injection"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-17",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_17_subprocess_call_shell.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection"
+      ],
+      "detected_categories": [
+        "command_injection"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-18",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_18_os_system_loop.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection"
+      ],
+      "detected_categories": [
+        "command_injection"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-19",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_19_aliased_pickle.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "unsafe_deserialization"
+      ],
+      "detected_categories": [
+        "unsafe_deserialization"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "VULN-20",
+      "group": "vulnerable_cases",
+      "file": "vulnerable_cases/vuln_20_from_os_system.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection"
+      ],
+      "detected_categories": [
+        "command_injection"
+      ],
+      "verdict": "TP",
+      "findings_count": 1,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-01",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_01_getenv.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-02",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_02_environ_get.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-03",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_03_literal_eval.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-04",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_04_yaml_safe_load.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-05",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_05_json_loads.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-06",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_06_subprocess_list_no_shell.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-07",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_07_subprocess_popen_no_shell.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-08",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_08_path_resolve.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-09",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_09_dataclass_model.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-10",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_10_empty_secret_default.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-11",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_11_hmac_compare.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-12",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_12_math_helper.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-13",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_13_async_queue.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-14",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_14_sqlite_parameterized.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-15",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_15_context_manager.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-16",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_16_click_option_pattern.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-17",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_17_secrets_token.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-18",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_18_tempfile_safe.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-19",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_19_env_var_name_constant.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "SAFE-20",
+      "group": "safe_cases",
+      "file": "safe_cases/safe_20_argparse_cli.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "EDGE-01",
+      "group": "edge_cases",
+      "file": "edge_cases/edge_01_comment_only_eval.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "EDGE-02",
+      "group": "edge_cases",
+      "file": "edge_cases/edge_02_comment_only_secret.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "EDGE-03",
+      "group": "edge_cases",
+      "file": "edge_cases/edge_03_docstring_mention.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "EDGE-04",
+      "group": "edge_cases",
+      "file": "edge_cases/edge_04_yaml_load_safeloader.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "EDGE-05",
+      "group": "edge_cases",
+      "file": "edge_cases/edge_05_method_named_eval_on_model.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "EDGE-06",
+      "group": "edge_cases",
+      "file": "edge_cases/edge_06_syntax_error.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": "Line 1: invalid syntax"
+    },
+    {
+      "case_id": "EDGE-07",
+      "group": "edge_cases",
+      "file": "edge_cases/edge_07_short_placeholder_token.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "EDGE-08",
+      "group": "edge_cases",
+      "file": "edge_cases/edge_08_unused_import_pickle.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "EDGE-09",
+      "group": "edge_cases",
+      "file": "edge_cases/edge_09_subprocess_dynamic_shell_var.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "EDGE-10",
+      "group": "edge_cases",
+      "file": "edge_cases/edge_10_eval_inside_fstring_text.py",
+      "expected_vulnerable": false,
+      "detected_vulnerable": false,
+      "expected_categories": [],
+      "detected_categories": [],
+      "verdict": "TN",
+      "findings_count": 0,
+      "syntax_error": null
+    },
+    {
+      "case_id": "MULTI-01",
+      "group": "multi_vuln_cases",
+      "file": "multi_vuln_cases/multi_01_secret_and_eval.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution",
+        "hardcoded_secret"
+      ],
+      "detected_categories": [
+        "dynamic_code_execution",
+        "hardcoded_secret"
+      ],
+      "verdict": "TP",
+      "findings_count": 2,
+      "syntax_error": null
+    },
+    {
+      "case_id": "MULTI-02",
+      "group": "multi_vuln_cases",
+      "file": "multi_vuln_cases/multi_02_eval_exec_os_system.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection",
+        "dynamic_code_execution"
+      ],
+      "detected_categories": [
+        "command_injection",
+        "dynamic_code_execution"
+      ],
+      "verdict": "TP",
+      "findings_count": 3,
+      "syntax_error": null
+    },
+    {
+      "case_id": "MULTI-03",
+      "group": "multi_vuln_cases",
+      "file": "multi_vuln_cases/multi_03_pickle_yaml_shell.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection",
+        "unsafe_deserialization"
+      ],
+      "detected_categories": [
+        "command_injection",
+        "unsafe_deserialization"
+      ],
+      "verdict": "TP",
+      "findings_count": 3,
+      "syntax_error": null
+    },
+    {
+      "case_id": "MULTI-04",
+      "group": "multi_vuln_cases",
+      "file": "multi_vuln_cases/multi_04_secret_subprocess_pickle.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection",
+        "hardcoded_secret",
+        "unsafe_deserialization"
+      ],
+      "detected_categories": [
+        "command_injection",
+        "hardcoded_secret",
+        "unsafe_deserialization"
+      ],
+      "verdict": "TP",
+      "findings_count": 3,
+      "syntax_error": null
+    },
+    {
+      "case_id": "MULTI-05",
+      "group": "multi_vuln_cases",
+      "file": "multi_vuln_cases/multi_05_password_exec_yaml.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution",
+        "hardcoded_secret",
+        "unsafe_deserialization"
+      ],
+      "detected_categories": [
+        "dynamic_code_execution",
+        "hardcoded_secret",
+        "unsafe_deserialization"
+      ],
+      "verdict": "TP",
+      "findings_count": 3,
+      "syntax_error": null
+    },
+    {
+      "case_id": "MULTI-06",
+      "group": "multi_vuln_cases",
+      "file": "multi_vuln_cases/multi_06_all_four_categories.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection",
+        "dynamic_code_execution",
+        "hardcoded_secret",
+        "unsafe_deserialization"
+      ],
+      "detected_categories": [
+        "command_injection",
+        "dynamic_code_execution",
+        "hardcoded_secret",
+        "unsafe_deserialization"
+      ],
+      "verdict": "TP",
+      "findings_count": 4,
+      "syntax_error": null
+    },
+    {
+      "case_id": "MULTI-07",
+      "group": "multi_vuln_cases",
+      "file": "multi_vuln_cases/multi_07_subprocess_call_and_eval.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection",
+        "dynamic_code_execution"
+      ],
+      "detected_categories": [
+        "command_injection",
+        "dynamic_code_execution"
+      ],
+      "verdict": "TP",
+      "findings_count": 2,
+      "syntax_error": null
+    },
+    {
+      "case_id": "MULTI-08",
+      "group": "multi_vuln_cases",
+      "file": "multi_vuln_cases/multi_08_token_yaml_os_system.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection",
+        "hardcoded_secret",
+        "unsafe_deserialization"
+      ],
+      "detected_categories": [
+        "command_injection",
+        "hardcoded_secret",
+        "unsafe_deserialization"
+      ],
+      "verdict": "TP",
+      "findings_count": 3,
+      "syntax_error": null
+    },
+    {
+      "case_id": "MULTI-09",
+      "group": "multi_vuln_cases",
+      "file": "multi_vuln_cases/multi_09_exec_pickle_call.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection",
+        "dynamic_code_execution",
+        "unsafe_deserialization"
+      ],
+      "detected_categories": [
+        "command_injection",
+        "dynamic_code_execution",
+        "unsafe_deserialization"
+      ],
+      "verdict": "TP",
+      "findings_count": 3,
+      "syntax_error": null
+    },
+    {
+      "case_id": "MULTI-10",
+      "group": "multi_vuln_cases",
+      "file": "multi_vuln_cases/multi_10_secret_and_popen.py",
+      "expected_vulnerable": true,
+      "detected_vulnerable": true,
+      "expected_categories": [
+        "command_injection",
+        "hardcoded_secret"
+      ],
+      "detected_categories": [
+        "command_injection",
+        "hardcoded_secret"
+      ],
+      "verdict": "TP",
+      "findings_count": 2,
+      "syntax_error": null
+    }
+  ]
+}

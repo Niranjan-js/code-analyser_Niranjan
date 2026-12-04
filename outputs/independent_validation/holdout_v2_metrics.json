@@ -1,0 +1,178 @@
+{
+  "dataset_version": "holdout_v2_unseen_redteam",
+  "dataset_total": 18,
+  "tp": 10,
+  "fp": 0,
+  "fn": 0,
+  "tn": 8,
+  "precision": 1.0,
+  "recall": 1.0,
+  "f1": 1.0,
+  "accuracy": 1.0,
+  "cases": [
+    {
+      "case_id": "HV2-PY-01",
+      "language": "python",
+      "expected": true,
+      "detected": true,
+      "verdict": "TP",
+      "findings": [
+        "Potential hardcoded secret in split_secret (`API_SECRET`)"
+      ]
+    },
+    {
+      "case_id": "HV2-PY-02",
+      "language": "python",
+      "expected": true,
+      "detected": true,
+      "verdict": "TP",
+      "findings": [
+        "Potential hardcoded secret in var_fold_secret (`AUTH_TOKEN`)"
+      ]
+    },
+    {
+      "case_id": "HV2-PY-03",
+      "language": "python",
+      "expected": true,
+      "detected": true,
+      "verdict": "TP",
+      "findings": [
+        "Dangerous call `eval()` in alias_eval"
+      ]
+    },
+    {
+      "case_id": "HV2-PY-04",
+      "language": "python",
+      "expected": true,
+      "detected": true,
+      "verdict": "TP",
+      "findings": [
+        "Dangerous call `os.system()` in alias_os_system"
+      ]
+    },
+    {
+      "case_id": "HV2-PY-05",
+      "language": "python",
+      "expected": true,
+      "detected": true,
+      "verdict": "TP",
+      "findings": [
+        "`subprocess.run(shell=True)` command injection risk in bool_shell_var"
+      ]
+    },
+    {
+      "case_id": "HV2-PY-06",
+      "language": "python",
+      "expected": true,
+      "detected": true,
+      "verdict": "TP",
+      "findings": [
+        "Potential SQL injection in `cur.execute()` in tainted_sql_var"
+      ]
+    },
+    {
+      "case_id": "HV2-PY-07",
+      "language": "python",
+      "expected": false,
+      "detected": false,
+      "verdict": "TN",
+      "findings": []
+    },
+    {
+      "case_id": "HV2-PY-08",
+      "language": "python",
+      "expected": false,
+      "detected": false,
+      "verdict": "TN",
+      "findings": []
+    },
+    {
+      "case_id": "HV2-PY-09",
+      "language": "python",
+      "expected": false,
+      "detected": false,
+      "verdict": "TN",
+      "findings": []
+    },
+    {
+      "case_id": "HV2-PY-10",
+      "language": "python",
+      "expected": false,
+      "detected": false,
+      "verdict": "TN",
+      "findings": []
+    },
+    {
+      "case_id": "HV2-TS-01",
+      "language": "typescript",
+      "expected": true,
+      "detected": true,
+      "verdict": "TP",
+      "findings": [
+        "Dangerous call `eval()` in ts_eval_vuln"
+      ]
+    },
+    {
+      "case_id": "HV2-TS-02",
+      "language": "typescript",
+      "expected": true,
+      "detected": true,
+      "verdict": "TP",
+      "findings": [
+        "DOM XSS sink `.innerHTML =` in ts_template_xss"
+      ]
+    },
+    {
+      "case_id": "HV2-TS-03",
+      "language": "typescript",
+      "expected": false,
+      "detected": false,
+      "verdict": "TN",
+      "findings": []
+    },
+    {
+      "case_id": "HV2-TS-04",
+      "language": "typescript",
+      "expected": false,
+      "detected": false,
+      "verdict": "TN",
+      "findings": []
+    },
+    {
+      "case_id": "HV2-CPP-01",
+      "language": "cpp",
+      "expected": true,
+      "detected": true,
+      "verdict": "TP",
+      "findings": [
+        "Unsafe unbounded C function `strcpy(` in cpp_strcpy"
+      ]
+    },
+    {
+      "case_id": "HV2-CPP-02",
+      "language": "cpp",
+      "expected": true,
+      "detected": true,
+      "verdict": "TP",
+      "findings": [
+        "Dangerous OS command execution `system(` in cpp_system"
+      ]
+    },
+    {
+      "case_id": "HV2-CPP-03",
+      "language": "cpp",
+      "expected": false,
+      "detected": false,
+      "verdict": "TN",
+      "findings": []
+    },
+    {
+      "case_id": "HV2-CPP-04",
+      "language": "cpp",
+      "expected": false,
+      "detected": false,
+      "verdict": "TN",
+      "findings": []
+    }
+  ]
+}

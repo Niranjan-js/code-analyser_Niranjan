@@ -1,0 +1,4 @@
+[
+  "/tests/feature_tests/test_zod_003_feature.test.ts::parseWithFallback returns data on success and fallback on failure",
+  "/tests/feature_tests/test_zod_003_feature.test.ts::pickValidFields retains valid keys and tracks rejected paths"
+]

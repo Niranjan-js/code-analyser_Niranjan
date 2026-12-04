@@ -1,0 +1,196 @@
+diff --git a/include/json/json.h b/include/json/json.h
+index 5c776a1..bc8ad90 100644
+--- a/include/json/json.h
++++ b/include/json/json.h
+@@ -11,5 +11,6 @@
+ #include "reader.h"
+ #include "value.h"
+ #include "writer.h"
++#include "pointer.h"
+ 
+ #endif // JSON_JSON_H_INCLUDED
+diff --git a/include/json/pointer.h b/include/json/pointer.h
+new file mode 100644
+index 0000000..83a5426
+--- /dev/null
++++ b/include/json/pointer.h
+@@ -0,0 +1,18 @@
++#ifndef JSON_POINTER_H_INCLUDED
++#define JSON_POINTER_H_INCLUDED
++
++#if !defined(JSON_IS_AMALGAMATION)
++#include "value.h"
++#endif
++
++namespace Json {
++
++bool JSON_API resolvePointer(const Value& root, const String& pointer,
++                           Value const*& out);
++
++bool JSON_API setPointer(Value& root, const String& pointer,
++                       const Value& value);
++
++} // namespace Json
++
++#endif // JSON_POINTER_H_INCLUDED
+diff --git a/src/lib_json/CMakeLists.txt b/src/lib_json/CMakeLists.txt
+index 1526353..e4a4c4c 100644
+--- a/src/lib_json/CMakeLists.txt
++++ b/src/lib_json/CMakeLists.txt
+@@ -36,6 +36,7 @@ set(PUBLIC_HEADERS
+     ${JSONCPP_INCLUDE_DIR}/json/version.h
+     ${JSONCPP_INCLUDE_DIR}/json/writer.h
+     ${JSONCPP_INCLUDE_DIR}/json/assertions.h
++    ${JSONCPP_INCLUDE_DIR}/json/pointer.h
+ )
+ 
+ source_group("Public API" FILES ${PUBLIC_HEADERS})
+@@ -46,6 +47,7 @@ set(JSONCPP_SOURCES
+     json_valueiterator.inl
+     json_value.cpp
+     json_writer.cpp
++    json_pointer.cpp
+ )
+ 
+ # Install instructions for this target
+diff --git a/src/lib_json/json_pointer.cpp b/src/lib_json/json_pointer.cpp
+new file mode 100644
+index 0000000..9459937
+--- /dev/null
++++ b/src/lib_json/json_pointer.cpp
+@@ -0,0 +1,135 @@
++#include <json/pointer.h>
++#include <cctype>
++#include <vector>
++
++namespace Json {
++namespace {
++
++bool unescapeToken(const String& raw, String& out) {
++  out.clear();
++  for (std::size_t i = 0; i < raw.size(); ++i) {
++    if (raw[i] == '~') {
++      if (i + 1 == raw.size()) return false;
++      if (raw[i + 1] == '0') {
++        out.push_back('~');
++        ++i;
++      } else if (raw[i + 1] == '1') {
++        out.push_back('/');
++        ++i;
++      } else {
++        return false;
++      }
++    } else {
++      out.push_back(raw[i]);
++    }
++  }
++  return true;
++}
++
++bool splitPointerTokens(const String& pointer, std::vector<String>& tokens) {
++  tokens.clear();
++  if (pointer.empty()) return true;
++  if (pointer[0] != '/') return false;
++  std::size_t pos = 1;
++  while (pos <= pointer.size()) {
++    std::size_t next = pointer.find('/', pos);
++    String raw = (next == String::npos)
++        ? pointer.substr(pos)
++        : pointer.substr(pos, next - pos);
++    String unescaped;
++    if (!unescapeToken(raw, unescaped)) return false;
++    tokens.push_back(unescaped);
++    if (next == String::npos) break;
++    pos = next + 1;
++  }
++  return true;
++}
++
++bool parseArrayIndex(const String& token, ArrayIndex& idx) {
++  if (token.empty()) return false;
++  if (token.size() > 1 && token[0] == '0') return false;
++  unsigned long acc = 0;
++  for (char ch : token) {
++    if (!std::isdigit(static_cast<unsigned char>(ch))) return false;
++    acc = acc * 10UL + static_cast<unsigned long>(ch - '0');
++    if (acc > 1000000000UL) return false;
++  }
++  idx = static_cast<ArrayIndex>(acc);
++  return true;
++}
++
++} // namespace
++
++bool resolvePointer(const Value& root, const String& pointer, Value const*& out) {
++  if (pointer.empty()) {
++    out = &root;
++    return true;
++  }
++  std::vector<String> tokens;
++  if (!splitPointerTokens(pointer, tokens)) return false;
++
++  Value const* cur = &root;
++  for (const String& tok : tokens) {
++    if (cur->isObject()) {
++      Value const* found = cur->find(tok.data(), tok.data() + tok.size());
++      if (!found) return false;
++      cur = found;
++    } else if (cur->isArray()) {
++      ArrayIndex idx = 0;
++      if (!parseArrayIndex(tok, idx) || idx >= cur->size()) return false;
++      cur = &((*cur)[idx]);
++    } else {
++      return false;
++    }
++  }
++  out = cur;
++  return true;
++}
++
++bool setPointer(Value& root, const String& pointer, const Value& value) {
++  if (pointer.empty()) {
++    root = value;
++    return true;
++  }
++  std::vector<String> tokens;
++  if (!splitPointerTokens(pointer, tokens) || tokens.empty()) return false;
++
++  Value* cur = &root;
++  for (std::size_t i = 0; i + 1 < tokens.size(); ++i) {
++    const String& tok = tokens[i];
++    if (cur->isNull()) {
++      *cur = Value(objectValue);
++    }
++    if (cur->isObject()) {
++      cur = &((*cur)[tok]);
++    } else if (cur->isArray()) {
++      ArrayIndex idx = 0;
++      if (!parseArrayIndex(tok, idx) || idx >= cur->size()) return false;
++      cur = &((*cur)[idx]);
++    } else {
++      return false;
++    }
++  }
++
++  const String& last = tokens.back();
++  if (cur->isNull()) {
++    *cur = Value(objectValue);
++  }
++  if (cur->isObject()) {
++    (*cur)[last] = value;
++    return true;
++  }
++  if (cur->isArray()) {
++    if (last == "-") {
++      cur->append(value);
++      return true;
++    }
++    ArrayIndex idx = 0;
++    if (!parseArrayIndex(last, idx) || idx > cur->size()) return false;
++    (*cur)[idx] = value;
++    return true;
++  }
++  return false;
++}
++
++} // namespace Json

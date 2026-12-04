@@ -1,0 +1,69 @@
+diff --git a/src/external.ts b/src/external.ts
+index 002e17d..c770039 100644
+--- a/src/external.ts
++++ b/src/external.ts
+@@ -4,3 +4,4 @@ export * from "./helpers/typeAliases";
+ export * from "./helpers/util";
+ export * from "./types";
+ export * from "./ZodError";
++export * from "./fingerprint";
+diff --git a/src/fingerprint.ts b/src/fingerprint.ts
+new file mode 100644
+index 0000000..33e296e
+--- /dev/null
++++ b/src/fingerprint.ts
+@@ -0,0 +1,54 @@
++import type { ZodTypeAny } from "./types";
++
++function fnv1aHex(input: string): string {
++  let hash = 0x811c9dc5;
++  for (let i = 0; i < input.length; i++) {
++    hash ^= input.charCodeAt(i);
++    hash = Math.imul(hash, 0x01000193) >>> 0;
++  }
++  return "zf1_" + hash.toString(16).padStart(8, "0");
++}
++
++export function describeSchemaStructure(schema: ZodTypeAny): string {
++  if (!schema || !schema._def) return "unknown";
++  const def: any = schema._def;
++  const typeName: string = def.typeName || "unknown";
++
++  if (typeName === "ZodObject") {
++    const shape = typeof def.shape === "function" ? def.shape() : def.shape || {};
++    const keys = Object.keys(shape).sort();
++    const fields = keys.map((k) => `${k}:${describeSchemaStructure(shape[k])}`);
++    return `ZodObject(${def.unknownKeys || "strip"}){${fields.join(",")}}`;
++  }
++  if (typeName === "ZodArray") {
++    return `ZodArray<${describeSchemaStructure(def.type)}>`;
++  }
++  if (typeName === "ZodOptional") {
++    return `ZodOptional<${describeSchemaStructure(def.innerType)}>`;
++  }
++  if (typeName === "ZodNullable") {
++    return `ZodNullable<${describeSchemaStructure(def.innerType)}>`;
++  }
++  if (typeName === "ZodDefault") {
++    return `ZodDefault<${describeSchemaStructure(def.innerType)}>`;
++  }
++  if (typeName === "ZodUnion" && Array.isArray(def.options)) {
++    const parts = def.options.map((o: ZodTypeAny) => describeSchemaStructure(o));
++    return `ZodUnion<${parts.join("|")}>`;
++  }
++  if (typeName === "ZodLiteral") {
++    return `ZodLiteral(${JSON.stringify(def.value)})`;
++  }
++  if (typeName === "ZodEffects") {
++    return `ZodEffects<${describeSchemaStructure(def.schema)}>`;
++  }
++  return typeName;
++}
++
++export function fingerprintSchema(schema: ZodTypeAny): string {
++  return fnv1aHex(describeSchemaStructure(schema));
++}
++
++export function schemasMatchStructurally(a: ZodTypeAny, b: ZodTypeAny): boolean {
++  return fingerprintSchema(a) === fingerprintSchema(b);
++}

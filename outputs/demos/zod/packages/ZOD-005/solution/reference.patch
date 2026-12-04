@@ -1,0 +1,81 @@
+diff --git a/src/external.ts b/src/external.ts
+index 002e17d..c1bc6e4 100644
+--- a/src/external.ts
++++ b/src/external.ts
+@@ -4,3 +4,4 @@ export * from "./helpers/typeAliases";
+ export * from "./helpers/util";
+ export * from "./types";
+ export * from "./ZodError";
++export * from "./helpers/redactSensitive";
+diff --git a/src/helpers/redactSensitive.ts b/src/helpers/redactSensitive.ts
+new file mode 100644
+index 0000000..1e8f804
+--- /dev/null
++++ b/src/helpers/redactSensitive.ts
+@@ -0,0 +1,66 @@
++import type { ZodTypeAny } from "../types";
++
++const SENSITIVE_RE = /(?:secret|password|passwd|token|api[_-]?key|credential)/i;
++
++function unwrapSchema(schema: ZodTypeAny): { inner: ZodTypeAny; markedSensitive: boolean } {
++  let cur: any = schema;
++  let markedSensitive = false;
++  while (cur && cur._def) {
++    const desc: string = cur._def.description || "";
++    if (desc && SENSITIVE_RE.test(desc)) {
++      markedSensitive = true;
++    }
++    if (cur._def.innerType) {
++      cur = cur._def.innerType;
++    } else if (cur._def.schema) {
++      cur = cur._def.schema;
++    } else {
++      break;
++    }
++  }
++  return { inner: cur, markedSensitive };
++}
++
++function redactNode(
++  schema: ZodTypeAny | undefined,
++  val: any,
++  keyName: string,
++  mask: string
++): any {
++  if (val === null || val === undefined) return val;
++  const unwrapped = schema ? unwrapSchema(schema) : { inner: undefined, markedSensitive: false };
++  const def: any = unwrapped.inner ? unwrapped.inner._def : {};
++  const isSensitiveKey = keyName ? SENSITIVE_RE.test(keyName) : false;
++
++  if (Array.isArray(val)) {
++    const elemSchema = def && def.typeName === "ZodArray" ? def.type : undefined;
++    return val.map((item) => redactNode(elemSchema, item, "", mask));
++  }
++
++  if (typeof val === "object") {
++    const shape =
++      def && def.typeName === "ZodObject"
++        ? typeof def.shape === "function"
++          ? def.shape()
++          : def.shape
++        : {};
++    const clone: Record<string, any> = {};
++    for (const k of Object.keys(val)) {
++      clone[k] = redactNode(shape ? shape[k] : undefined, val[k], k, mask);
++    }
++    return clone;
++  }
++
++  if (unwrapped.markedSensitive || isSensitiveKey) {
++    return mask;
++  }
++  return val;
++}
++
++export function redactSensitiveFields<T>(
++  schema: ZodTypeAny,
++  data: T,
++  mask = "[REDACTED]"
++): T {
++  return redactNode(schema, data, "", mask) as T;
++}

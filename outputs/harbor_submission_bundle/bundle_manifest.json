@@ -1,0 +1,133 @@
+{
+  "generated_at_utc": "2026-12-04T08:17:20Z",
+  "harbor_cli_installed": true,
+  "docker_installed": true,
+  "docker_daemon_running": false,
+  "docker_execution_status": "PENDING_HOST_DOCKER",
+  "package_count": 15,
+  "schema_valid_count": 15,
+  "zero_lint_findings_count": 15,
+  "packages": {
+    "CLICK-001": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings": 0,
+      "error": "",
+      "files": 11,
+      "patch_sha256": "67cbf6c5c191fa933e624cabfad9f6970222b4edb1c56e0efcab652daddc990a"
+    },
+    "CLICK-002": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings": 0,
+      "error": "",
+      "files": 11,
+      "patch_sha256": "c3b8b7748fc38d5119868041b89d50f88099876cf996e931384949c1c305b52b"
+    },
+    "CLICK-003": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings": 0,
+      "error": "",
+      "files": 11,
+      "patch_sha256": "73bb0ec21d53491b3c63c2d141df3e68832c7fb6013e2422b31d875f34ab9e9a"
+    },
+    "CLICK-004": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings": 0,
+      "error": "",
+      "files": 11,
+      "patch_sha256": "ff2afdf63b76e8931eef99127d9296863180408a67eced563d40c4810c17269f"
+    },
+    "CLICK-005": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings": 0,
+      "error": "",
+      "files": 11,
+      "patch_sha256": "dc876d91fabb50858fd7424e5290a6532230c6c449e067e4764e731af74e8c7a"
+    },
+    "ZOD-001": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings": 0,
+      "error": "",
+      "files": 10,
+      "patch_sha256": "c83d54f16968e081c40d5fe189a3060247d27773ff14abc5b70e188b40225e5a"
+    },
+    "ZOD-002": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings": 0,
+      "error": "",
+      "files": 10,
+      "patch_sha256": "f76be7c6e6ac13c1ef347e801fcc190f677328df07cf581ed7b5ee4946c8fc4c"
+    },
+    "ZOD-003": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings": 0,
+      "error": "",
+      "files": 10,
+      "patch_sha256": "74b1d8fe731ba99193c5316e4e71c8cba98c35f671db9100cb2e4d1bdd04dfa5"
+    },
+    "ZOD-004": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings": 0,
+      "error": "",
+      "files": 10,
+      "patch_sha256": "4772335ecbf88154b1d636531c0f536fe6681355df8da981869b8218d57340ed"
+    },
+    "ZOD-005": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings": 0,
+      "error": "",
+      "files": 10,
+      "patch_sha256": "013a768013bf975a87266561f314ac4fec6adf14c64e0679f5e41e9e6ca978e7"
+    },
+    "JSONCPP-001": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings": 0,
+      "error": "",
+      "files": 10,
+      "patch_sha256": "a8060ae04e4af309cf48ac1ae051edd6b8e9f2ed9d709411664aded5575dad5a"
+    },
+    "JSONCPP-002": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings": 0,
+      "error": "",
+      "files": 10,
+      "patch_sha256": "f690bac9bcd76da4bfa8dad619209be019cd0f940080987ec61263f6bdc2dd9e"
+    },
+    "JSONCPP-003": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings": 0,
+      "error": "",
+      "files": 10,
+      "patch_sha256": "11335354fb0597a259dedcb43dcdb3bd2bf4ebc196ee4315713717dc47d72679"
+    },
+    "JSONCPP-004": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings": 0,
+      "error": "",
+      "files": 10,
+      "patch_sha256": "ed96a625b8f328982c206b883be801c461de1e5b15d9b7a33de576e022fcffee"
+    },
+    "JSONCPP-005": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings": 0,
+      "error": "",
+      "files": 10,
+      "patch_sha256": "15c5f2e4932934ebf730eccfdd3fea53f9aa5f2aa83a1a0a152d997c8ef80f47"
+    }
+  },
+  "how_to_verify_in_docker": "bash verify_in_docker.sh ./packages ./harbor_runs_docker"
+}

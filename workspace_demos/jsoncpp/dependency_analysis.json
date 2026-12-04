@@ -1,0 +1,329 @@
+{
+  "cycles": [],
+  "edges": [
+    {
+      "source": "include.json.assertions",
+      "target": "include.json.config"
+    },
+    {
+      "source": "include.json.config",
+      "target": "include.json.allocator"
+    },
+    {
+      "source": "include.json.config",
+      "target": "include.json.version"
+    },
+    {
+      "source": "include.json.forwards",
+      "target": "include.json.config"
+    },
+    {
+      "source": "include.json.json",
+      "target": "include.json.config"
+    },
+    {
+      "source": "include.json.json",
+      "target": "include.json.json_features"
+    },
+    {
+      "source": "include.json.json",
+      "target": "include.json.reader"
+    },
+    {
+      "source": "include.json.json",
+      "target": "include.json.value"
+    },
+    {
+      "source": "include.json.json",
+      "target": "include.json.writer"
+    },
+    {
+      "source": "include.json.json_features",
+      "target": "include.json.forwards"
+    },
+    {
+      "source": "include.json.reader",
+      "target": "include.json.json_features"
+    },
+    {
+      "source": "include.json.reader",
+      "target": "include.json.value"
+    },
+    {
+      "source": "include.json.value",
+      "target": "include.json.forwards"
+    },
+    {
+      "source": "include.json.writer",
+      "target": "include.json.value"
+    },
+    {
+      "source": "src.lib_json.json_reader",
+      "target": "include.json.assertions"
+    },
+    {
+      "source": "src.lib_json.json_reader",
+      "target": "include.json.reader"
+    },
+    {
+      "source": "src.lib_json.json_reader",
+      "target": "include.json.value"
+    },
+    {
+      "source": "src.lib_json.json_reader",
+      "target": "src.lib_json.json_tool"
+    },
+    {
+      "source": "src.lib_json.json_tool",
+      "target": "include.json.config"
+    },
+    {
+      "source": "src.lib_json.json_value",
+      "target": "include.json.assertions"
+    },
+    {
+      "source": "src.lib_json.json_value",
+      "target": "include.json.value"
+    },
+    {
+      "source": "src.lib_json.json_value",
+      "target": "include.json.writer"
+    },
+    {
+      "source": "src.lib_json.json_writer",
+      "target": "include.json.writer"
+    },
+    {
+      "source": "src.lib_json.json_writer",
+      "target": "src.lib_json.json_tool"
+    }
+  ],
+  "coupling": [
+    {
+      "module": "include.json.value",
+      "fan_in": 5,
+      "fan_out": 1,
+      "instability": 0.167
+    },
+    {
+      "module": "include.json.config",
+      "fan_in": 4,
+      "fan_out": 2,
+      "instability": 0.333
+    },
+    {
+      "module": "include.json.json",
+      "fan_in": 0,
+      "fan_out": 5,
+      "instability": 1.0
+    },
+    {
+      "module": "src.lib_json.json_reader",
+      "fan_in": 0,
+      "fan_out": 4,
+      "instability": 1.0
+    },
+    {
+      "module": "include.json.writer",
+      "fan_in": 3,
+      "fan_out": 1,
+      "instability": 0.25
+    },
+    {
+      "module": "include.json.reader",
+      "fan_in": 2,
+      "fan_out": 2,
+      "instability": 0.5
+    },
+    {
+      "module": "src.lib_json.json_value",
+      "fan_in": 0,
+      "fan_out": 3,
+      "instability": 1.0
+    },
+    {
+      "module": "src.lib_json.json_tool",
+      "fan_in": 2,
+      "fan_out": 1,
+      "instability": 0.333
+    },
+    {
+      "module": "include.json.json_features",
+      "fan_in": 2,
+      "fan_out": 1,
+      "instability": 0.333
+    },
+    {
+      "module": "include.json.forwards",
+      "fan_in": 2,
+      "fan_out": 1,
+      "instability": 0.333
+    },
+    {
+      "module": "include.json.assertions",
+      "fan_in": 2,
+      "fan_out": 1,
+      "instability": 0.333
+    },
+    {
+      "module": "src.lib_json.json_writer",
+      "fan_in": 0,
+      "fan_out": 2,
+      "instability": 1.0
+    },
+    {
+      "module": "include.json.version",
+      "fan_in": 1,
+      "fan_out": 0,
+      "instability": 0.0
+    },
+    {
+      "module": "include.json.allocator",
+      "fan_in": 1,
+      "fan_out": 0,
+      "instability": 0.0
+    }
+  ],
+  "complexity_hotspots": [
+    {
+      "module": "src.lib_json.json_reader",
+      "path": "src/lib_json/json_reader.cpp",
+      "loc": 2016,
+      "functions": 1,
+      "classes": 6,
+      "cyclomatic_complexity": 411,
+      "complexity_score": 4161
+    },
+    {
+      "module": "src.lib_json.json_value",
+      "path": "src/lib_json/json_value.cpp",
+      "loc": 1636,
+      "functions": 19,
+      "classes": 0,
+      "cyclomatic_complexity": 336,
+      "complexity_score": 3316
+    },
+    {
+      "module": "src.lib_json.json_writer",
+      "path": "src/lib_json/json_writer.cpp",
+      "loc": 1264,
+      "functions": 16,
+      "classes": 2,
+      "cyclomatic_complexity": 214,
+      "complexity_score": 2364
+    },
+    {
+      "module": "include.json.value",
+      "path": "include/json/value.h",
+      "loc": 967,
+      "functions": 8,
+      "classes": 13,
+      "cyclomatic_complexity": 30,
+      "complexity_score": 1312
+    },
+    {
+      "module": "include.json.reader",
+      "path": "include/json/reader.h",
+      "loc": 437,
+      "functions": 1,
+      "classes": 9,
+      "cyclomatic_complexity": 4,
+      "complexity_score": 592
+    },
+    {
+      "module": "include.json.writer",
+      "path": "include/json/writer.h",
+      "loc": 368,
+      "functions": 0,
+      "classes": 7,
+      "cyclomatic_complexity": 12,
+      "complexity_score": 533
+    },
+    {
+      "module": "include.json.config",
+      "path": "include/json/config.h",
+      "loc": 150,
+      "functions": 0,
+      "classes": 0,
+      "cyclomatic_complexity": 25,
+      "complexity_score": 275
+    },
+    {
+      "module": "src.lib_json.json_tool",
+      "path": "src/lib_json/json_tool.h",
+      "loc": 138,
+      "functions": 4,
+      "classes": 0,
+      "cyclomatic_complexity": 19,
+      "complexity_score": 233
+    },
+    {
+      "module": "include.json.allocator",
+      "path": "include/json/allocator.h",
+      "loc": 91,
+      "functions": 6,
+      "classes": 2,
+      "cyclomatic_complexity": 2,
+      "complexity_score": 131
+    },
+    {
+      "module": "include.json.assertions",
+      "path": "include/json/assertions.h",
+      "loc": 61,
+      "functions": 0,
+      "classes": 0,
+      "cyclomatic_complexity": 9,
+      "complexity_score": 106
+    },
+    {
+      "module": "include.json.json_features",
+      "path": "include/json/json_features.h",
+      "loc": 62,
+      "functions": 0,
+      "classes": 1,
+      "cyclomatic_complexity": 2,
+      "complexity_score": 87
+    },
+    {
+      "module": "include.json.forwards",
+      "path": "include/json/forwards.h",
+      "loc": 43,
+      "functions": 0,
+      "classes": 0,
+      "cyclomatic_complexity": 2,
+      "complexity_score": 53
+    },
+    {
+      "module": "include.json.version",
+      "path": "include/json/version.h",
+      "loc": 27,
+      "functions": 0,
+      "classes": 0,
+      "cyclomatic_complexity": 2,
+      "complexity_score": 37
+    },
+    {
+      "module": "include.json.json",
+      "path": "include/json/json.h",
+      "loc": 15,
+      "functions": 0,
+      "classes": 0,
+      "cyclomatic_complexity": 1,
+      "complexity_score": 20
+    }
+  ],
+  "dead_code_candidates": [
+    "include.json.json",
+    "src.lib_json.json_reader",
+    "src.lib_json.json_value",
+    "src.lib_json.json_writer"
+  ],
+  "summary": {
+    "total_modules": 14,
+    "total_edges": 24,
+    "cycle_count": 0,
+    "max_fan_in": 5,
+    "max_fan_out": 5,
+    "unreferenced_modules": 4
+  }
+}

@@ -1,0 +1,45 @@
+schema_version = "1.4"
+
+[task]
+name = "niran-taskforge/zod-005"
+version = "1.0.0"
+description = "Schema-Guided Sensitive Field Redaction — data privacy / schema-guided redaction (types.ZodUnion)"
+keywords = ["zod", "typescript", "feature-development", "niran-taskforge"]
+
+[[task.authors]]
+name = "NIRAN Team"
+
+[metadata]
+task_id = "ZOD-005"
+title = "Schema-Guided Sensitive Field Redaction"
+repo_url = "https://github.com/colinhacks/zod.git"
+base_commit = "e30870369d5b8f31ff4d0130d4439fd997deb523"
+difficulty = "easy"
+estimated_loc = 80
+feature_area = "data privacy / schema-guided redaction"
+extension_point = "types.ZodUnion"
+patch_checksum = "013a768013bf975a87266561f314ac4fec6adf14c64e0679f5e41e9e6ca978e7"
+nop_expected_reward = 0.0
+oracle_expected_reward = 1.0
+fail_to_pass = "tests/fail_to_pass.json"
+pass_to_pass = "tests/pass_to_pass.json"
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = 600.0
+user = "root"
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 900.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 600.0
+workdir = "/repo"
+cpus = 2
+memory_mb = 2048
+
+[solution]

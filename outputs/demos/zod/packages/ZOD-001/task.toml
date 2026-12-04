@@ -1,0 +1,45 @@
+schema_version = "1.4"
+
+[task]
+name = "niran-taskforge/zod-001"
+version = "1.0.0"
+description = "Deterministic Schema Structural Fingerprinting — schema introspection / structural fingerprinting (types.ZodType)"
+keywords = ["zod", "typescript", "feature-development", "niran-taskforge"]
+
+[[task.authors]]
+name = "NIRAN Team"
+
+[metadata]
+task_id = "ZOD-001"
+title = "Deterministic Schema Structural Fingerprinting"
+repo_url = "https://github.com/colinhacks/zod.git"
+base_commit = "e30870369d5b8f31ff4d0130d4439fd997deb523"
+difficulty = "medium"
+estimated_loc = 95
+feature_area = "schema introspection / structural fingerprinting"
+extension_point = "types.ZodType"
+patch_checksum = "c83d54f16968e081c40d5fe189a3060247d27773ff14abc5b70e188b40225e5a"
+nop_expected_reward = 0.0
+oracle_expected_reward = 1.0
+fail_to_pass = "tests/fail_to_pass.json"
+pass_to_pass = "tests/pass_to_pass.json"
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = 600.0
+user = "root"
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 900.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 600.0
+workdir = "/repo"
+cpus = 2
+memory_mb = 2048
+
+[solution]

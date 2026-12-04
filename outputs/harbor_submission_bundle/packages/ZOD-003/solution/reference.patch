@@ -1,0 +1,59 @@
+diff --git a/src/external.ts b/src/external.ts
+index 002e17d..7097fad 100644
+--- a/src/external.ts
++++ b/src/external.ts
+@@ -4,3 +4,4 @@ export * from "./helpers/typeAliases";
+ export * from "./helpers/util";
+ export * from "./types";
+ export * from "./ZodError";
++export * from "./helpers/safeExtract";
+diff --git a/src/helpers/safeExtract.ts b/src/helpers/safeExtract.ts
+new file mode 100644
+index 0000000..16d4499
+--- /dev/null
++++ b/src/helpers/safeExtract.ts
+@@ -0,0 +1,44 @@
++import type { ZodError } from "../ZodError";
++import type { ZodObject, ZodRawShape, ZodType } from "../types";
++
++export type FallbackResult<T> =
++  | { ok: true; data: T }
++  | { ok: false; data: T; error: ZodError<any> };
++
++export function parseWithFallback<T>(
++  schema: ZodType<T, any, any>,
++  data: unknown,
++  fallback: T
++): FallbackResult<T> {
++  const res = schema.safeParse(data);
++  if (res.success === true) {
++    return { ok: true, data: res.data };
++  }
++  return { ok: false, data: fallback, error: res.error };
++}
++
++export function pickValidFields<T extends ZodRawShape>(
++  objectSchema: ZodObject<T>,
++  input: unknown
++): { valid: Record<string, any>; rejectedPaths: string[] } {
++  if (typeof input !== "object" || input === null || Array.isArray(input)) {
++    return { valid: {}, rejectedPaths: ["<root>"] };
++  }
++  const record = input as Record<string, unknown>;
++  const shape = objectSchema.shape;
++  const valid: Record<string, any> = {};
++  const rejectedPaths: string[] = [];
++
++  for (const key of Object.keys(shape)) {
++    const fieldSchema = (shape as any)[key];
++    const res = fieldSchema.safeParse(record[key]);
++    if (res.success === true) {
++      if (typeof res.data !== "undefined") {
++        valid[key] = res.data;
++      }
++    } else {
++      rejectedPaths.push(key);
++    }
++  }
++  return { valid, rejectedPaths };
++}

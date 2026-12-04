@@ -1,0 +1,871 @@
+{
+  "repo_name": "zod",
+  "base_commit": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+  "nodes": [
+    {
+      "id": "errors",
+      "label": "errors",
+      "path": "src/errors.ts",
+      "kind": "module",
+      "loc": 13,
+      "cyclomatic_complexity": 1,
+      "public_api": [
+        "setErrorMap",
+        "getErrorMap"
+      ],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": true
+    },
+    {
+      "id": "external",
+      "label": "external",
+      "path": "src/external.ts",
+      "kind": "module",
+      "loc": 6,
+      "cyclomatic_complexity": 1,
+      "public_api": [],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": false
+    },
+    {
+      "id": "helpers.enumUtil",
+      "label": "enumUtil",
+      "path": "src/helpers/enumUtil.ts",
+      "kind": "module",
+      "loc": 19,
+      "cyclomatic_complexity": 1,
+      "public_api": [],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": false
+    },
+    {
+      "id": "helpers.errorUtil",
+      "label": "errorUtil",
+      "path": "src/helpers/errorUtil.ts",
+      "kind": "module",
+      "loc": 7,
+      "cyclomatic_complexity": 2,
+      "public_api": [],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": false
+    },
+    {
+      "id": "helpers.parseUtil",
+      "label": "parseUtil",
+      "path": "src/helpers/parseUtil.ts",
+      "kind": "module",
+      "loc": 192,
+      "cyclomatic_complexity": 19,
+      "public_api": [
+        "addIssueToContext"
+      ],
+      "classes": [
+        "ParseStatus"
+      ],
+      "extension_point": false,
+      "has_tests": false
+    },
+    {
+      "id": "helpers.partialUtil",
+      "label": "partialUtil",
+      "path": "src/helpers/partialUtil.ts",
+      "kind": "module",
+      "loc": 78,
+      "cyclomatic_complexity": 1,
+      "public_api": [],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": false
+    },
+    {
+      "id": "helpers.typeAliases",
+      "label": "typeAliases",
+      "path": "src/helpers/typeAliases.ts",
+      "kind": "module",
+      "loc": 9,
+      "cyclomatic_complexity": 1,
+      "public_api": [],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": false
+    },
+    {
+      "id": "helpers.util",
+      "label": "util",
+      "path": "src/helpers/util.ts",
+      "kind": "module",
+      "loc": 220,
+      "cyclomatic_complexity": 32,
+      "public_api": [
+        "assertNever"
+      ],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": true
+    },
+    {
+      "id": "index",
+      "label": "index",
+      "path": "src/index.ts",
+      "kind": "package",
+      "loc": 4,
+      "cyclomatic_complexity": 1,
+      "public_api": [],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": false
+    },
+    {
+      "id": "locales.en",
+      "label": "en",
+      "path": "src/locales/en.ts",
+      "kind": "module",
+      "loc": 150,
+      "cyclomatic_complexity": 33,
+      "public_api": [],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": false
+    },
+    {
+      "id": "standard-schema",
+      "label": "standard-schema",
+      "path": "src/standard-schema.ts",
+      "kind": "module",
+      "loc": 119,
+      "cyclomatic_complexity": 1,
+      "public_api": [],
+      "classes": [],
+      "extension_point": false,
+      "has_tests": false
+    },
+    {
+      "id": "types",
+      "label": "types",
+      "path": "src/types.ts",
+      "kind": "module",
+      "loc": 5477,
+      "cyclomatic_complexity": 394,
+      "public_api": [
+        "processCreateParams",
+        "timeRegexSource",
+        "timeRegex",
+        "datetimeRegex",
+        "isValidIP",
+        "isValidJWT",
+        "isValidCidr",
+        "floatSafeRemainder",
+        "deepPartialify",
+        "handleResults",
+        "mergeValues",
+        "finalizeSet",
+        "makeArgsIssue",
+        "makeReturnsIssue",
+        "createZodEnum",
+        "cleanParams"
+      ],
+      "classes": [
+        "ParseInputLazyPath",
+        "ZodType",
+        "ZodString",
+        "ZodNumber",
+        "ZodBigInt",
+        "ZodBoolean",
+        "ZodDate",
+        "ZodSymbol",
+        "ZodUndefined",
+        "ZodNull",
+        "ZodAny",
+        "ZodUnknown",
+        "ZodNever",
+        "ZodVoid",
+        "ZodArray",
+        "ZodObject",
+        "ZodUnion",
+        "ZodDiscriminatedUnion",
+        "ZodIntersection",
+        "ZodTuple",
+        "ZodRecord",
+        "ZodMap",
+        "ZodSet",
+        "ZodFunction",
+        "ZodLazy",
+        "ZodLiteral",
+        "ZodEnum",
+        "ZodNativeEnum",
+        "ZodPromise",
+        "ZodEffects",
+        "ZodOptional",
+        "ZodNullable",
+        "ZodDefault",
+        "ZodCatch",
+        "ZodNaN",
+        "ZodBranded",
+        "ZodPipeline",
+        "ZodReadonly",
+        "Class"
+      ],
+      "extension_point": true,
+      "has_tests": true
+    },
+    {
+      "id": "ZodError",
+      "label": "ZodError",
+      "path": "src/ZodError.ts",
+      "kind": "module",
+      "loc": 342,
+      "cyclomatic_complexity": 20,
+      "public_api": [],
+      "classes": [
+        "ZodError"
+      ],
+      "extension_point": false,
+      "has_tests": true
+    }
+  ],
+  "edges": [
+    {
+      "source": "ZodError",
+      "target": "helpers.typeAliases",
+      "relation": "imports"
+    },
+    {
+      "source": "ZodError",
+      "target": "helpers.util",
+      "relation": "imports"
+    },
+    {
+      "source": "errors",
+      "target": "locales.en",
+      "relation": "imports"
+    },
+    {
+      "source": "external",
+      "target": "ZodError",
+      "relation": "imports"
+    },
+    {
+      "source": "external",
+      "target": "errors",
+      "relation": "imports"
+    },
+    {
+      "source": "external",
+      "target": "helpers.parseUtil",
+      "relation": "imports"
+    },
+    {
+      "source": "external",
+      "target": "helpers.typeAliases",
+      "relation": "imports"
+    },
+    {
+      "source": "external",
+      "target": "helpers.util",
+      "relation": "imports"
+    },
+    {
+      "source": "external",
+      "target": "types",
+      "relation": "imports"
+    },
+    {
+      "source": "helpers.parseUtil",
+      "target": "errors",
+      "relation": "imports"
+    },
+    {
+      "source": "helpers.parseUtil",
+      "target": "locales.en",
+      "relation": "imports"
+    },
+    {
+      "source": "index",
+      "target": "external",
+      "relation": "imports"
+    },
+    {
+      "source": "locales.en",
+      "target": "ZodError",
+      "relation": "imports"
+    },
+    {
+      "source": "locales.en",
+      "target": "helpers.util",
+      "relation": "imports"
+    },
+    {
+      "source": "types",
+      "target": "errors",
+      "relation": "imports"
+    },
+    {
+      "source": "types",
+      "target": "helpers.enumUtil",
+      "relation": "imports"
+    },
+    {
+      "source": "types",
+      "target": "helpers.errorUtil",
+      "relation": "imports"
+    },
+    {
+      "source": "types",
+      "target": "helpers.partialUtil",
+      "relation": "imports"
+    },
+    {
+      "source": "types",
+      "target": "helpers.typeAliases",
+      "relation": "imports"
+    },
+    {
+      "source": "types",
+      "target": "helpers.util",
+      "relation": "imports"
+    }
+  ],
+  "extension_points": [
+    "types.ZodType",
+    "types.ZodString",
+    "types.ZodNumber",
+    "types.ZodBigInt",
+    "types.ZodBoolean",
+    "types.ZodDate",
+    "types.ZodSymbol",
+    "types.ZodUndefined",
+    "types.ZodNull",
+    "types.ZodAny",
+    "types.ZodUnknown",
+    "types.ZodNever",
+    "types.ZodVoid",
+    "types.ZodArray",
+    "types.ZodObject",
+    "types.ZodUnion",
+    "types.ZodDiscriminatedUnion",
+    "types.ZodIntersection",
+    "types.ZodTuple",
+    "types.ZodRecord",
+    "types.ZodMap",
+    "types.ZodSet",
+    "types.ZodFunction",
+    "types.ZodLazy",
+    "types.ZodLiteral",
+    "types.ZodEnum",
+    "types.ZodNativeEnum",
+    "types.ZodPromise",
+    "types.ZodEffects",
+    "types.ZodOptional",
+    "types.ZodNullable",
+    "types.ZodDefault",
+    "types.ZodCatch",
+    "types.ZodNaN",
+    "types.ZodBranded",
+    "types.ZodPipeline",
+    "types.ZodReadonly"
+  ],
+  "extension_point_details": [
+    {
+      "qualified_name": "types.ZodType",
+      "module": "types",
+      "class_name": "ZodType",
+      "file_path": "src/types.ts",
+      "lineno": 169,
+      "hook_methods": [
+        "_parseSync",
+        "_parseAsync",
+        "parse",
+        "safeParse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodString",
+      "module": "types",
+      "class_name": "ZodString",
+      "file_path": "src/types.ts",
+      "lineno": 773,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": [
+        "ZodType"
+      ]
+    },
+    {
+      "qualified_name": "types.ZodNumber",
+      "module": "types",
+      "class_name": "ZodNumber",
+      "file_path": "src/types.ts",
+      "lineno": 1416,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": [
+        "ZodType"
+      ]
+    },
+    {
+      "qualified_name": "types.ZodBigInt",
+      "module": "types",
+      "class_name": "ZodBigInt",
+      "file_path": "src/types.ts",
+      "lineno": 1701,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": [
+        "ZodType"
+      ]
+    },
+    {
+      "qualified_name": "types.ZodBoolean",
+      "module": "types",
+      "class_name": "ZodBoolean",
+      "file_path": "src/types.ts",
+      "lineno": 1910,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": [
+        "ZodType"
+      ]
+    },
+    {
+      "qualified_name": "types.ZodDate",
+      "module": "types",
+      "class_name": "ZodDate",
+      "file_path": "src/types.ts",
+      "lineno": 1956,
+      "hook_methods": [
+        "_parse",
+        "_addCheck"
+      ],
+      "init_params": [],
+      "bases": [
+        "ZodType"
+      ]
+    },
+    {
+      "qualified_name": "types.ZodSymbol",
+      "module": "types",
+      "class_name": "ZodSymbol",
+      "file_path": "src/types.ts",
+      "lineno": 2090,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": [
+        "ZodType"
+      ]
+    },
+    {
+      "qualified_name": "types.ZodUndefined",
+      "module": "types",
+      "class_name": "ZodUndefined",
+      "file_path": "src/types.ts",
+      "lineno": 2125,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": [
+        "ZodType"
+      ]
+    },
+    {
+      "qualified_name": "types.ZodNull",
+      "module": "types",
+      "class_name": "ZodNull",
+      "file_path": "src/types.ts",
+      "lineno": 2164,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": [
+        "ZodType"
+      ]
+    },
+    {
+      "qualified_name": "types.ZodAny",
+      "module": "types",
+      "class_name": "ZodAny",
+      "file_path": "src/types.ts",
+      "lineno": 2197,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": [
+        "ZodType"
+      ]
+    },
+    {
+      "qualified_name": "types.ZodUnknown",
+      "module": "types",
+      "class_name": "ZodUnknown",
+      "file_path": "src/types.ts",
+      "lineno": 2222,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": [
+        "ZodType"
+      ]
+    },
+    {
+      "qualified_name": "types.ZodNever",
+      "module": "types",
+      "class_name": "ZodNever",
+      "file_path": "src/types.ts",
+      "lineno": 2248,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": [
+        "ZodType"
+      ]
+    },
+    {
+      "qualified_name": "types.ZodVoid",
+      "module": "types",
+      "class_name": "ZodVoid",
+      "file_path": "src/types.ts",
+      "lineno": 2277,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": [
+        "ZodType"
+      ]
+    },
+    {
+      "qualified_name": "types.ZodArray",
+      "module": "types",
+      "class_name": "ZodArray",
+      "file_path": "src/types.ts",
+      "lineno": 2324,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodObject",
+      "module": "types",
+      "class_name": "ZodObject",
+      "file_path": "src/types.ts",
+      "lineno": 2572,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodUnion",
+      "module": "types",
+      "class_name": "ZodUnion",
+      "file_path": "src/types.ts",
+      "lineno": 3088,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodDiscriminatedUnion",
+      "module": "types",
+      "class_name": "ZodDiscriminatedUnion",
+      "file_path": "src/types.ts",
+      "lineno": 3270,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodIntersection",
+      "module": "types",
+      "class_name": "ZodIntersection",
+      "file_path": "src/types.ts",
+      "lineno": 3460,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodTuple",
+      "module": "types",
+      "class_name": "ZodTuple",
+      "file_path": "src/types.ts",
+      "lineno": 3579,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodRecord",
+      "module": "types",
+      "class_name": "ZodRecord",
+      "file_path": "src/types.ts",
+      "lineno": 3697,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodMap",
+      "module": "types",
+      "class_name": "ZodMap",
+      "file_path": "src/types.ts",
+      "lineno": 3796,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodSet",
+      "module": "types",
+      "class_name": "ZodSet",
+      "file_path": "src/types.ts",
+      "lineno": 3903,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodFunction",
+      "module": "types",
+      "class_name": "ZodFunction",
+      "file_path": "src/types.ts",
+      "lineno": 4038,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodLazy",
+      "module": "types",
+      "class_name": "ZodLazy",
+      "file_path": "src/types.ts",
+      "lineno": 4223,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodLiteral",
+      "module": "types",
+      "class_name": "ZodLiteral",
+      "file_path": "src/types.ts",
+      "lineno": 4262,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodEnum",
+      "module": "types",
+      "class_name": "ZodEnum",
+      "file_path": "src/types.ts",
+      "lineno": 4345,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodNativeEnum",
+      "module": "types",
+      "class_name": "ZodNativeEnum",
+      "file_path": "src/types.ts",
+      "lineno": 4456,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodPromise",
+      "module": "types",
+      "class_name": "ZodPromise",
+      "file_path": "src/types.ts",
+      "lineno": 4525,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodEffects",
+      "module": "types",
+      "class_name": "ZodEffects",
+      "file_path": "src/types.ts",
+      "lineno": 4613,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodOptional",
+      "module": "types",
+      "class_name": "ZodOptional",
+      "file_path": "src/types.ts",
+      "lineno": 4797,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodNullable",
+      "module": "types",
+      "class_name": "ZodNullable",
+      "file_path": "src/types.ts",
+      "lineno": 4841,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodDefault",
+      "module": "types",
+      "class_name": "ZodDefault",
+      "file_path": "src/types.ts",
+      "lineno": 4884,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodCatch",
+      "module": "types",
+      "class_name": "ZodCatch",
+      "file_path": "src/types.ts",
+      "lineno": 4938,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodNaN",
+      "module": "types",
+      "class_name": "ZodNaN",
+      "file_path": "src/types.ts",
+      "lineno": 5026,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": [
+        "ZodType"
+      ]
+    },
+    {
+      "qualified_name": "types.ZodBranded",
+      "module": "types",
+      "class_name": "ZodBranded",
+      "file_path": "src/types.ts",
+      "lineno": 5068,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodPipeline",
+      "module": "types",
+      "class_name": "ZodPipeline",
+      "file_path": "src/types.ts",
+      "lineno": 5102,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "types.ZodReadonly",
+      "module": "types",
+      "class_name": "ZodReadonly",
+      "file_path": "src/types.ts",
+      "lineno": 5197,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "bases": []
+    }
+  ],
+  "hotspots": [
+    "types",
+    "ZodError",
+    "helpers.util",
+    "locales.en",
+    "helpers.parseUtil"
+  ],
+  "cycles": [],
+  "summary": {
+    "total_nodes": 13,
+    "total_edges": 20,
+    "extension_points": 37,
+    "extension_point_modules": [
+      "types"
+    ],
+    "hotspots": [
+      "types",
+      "ZodError",
+      "helpers.util",
+      "locales.en",
+      "helpers.parseUtil"
+    ],
+    "cycles": 0
+  }
+}

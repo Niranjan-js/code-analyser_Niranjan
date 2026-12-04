@@ -1,0 +1,16 @@
+﻿
+[taskforge prepare] jsoncpp @ 1.9.6
+.\.venv\Scripts\python.exe : 08:56:24 [INFO] [GitAnalyzer] Ensuring https://github.com/open-source-parsers/jsoncpp.git 
+@ 1.9.6 ...
+At line:3 char:1
++ .\.venv\Scripts\python.exe -m taskforge.cli prepare --workspace works ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (08:56:24 [INFO]...git @ 1.9.6 ...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+08:56:29 [INFO] [GitAnalyzer] Resolved 40-char SHA: 89e2973c754a9c02a49974d839779b151e95afd6
+08:56:30 [INFO] [GitAnalyzer] Installing jsoncpp in editable mode ...
+08:59:25 [INFO] [GitAnalyzer] Running full upstream test suite ...
+SHA:            89e2973c754a9c02a49974d839779b151e95afd6
+Tree clean:     True
+Baseline tests: PASS (3 passed)

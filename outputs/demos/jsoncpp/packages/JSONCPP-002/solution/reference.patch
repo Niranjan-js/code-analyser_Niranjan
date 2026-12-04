@@ -1,0 +1,161 @@
+diff --git a/include/json/canonical_writer.h b/include/json/canonical_writer.h
+new file mode 100644
+index 0000000..41f3379
+--- /dev/null
++++ b/include/json/canonical_writer.h
+@@ -0,0 +1,26 @@
++#ifndef JSON_CANONICAL_WRITER_H_INCLUDED
++#define JSON_CANONICAL_WRITER_H_INCLUDED
++
++#if !defined(JSON_IS_AMALGAMATION)
++#include "value.h"
++#endif
++
++namespace Json {
++
++class JSON_API CanonicalWriter {
++public:
++  explicit CanonicalWriter(bool uppercaseHex = false);
++  String write(const Value& root) const;
++  bool uppercaseHex() const { return uppercaseHex_; }
++
++private:
++  bool uppercaseHex_;
++  void writeValue(const Value& val, String& out) const;
++  void writeString(const String& str, String& out) const;
++};
++
++String JSON_API writeCanonical(const Value& root);
++
++} // namespace Json
++
++#endif // JSON_CANONICAL_WRITER_H_INCLUDED
+diff --git a/include/json/json.h b/include/json/json.h
+index 5c776a1..e95b6d3 100644
+--- a/include/json/json.h
++++ b/include/json/json.h
+@@ -11,5 +11,6 @@
+ #include "reader.h"
+ #include "value.h"
+ #include "writer.h"
++#include "canonical_writer.h"
+ 
+ #endif // JSON_JSON_H_INCLUDED
+diff --git a/src/lib_json/CMakeLists.txt b/src/lib_json/CMakeLists.txt
+index 1526353..b29c14e 100644
+--- a/src/lib_json/CMakeLists.txt
++++ b/src/lib_json/CMakeLists.txt
+@@ -36,6 +36,7 @@ set(PUBLIC_HEADERS
+     ${JSONCPP_INCLUDE_DIR}/json/version.h
+     ${JSONCPP_INCLUDE_DIR}/json/writer.h
+     ${JSONCPP_INCLUDE_DIR}/json/assertions.h
++    ${JSONCPP_INCLUDE_DIR}/json/canonical_writer.h
+ )
+ 
+ source_group("Public API" FILES ${PUBLIC_HEADERS})
+@@ -46,6 +47,7 @@ set(JSONCPP_SOURCES
+     json_valueiterator.inl
+     json_value.cpp
+     json_writer.cpp
++    json_canonical_writer.cpp
+ )
+ 
+ # Install instructions for this target
+diff --git a/src/lib_json/json_canonical_writer.cpp b/src/lib_json/json_canonical_writer.cpp
+new file mode 100644
+index 0000000..e98d47c
+--- /dev/null
++++ b/src/lib_json/json_canonical_writer.cpp
+@@ -0,0 +1,92 @@
++
++#include <json/canonical_writer.h>
++#include <json/writer.h>
++#include <algorithm>
++
++namespace Json {
++
++CanonicalWriter::CanonicalWriter(bool uppercaseHex)
++    : uppercaseHex_(uppercaseHex) {}
++
++void CanonicalWriter::writeString(const String& str, String& out) const {
++  out.push_back('"');
++  const char* digits = uppercaseHex_ ? "0123456789ABCDEF" : "0123456789abcdef";
++  for (unsigned char c : str) {
++    switch (c) {
++      case '"': out += "\\\""; break;
++      case '\\': out += "\\\\"; break;
++      case '\b': out += "\\b"; break;
++      case '\f': out += "\\f"; break;
++      case '\n': out += "\\n"; break;
++      case '\r': out += "\\r"; break;
++      case '\t': out += "\\t"; break;
++      default:
++        if (c < 0x20) {
++          out += "\\u00";
++          out.push_back(digits[(c >> 4) & 0xF]);
++          out.push_back(digits[c & 0xF]);
++        } else {
++          out.push_back(static_cast<char>(c));
++        }
++    }
++  }
++  out.push_back('"');
++}
++
++void CanonicalWriter::writeValue(const Value& val, String& out) const {
++  switch (val.type()) {
++    case nullValue:
++      out += "null";
++      break;
++    case intValue:
++      out += valueToString(val.asLargestInt());
++      break;
++    case uintValue:
++      out += valueToString(val.asLargestUInt());
++      break;
++    case realValue:
++      out += valueToString(val.asDouble());
++      break;
++    case booleanValue:
++      out += (val.asBool() ? "true" : "false");
++      break;
++    case stringValue:
++      writeString(val.asString(), out);
++      break;
++    case arrayValue: {
++      out.push_back('[');
++      for (ArrayIndex i = 0; i < val.size(); ++i) {
++        if (i > 0) out.push_back(',');
++        writeValue(val[i], out);
++      }
++      out.push_back(']');
++      break;
++    }
++    case objectValue: {
++      Value::Members keys = val.getMemberNames();
++      std::sort(keys.begin(), keys.end());
++      out.push_back('{');
++      for (std::size_t i = 0; i < keys.size(); ++i) {
++        if (i > 0) out.push_back(',');
++        writeString(keys[i], out);
++        out.push_back(':');
++        writeValue(val[keys[i]], out);
++      }
++      out.push_back('}');
++      break;
++    }
++  }
++}
++
++String CanonicalWriter::write(const Value& root) const {
++  String out;
++  writeValue(root, out);
++  return out;
++}
++
++String writeCanonical(const Value& root) {
++  CanonicalWriter writer;
++  return writer.write(root);
++}
++
++} // namespace Json

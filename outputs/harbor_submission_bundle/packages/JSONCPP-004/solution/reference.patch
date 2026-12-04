@@ -1,0 +1,125 @@
+diff --git a/include/json/flatten.h b/include/json/flatten.h
+new file mode 100644
+index 0000000..4471897
+--- /dev/null
++++ b/include/json/flatten.h
+@@ -0,0 +1,18 @@
++#ifndef JSON_FLATTEN_H_INCLUDED
++#define JSON_FLATTEN_H_INCLUDED
++
++#if !defined(JSON_IS_AMALGAMATION)
++#include "value.h"
++#endif
++#include <map>
++
++namespace Json {
++
++std::map<String, Value> JSON_API flattenJson(
++    const Value& root, const String& separator = ".");
++
++std::size_t JSON_API countJsonLeaves(const Value& root);
++
++} // namespace Json
++
++#endif // JSON_FLATTEN_H_INCLUDED
+diff --git a/include/json/json.h b/include/json/json.h
+index 5c776a1..db987ea 100644
+--- a/include/json/json.h
++++ b/include/json/json.h
+@@ -11,5 +11,6 @@
+ #include "reader.h"
+ #include "value.h"
+ #include "writer.h"
++#include "flatten.h"
+ 
+ #endif // JSON_JSON_H_INCLUDED
+diff --git a/src/lib_json/CMakeLists.txt b/src/lib_json/CMakeLists.txt
+index 1526353..9358331 100644
+--- a/src/lib_json/CMakeLists.txt
++++ b/src/lib_json/CMakeLists.txt
+@@ -36,6 +36,7 @@ set(PUBLIC_HEADERS
+     ${JSONCPP_INCLUDE_DIR}/json/version.h
+     ${JSONCPP_INCLUDE_DIR}/json/writer.h
+     ${JSONCPP_INCLUDE_DIR}/json/assertions.h
++    ${JSONCPP_INCLUDE_DIR}/json/flatten.h
+ )
+ 
+ source_group("Public API" FILES ${PUBLIC_HEADERS})
+@@ -46,6 +47,7 @@ set(JSONCPP_SOURCES
+     json_valueiterator.inl
+     json_value.cpp
+     json_writer.cpp
++    json_flatten.cpp
+ )
+ 
+ # Install instructions for this target
+diff --git a/src/lib_json/json_flatten.cpp b/src/lib_json/json_flatten.cpp
+new file mode 100644
+index 0000000..ada8600
+--- /dev/null
++++ b/src/lib_json/json_flatten.cpp
+@@ -0,0 +1,64 @@
++#include <json/flatten.h>
++#include <sstream>
++
++namespace Json {
++namespace {
++
++void walkFlatten(
++    const Value& node,
++    const String& prefix,
++    const String& sep,
++    std::map<String, Value>& out) {
++  if (node.isObject()) {
++    if (node.empty() && !prefix.empty()) {
++      out[prefix] = node;
++      return;
++    }
++    for (const String& key : node.getMemberNames()) {
++      String next = prefix.empty() ? key : (prefix + sep + key);
++      walkFlatten(node[key], next, sep, out);
++    }
++    return;
++  }
++  if (node.isArray()) {
++    if (node.empty() && !prefix.empty()) {
++      out[prefix] = node;
++      return;
++    }
++    for (ArrayIndex i = 0; i < node.size(); ++i) {
++      std::ostringstream oss;
++      oss << prefix << '[' << i << ']';
++      walkFlatten(node[i], oss.str(), sep, out);
++    }
++    return;
++  }
++  out[prefix.empty() ? String("<root>") : prefix] = node;
++}
++
++} // namespace
++
++std::map<String, Value> flattenJson(const Value& root, const String& separator) {
++  std::map<String, Value> result;
++  walkFlatten(root, "", separator, result);
++  return result;
++}
++
++std::size_t countJsonLeaves(const Value& root) {
++  if (root.isObject() && !root.empty()) {
++    std::size_t total = 0;
++    for (const String& k : root.getMemberNames()) {
++      total += countJsonLeaves(root[k]);
++    }
++    return total;
++  }
++  if (root.isArray() && !root.empty()) {
++    std::size_t total = 0;
++    for (ArrayIndex i = 0; i < root.size(); ++i) {
++      total += countJsonLeaves(root[i]);
++    }
++    return total;
++  }
++  return 1;
++}
++
++} // namespace Json

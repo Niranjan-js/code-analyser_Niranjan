@@ -1,0 +1,70 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "niran-taskforge"
+version = "1.0.0"
+description = "NIRAN TASKFORGE AI — Architecture-Aware Autonomous Coding Benchmark Factory"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "NIRAN Team" }]
+keywords = ["hackathon", "ai", "benchmark", "click", "harbor", "taskforge"]
+
+dependencies = [
+    "gitpython>=3.1.40",
+    "click>=8.1.0",
+    "rich>=13.0.0",
+    "toml>=0.10.2",
+    "pydantic>=2.0.0",
+    "jinja2>=3.1.0",
+    "PyYAML>=6.0",
+    "requests>=2.31.0",
+    "colorama>=0.4.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.12.0",
+    "black>=23.0.0",
+    "ruff>=0.1.0",
+    "mypy>=1.7.0",
+]
+web = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.30.0",
+    "python-multipart>=0.0.9",
+    "httpx>=0.27.0",
+]
+harbor = [
+    "harbor>=0.25.0",
+]
+
+[project.scripts]
+taskforge = "taskforge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+taskforge = ["web/static/*.html", "web/static/*.js", "web/static/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]
+
+[tool.ruff]
+line-length = 100
+select = ["E", "F", "I", "N", "W"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = false
+ignore_missing_imports = true

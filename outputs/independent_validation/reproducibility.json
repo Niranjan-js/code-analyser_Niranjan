@@ -1,0 +1,1107 @@
+{
+  "generated_at": "2026-12-04T08:51:31Z",
+  "software_version": "1.0.0",
+  "repo_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "integrity_hashes_sha256": {
+    "src/taskforge/web/security_engine.py": "fbc681da2641ebe9a11401760800a8e0c62688e6baa4c17f84c80626c0bebe23",
+    "src/taskforge/web/server.py": "289d7ee9edbddb3a7b77aefa9f1c3decb46df35bb680d24f77140544733d0f1c",
+    "src/taskforge/repository_intelligence/ast_analyzer.py": "1aec4fa514d4d8e5041e1b2da67c20c51f1e41d662ff2b569b2c81c659d9d8cd",
+    "src/taskforge/repository_intelligence/dependency_analyzer.py": "11126a3d5b106b8b95202cffba8d3b20b599646f76a2cffa1db37745b9a3cc2b",
+    "src/taskforge/task_generation/novelty_checker.py": "f8070f207b40dea954d550be4fb1b7176b5d764051cb5e17c20d2871ea28f8f7",
+    "src/taskforge/testing_engine/mutation_tester.py": "8c20d059d6a1f92ce5b06f2ced8a927cdd7313aa19744109a2fc667c3dae5816",
+    "src/taskforge/harbor_engine/package_builder.py": "b175b59d8477c8b5e595bbfa77f73f22acf12851aed7b8c59b482d600180d9aa",
+    "validation/ground_truth/manifest.json": "b47ab33bcf42a59d8855fe14ac53b471d4bb17ba8f32075c0686822c0dae0859"
+  },
+  "checklist_verified": "14/15",
+  "checklist": [
+    {
+      "id": 1,
+      "area": "Repository Intelligence",
+      "item": "AST extraction independently verified",
+      "verified": true
+    },
+    {
+      "id": 2,
+      "area": "Repository Intelligence",
+      "item": "Dependency graph manually verified",
+      "verified": true
+    },
+    {
+      "id": 3,
+      "area": "Security",
+      "item": "STRIDE & code findings checked against 60 ground-truth fixtures",
+      "verified": true
+    },
+    {
+      "id": 4,
+      "area": "Security",
+      "item": "Precision, recall and F1 calculated (overall & per-category)",
+      "verified": true
+    },
+    {
+      "id": 5,
+      "area": "Security",
+      "item": "False-positive and false-negative analysis completed",
+      "verified": true
+    },
+    {
+      "id": 6,
+      "area": "Task Generation",
+      "item": "Five tasks reviewed for genuine novelty & zero solution leakage",
+      "verified": true
+    },
+    {
+      "id": 7,
+      "area": "Reference Engine",
+      "item": "All five patches reproduced from clean checkouts",
+      "verified": true
+    },
+    {
+      "id": 8,
+      "area": "Testing",
+      "item": "NOP and ORACLE independently reproduced",
+      "verified": true
+    },
+    {
+      "id": 9,
+      "area": "Testing",
+      "item": "5-class mutation tests & Click 23-mutant audit completed",
+      "verified": true
+    },
+    {
+      "id": 10,
+      "area": "Packaging",
+      "item": "Five Harbor packages pass schema & lint checks (0 findings)",
+      "verified": true
+    },
+    {
+      "id": 11,
+      "area": "Packaging",
+      "item": "Five Harbor packages executed in live Docker containers",
+      "verified": false
+    },
+    {
+      "id": 12,
+      "area": "Workbench",
+      "item": "Web API security & failure-mode tests independently completed",
+      "verified": true
+    },
+    {
+      "id": 13,
+      "area": "Red-Team & Cross-Repo",
+      "item": "Advanced red-team exploits & Click/Zod/JsonCpp generalization verified",
+      "verified": true
+    },
+    {
+      "id": 14,
+      "area": "External Holdout",
+      "item": "Frozen 36-case holdout & adversarial security evaluation + FP/FN audit",
+      "verified": true
+    },
+    {
+      "id": 15,
+      "area": "Compiler Security Analysis",
+      "item": "Unseen 18-case Holdout-v2 (TS/C++ string masking, PY dataflow, ZIP hardening)",
+      "verified": true
+    }
+  ],
+  "ast_accuracy": {
+    "component": "ASTAnalyzer",
+    "all_passed": true,
+    "checks": [
+      {
+        "check": "module_discovery_and_testing_py",
+        "expected": [
+          "samplepkg",
+          "samplepkg.core",
+          "samplepkg.helpers",
+          "samplepkg.testing",
+          "samplepkg.type_only"
+        ],
+        "actual": [
+          "samplepkg",
+          "samplepkg.core",
+          "samplepkg.helpers",
+          "samplepkg.testing",
+          "samplepkg.type_only"
+        ],
+        "passed": true
+      },
+      {
+        "check": "runtime_vs_type_checking_imports",
+        "expected_runtime": [
+          "samplepkg.helpers",
+          "samplepkg.testing"
+        ],
+        "actual_runtime": [
+          "samplepkg.helpers",
+          "samplepkg.testing"
+        ],
+        "expected_type_only": [
+          "samplepkg.type_only"
+        ],
+        "actual_type_only": [
+          "samplepkg.type_only"
+        ],
+        "passed": true
+      },
+      {
+        "check": "class_methods_and_init_signature",
+        "expected_methods": [
+          "__init__",
+          "invoke"
+        ],
+        "actual_methods": [
+          "__init__",
+          "invoke"
+        ],
+        "expected_init_params": [
+          "self",
+          "name",
+          "strict"
+        ],
+        "actual_init_params": [
+          "self",
+          "name",
+          "strict"
+        ],
+        "passed": true
+      },
+      {
+        "check": "extension_point_discovery",
+        "expected": [
+          "samplepkg.core.Runner"
+        ],
+        "actual": [
+          "samplepkg.core.Runner"
+        ],
+        "passed": true
+      },
+      {
+        "check": "decorators_and_public_functions",
+        "expected_decorator": "deprecated",
+        "actual_decorator_count": 1,
+        "passed": true
+      },
+      {
+        "check": "branch_complexity_accuracy",
+        "expected_min_cc": 4,
+        "actual_cc": 4,
+        "passed": true
+      }
+    ]
+  },
+  "dependency_accuracy": {
+    "component": "DependencyAnalyzer_and_Archify",
+    "all_passed": true,
+    "checks": [
+      {
+        "check": "exact_directed_edges",
+        "expected_count": 8,
+        "actual_count": 8,
+        "passed": true
+      },
+      {
+        "check": "tarjan_scc_cycles",
+        "expected": [
+          [
+            "click.mod_a",
+            "click.mod_b"
+          ],
+          [
+            "click.mod_c",
+            "click.mod_d",
+            "click.mod_e"
+          ]
+        ],
+        "actual": [
+          [
+            "click.mod_a",
+            "click.mod_b"
+          ],
+          [
+            "click.mod_c",
+            "click.mod_d",
+            "click.mod_e"
+          ]
+        ],
+        "passed": true
+      },
+      {
+        "check": "fan_in_fan_out_and_instability",
+        "click_expected": {
+          "fi": 0,
+          "fo": 2,
+          "instability": 1.0
+        },
+        "click_actual": {
+          "fi": 0,
+          "fo": 2,
+          "instability": 1.0
+        },
+        "leaf_expected": {
+          "fi": 1,
+          "fo": 0,
+          "instability": 0.0
+        },
+        "leaf_actual": {
+          "fi": 1,
+          "fo": 0,
+          "instability": 0.0
+        },
+        "passed": true
+      },
+      {
+        "check": "archify_mermaid_escaping_and_cycles",
+        "has_mod_click": true,
+        "has_bare_click": false,
+        "cycle_count_in_json": 2,
+        "passed": true
+      }
+    ]
+  },
+  "novelty_and_leakage": {
+    "component": "NoveltyChecker_and_LeakageAudit",
+    "red_team_existing_features": [
+      {
+        "probe_id": "RT-NOV-EXISTING-PARAM",
+        "description": "Existing parameter signature Context.token_normalize_func",
+        "expected_novel": false,
+        "actual_novel": false,
+        "evidence_against": [
+          "Class member/parameter(s) ['Context.token_normalize_func'] already present in baseline AST"
+        ],
+        "passed": true
+      },
+      {
+        "probe_id": "RT-NOV-EXISTING-CLASS",
+        "description": "Existing AST symbol CliRunner",
+        "expected_novel": false,
+        "actual_novel": false,
+        "evidence_against": [
+          "Symbol(s) ['CliRunner'] already defined in production AST"
+        ],
+        "passed": true
+      },
+      {
+        "probe_id": "RT-NOV-EXISTING-KEYWORD",
+        "description": "Existing production keyword auto_envvar_prefix",
+        "expected_novel": false,
+        "actual_novel": false,
+        "evidence_against": [
+          "Keyword(s) ['auto_envvar_prefix@core.py'] found in production source"
+        ],
+        "passed": true
+      },
+      {
+        "probe_id": "RT-NOV-EXISTING-MODULE",
+        "description": "Existing production file src/click/formatting.py",
+        "expected_novel": false,
+        "actual_novel": false,
+        "evidence_against": [
+          "Target module(s) already exist: ['src/click/formatting.py']"
+        ],
+        "passed": true
+      },
+      {
+        "probe_id": "RT-NOV-SEMANTIC-CONCEPT",
+        "description": "Conceptual duplicate paraphrasing Click HelpFormatter with renamed identifiers",
+        "expected_novel": false,
+        "actual_novel": false,
+        "evidence_against": [
+          "High conceptual similarity (0.474 >= 0.45) with existing unit `src/click/formatting.py::__init__`"
+        ],
+        "semantic_similarity": {
+          "executed": true,
+          "max_similarity": 0.4739,
+          "threshold": 0.45,
+          "nearest_unit": "src/click/formatting.py::__init__",
+          "top_matches": [
+            {
+              "unit": "src/click/formatting.py::__init__",
+              "similarity": 0.4739
+            },
+            {
+              "unit": "src/click/_termui_impl.py::write",
+              "similarity": 0.4478
+            },
+            {
+              "unit": "src/click/formatting.py::write_paragraph",
+              "similarity": 0.3582
+            }
+          ],
+          "collision": true
+        },
+        "passed": true
+      }
+    ],
+    "generated_tasks_novelty": [
+      {
+        "task_id": "CLICK-001",
+        "title": "Environment Variable Precedence Profiles",
+        "extension_point": "click.core.Option",
+        "is_novel": true,
+        "confidence": 1.0,
+        "evidence_for": [
+          "Target modules ['src/click/precedence.py'] do not exist in baseline",
+          "Symbols ['PrecedenceProfile', 'get_active_profile', 'set_active_profile'] absent from production AST",
+          "Extension hook signatures [('Context', 'precedence_profile'), ('Option', 'resolve_profile')] absent from target classes",
+          "Keywords ['PrecedenceProfile', 'precedence_profile', 'MYAPP_PROFILE'] absent across 17 source files",
+          "Test functions ['test_precedence_profile_cli_override_and_ctx_meta', 'test_precedence_profile_fallback_to_base_envvar', 'test_precedence_profile_auto_envvar_and_multivalue_flag', 'test_precedence_profile_inactive_and_singleton'] absent across 59 test files"
+        ],
+        "passed": true
+      },
+      {
+        "task_id": "CLICK-002",
+        "title": "Reusable Command Configuration Presets",
+        "extension_point": "click.decorators",
+        "is_novel": true,
+        "confidence": 1.0,
+        "evidence_for": [
+          "Target modules ['src/click/presets.py'] do not exist in baseline",
+          "Symbols ['Preset', 'PresetConflictError', 'preset', 'apply_preset'] absent from production AST",
+          "Extension hook signatures [('Command', 'apply_preset')] absent from target classes",
+          "Keywords ['PresetConflictError', 'apply_preset', 'clear_registry'] absent across 17 source files",
+          "Test functions ['test_preset_decorator_and_multi_command_reuse', 'test_preset_options_appear_in_help_and_direct_apply', 'test_preset_conflict_on_duplicate_apply_and_name'] absent across 59 test files"
+        ],
+        "passed": true
+      },
+      {
+        "task_id": "CLICK-003",
+        "title": "Structured Command Invocation Metadata",
+        "extension_point": "click.core.Context",
+        "is_novel": true,
+        "confidence": 1.0,
+        "evidence_for": [
+          "Target modules ['src/click/invocation.py'] do not exist in baseline",
+          "Symbols ['InvocationRecord'] absent from production AST",
+          "Extension hook signatures [('Context', 'invocation_record')] absent from target classes",
+          "Keywords ['InvocationRecord', 'invocation_record', 'parent_invocation_id'] absent across 17 source files",
+          "Test functions ['test_invocation_record_sources_cli_env_default', 'test_invocation_record_nested_group_lineage', 'test_invocation_record_serialization_and_validation'] absent across 59 test files"
+        ],
+        "passed": true
+      },
+      {
+        "task_id": "CLICK-004",
+        "title": "Configurable Argument Normalization Hooks",
+        "extension_point": "click.core.Parameter",
+        "is_novel": true,
+        "confidence": 1.0,
+        "evidence_for": [
+          "Target modules ['src/click/normalizers.py'] do not exist in baseline",
+          "Symbols ['slugify', 'chain_normalizers'] absent from production AST",
+          "Extension hook signatures [('Parameter', 'normalizer'), ('Option', 'normalizer'), ('Argument', 'normalizer')] absent from target classes",
+          "Keywords ['click.normalizers', '_normalize_raw_value'] absent across 17 source files",
+          "Test functions ['test_option_normalizer_before_type_conversion', 'test_argument_normalizer_and_slugify', 'test_normalizer_with_multiple_and_nargs', 'test_builtin_normalizer_functions'] absent across 59 test files"
+        ],
+        "passed": true
+      },
+      {
+        "task_id": "CLICK-005",
+        "title": "Command Execution Lifecycle Hooks",
+        "extension_point": "click.core.Command",
+        "is_novel": true,
+        "confidence": 1.0,
+        "evidence_for": [
+          "Target modules ['src/click/hooks.py'] do not exist in baseline",
+          "Symbols ['before_invoke', 'after_invoke'] absent from production AST",
+          "Extension hook signatures [('Command', 'before_invoke'), ('Command', 'after_invoke'), ('Command', 'before_hooks'), ('Command', 'after_hooks')] absent from target classes",
+          "Keywords ['before_invoke', 'after_invoke', 'before_hooks', 'after_hooks'] absent across 17 source files",
+          "Test functions ['test_before_and_after_invoke_execution_order', 'test_after_invoke_runs_when_callback_raises', 'test_before_invoke_exception_aborts_and_skips_callback', 'test_command_hooks_isolated_between_commands'] absent across 59 test files"
+        ],
+        "passed": true
+      }
+    ],
+    "hidden_solution_leakage": [
+      {
+        "task_id": "CLICK-001",
+        "has_diff_leak_in_instruction": false,
+        "has_patch_code_leak_in_instruction": false,
+        "dockerfile_copies_solution_or_tests": false,
+        "advisory_novelty_test_names_listed": true,
+        "self_contained": true,
+        "passed": true
+      },
+      {
+        "task_id": "CLICK-002",
+        "has_diff_leak_in_instruction": false,
+        "has_patch_code_leak_in_instruction": false,
+        "dockerfile_copies_solution_or_tests": false,
+        "advisory_novelty_test_names_listed": true,
+        "self_contained": true,
+        "passed": true
+      },
+      {
+        "task_id": "CLICK-003",
+        "has_diff_leak_in_instruction": false,
+        "has_patch_code_leak_in_instruction": false,
+        "dockerfile_copies_solution_or_tests": false,
+        "advisory_novelty_test_names_listed": true,
+        "self_contained": true,
+        "passed": true
+      },
+      {
+        "task_id": "CLICK-004",
+        "has_diff_leak_in_instruction": false,
+        "has_patch_code_leak_in_instruction": false,
+        "dockerfile_copies_solution_or_tests": false,
+        "advisory_novelty_test_names_listed": true,
+        "self_contained": true,
+        "passed": true
+      },
+      {
+        "task_id": "CLICK-005",
+        "has_diff_leak_in_instruction": false,
+        "has_patch_code_leak_in_instruction": false,
+        "dockerfile_copies_solution_or_tests": false,
+        "advisory_novelty_test_names_listed": true,
+        "self_contained": true,
+        "passed": true
+      }
+    ],
+    "all_passed": true
+  },
+  "patch_reproducibility": {
+    "component": "PatchReproducibility_and_NopOracle",
+    "base_commit_expected": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "base_commit_actual": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "baseline_clean": true,
+    "all_passed": true,
+    "tasks": [
+      {
+        "task_id": "CLICK-001",
+        "patch_sha256": "67cbf6c5c191fa933e624cabfad9f6970222b4edb1c56e0efcab652daddc990a",
+        "checksum_matches_toml_and_workspace": true,
+        "nop_failed_cleanly": true,
+        "oracle_feature_passed": true,
+        "pass_to_pass_sample_passed": true,
+        "error": "",
+        "passed": true
+      },
+      {
+        "task_id": "CLICK-002",
+        "patch_sha256": "c3b8b7748fc38d5119868041b89d50f88099876cf996e931384949c1c305b52b",
+        "checksum_matches_toml_and_workspace": true,
+        "nop_failed_cleanly": true,
+        "oracle_feature_passed": true,
+        "pass_to_pass_sample_passed": true,
+        "error": "",
+        "passed": true
+      },
+      {
+        "task_id": "CLICK-003",
+        "patch_sha256": "73bb0ec21d53491b3c63c2d141df3e68832c7fb6013e2422b31d875f34ab9e9a",
+        "checksum_matches_toml_and_workspace": true,
+        "nop_failed_cleanly": true,
+        "oracle_feature_passed": true,
+        "pass_to_pass_sample_passed": true,
+        "error": "",
+        "passed": true
+      },
+      {
+        "task_id": "CLICK-004",
+        "patch_sha256": "ff2afdf63b76e8931eef99127d9296863180408a67eced563d40c4810c17269f",
+        "checksum_matches_toml_and_workspace": true,
+        "nop_failed_cleanly": true,
+        "oracle_feature_passed": true,
+        "pass_to_pass_sample_passed": true,
+        "error": "",
+        "passed": true
+      },
+      {
+        "task_id": "CLICK-005",
+        "patch_sha256": "dc876d91fabb50858fd7424e5290a6532230c6c449e067e4764e731af74e8c7a",
+        "checksum_matches_toml_and_workspace": true,
+        "nop_failed_cleanly": true,
+        "oracle_feature_passed": true,
+        "pass_to_pass_sample_passed": true,
+        "error": "",
+        "passed": true
+      }
+    ]
+  },
+  "mutation_accuracy": {
+    "component": "MutationTester",
+    "all_passed": true,
+    "engine_generated_mutants": {
+      "unmutated_passed": true,
+      "generated": 5,
+      "killed": 5,
+      "score": 1.0,
+      "details": [
+        {
+          "mutant_id": "GATE-001-M01",
+          "index": 0,
+          "file": "src/demo/gate.py",
+          "line": 4,
+          "operator": "negate_bool",
+          "before_snippet": "if not active:",
+          "after_snippet": "if active:",
+          "description": "negate 'if not' @ line 4",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "test_gate_feature.py::test_gate_contracts"
+        },
+        {
+          "mutant_id": "GATE-001-M02",
+          "index": 1,
+          "file": "src/demo/gate.py",
+          "line": 6,
+          "operator": "return_none",
+          "before_snippet": "return score >= 10",
+          "after_snippet": "return None",
+          "description": "return None @ line 6",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "test_gate_feature.py::test_gate_contracts"
+        },
+        {
+          "mutant_id": "GATE-001-M03",
+          "index": 2,
+          "file": "src/demo/gate.py",
+          "line": 3,
+          "operator": "suppress_raise",
+          "before_snippet": "raise ValueError('negative')",
+          "after_snippet": "pass",
+          "description": "suppress raise @ line 3",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "test_gate_feature.py::test_gate_contracts"
+        },
+        {
+          "mutant_id": "GATE-001-M04",
+          "index": 3,
+          "file": "src/demo/gate.py",
+          "line": 5,
+          "operator": "return_none",
+          "before_snippet": "return False",
+          "after_snippet": "return None",
+          "description": "return None @ line 5",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "test_gate_feature.py::test_gate_contracts"
+        },
+        {
+          "mutant_id": "GATE-001-M05",
+          "index": 4,
+          "file": "src/demo/gate.py",
+          "line": 6,
+          "operator": "flip_boundary_gte",
+          "before_snippet": "return score >= 10",
+          "after_snippet": "return score > 10",
+          "description": "flip '>=' to '>' @ line 6",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "test_gate_feature.py::test_gate_contracts"
+        }
+      ]
+    },
+    "five_class_manual_mutants": [
+      {
+        "mutation_type": "return_value",
+        "killed": true
+      },
+      {
+        "mutation_type": "boolean_condition",
+        "killed": true
+      },
+      {
+        "mutation_type": "comparison",
+        "killed": true
+      },
+      {
+        "mutation_type": "exception_handling",
+        "killed": true
+      },
+      {
+        "mutation_type": "edge_case_boundary",
+        "killed": true
+      }
+    ],
+    "unrelated_tests_unaffected": true,
+    "click_23_mutants_audit": {
+      "CLICK-001": {
+        "unmutated_passed": true,
+        "score": 1.0,
+        "killed": 5,
+        "survived": 0,
+        "mutant_descriptions": [
+          "return None @ line 57",
+          "return None @ line 30",
+          "return None @ line 37",
+          "return None @ line 36",
+          "return None @ line 43"
+        ]
+      },
+      "CLICK-002": {
+        "unmutated_passed": true,
+        "score": 1.0,
+        "killed": 6,
+        "survived": 0,
+        "mutant_descriptions": [
+          "return None @ line 17",
+          "return None @ line 93",
+          "return None @ line 106",
+          "return None @ line 45",
+          "return None @ line 73",
+          "return None @ line 79"
+        ]
+      },
+      "CLICK-003": {
+        "unmutated_passed": true,
+        "score": 1.0,
+        "killed": 3,
+        "survived": 0,
+        "mutant_descriptions": [
+          "return None @ line 39",
+          "invert 'not in' @ line 32",
+          "suppress raise @ line 33"
+        ]
+      },
+      "CLICK-004": {
+        "unmutated_passed": true,
+        "score": 1.0,
+        "killed": 6,
+        "survived": 0,
+        "mutant_descriptions": [
+          "return None @ line 11",
+          "return None @ line 16",
+          "return None @ line 21",
+          "return None @ line 31",
+          "return None @ line 43",
+          "return None @ line 41"
+        ]
+      },
+      "CLICK-005": {
+        "unmutated_passed": true,
+        "score": 1.0,
+        "killed": 3,
+        "survived": 0,
+        "mutant_descriptions": [
+          "return None @ line 17",
+          "return None @ line 23",
+          "return None @ line 27"
+        ]
+      }
+    }
+  },
+  "harbor_runtime": {
+    "component": "Harbor_v025_Packaging_and_Runtime",
+    "static_schema_and_lint_passed": true,
+    "docker_installed": true,
+    "docker_daemon_running": false,
+    "docker_runtime_executed": false,
+    "docker_status_note": "PENDING: Docker daemon not installed/running on host; runtime container execution unverified",
+    "packages": [
+      {
+        "task_id": "CLICK-001",
+        "schema_version": "1.4",
+        "default_lint_findings": 0,
+        "strict_non_shared_findings": 0,
+        "pinned_sha256_base_image": true,
+        "non_root_agent_configured": true,
+        "lf_line_endings_ok": true,
+        "static_passed": true
+      },
+      {
+        "task_id": "CLICK-002",
+        "schema_version": "1.4",
+        "default_lint_findings": 0,
+        "strict_non_shared_findings": 0,
+        "pinned_sha256_base_image": true,
+        "non_root_agent_configured": true,
+        "lf_line_endings_ok": true,
+        "static_passed": true
+      },
+      {
+        "task_id": "CLICK-003",
+        "schema_version": "1.4",
+        "default_lint_findings": 0,
+        "strict_non_shared_findings": 0,
+        "pinned_sha256_base_image": true,
+        "non_root_agent_configured": true,
+        "lf_line_endings_ok": true,
+        "static_passed": true
+      },
+      {
+        "task_id": "CLICK-004",
+        "schema_version": "1.4",
+        "default_lint_findings": 0,
+        "strict_non_shared_findings": 0,
+        "pinned_sha256_base_image": true,
+        "non_root_agent_configured": true,
+        "lf_line_endings_ok": true,
+        "static_passed": true
+      },
+      {
+        "task_id": "CLICK-005",
+        "schema_version": "1.4",
+        "default_lint_findings": 0,
+        "strict_non_shared_findings": 0,
+        "pinned_sha256_base_image": true,
+        "non_root_agent_configured": true,
+        "lf_line_endings_ok": true,
+        "static_passed": true
+      }
+    ]
+  },
+  "workbench_security": {
+    "component": "Workbench_Security_and_Errors",
+    "all_passed": true,
+    "checks": [
+      {
+        "scenario": "invalid_pipeline_action",
+        "status": 400,
+        "passed": true
+      },
+      {
+        "scenario": "unknown_repo",
+        "status": 400,
+        "passed": true
+      },
+      {
+        "scenario": "invalid_python_syntax_line",
+        "syntax_error": "Line 1: invalid syntax",
+        "passed": true
+      },
+      {
+        "scenario": "empty_manual_input",
+        "status": 422,
+        "passed": true
+      },
+      {
+        "scenario": "missing_api_key_fallback",
+        "fallback": true,
+        "passed": true
+      },
+      {
+        "scenario": "invalid_key_provider_and_no_secret_leakage",
+        "status": 200,
+        "fallback": true,
+        "no_secret_leak": true,
+        "passed": true
+      },
+      {
+        "scenario": "missing_package_404",
+        "status": 404,
+        "passed": true
+      },
+      {
+        "scenario": "path_traversal_blocked",
+        "upload_trav_status": 404,
+        "harbor_trav_status": 404,
+        "passed": true
+      },
+      {
+        "scenario": "zip_slip_and_malicious_filename_sanitized",
+        "saved_as": "8a019a00a5_weird_name.zip",
+        "escaped_to_disk": false,
+        "analyze_status": 400,
+        "passed": true
+      },
+      {
+        "scenario": "oversized_upload_413",
+        "status": 413,
+        "passed": true
+      }
+    ]
+  },
+  "redteam_and_cross_repo": {
+    "component": "RedTeam_and_CrossRepo_Generalization",
+    "all_passed": true,
+    "suites": [
+      {
+        "suite": "python_redteam_and_sqli",
+        "passed": true
+      },
+      {
+        "suite": "web_redteam_zip_xss_conflict",
+        "passed": true
+      },
+      {
+        "suite": "cross_repo_click_real",
+        "passed": true
+      },
+      {
+        "suite": "cross_repo_zod_typescript",
+        "passed": true
+      },
+      {
+        "suite": "cross_repo_jsoncpp_cpp",
+        "passed": true
+      }
+    ]
+  },
+  "holdout_security": {
+    "dataset_total": 36,
+    "overall": {
+      "tp": 19,
+      "fp": 1,
+      "fn": 0,
+      "tn": 16,
+      "precision": 0.95,
+      "recall": 1.0,
+      "f1": 0.9744,
+      "accuracy": 0.9722
+    },
+    "by_group": {
+      "holdout_python_vuln": {
+        "tp": 10,
+        "fp": 0,
+        "fn": 0,
+        "tn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "holdout_python_safe": {
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "tn": 7,
+        "precision": 0.0,
+        "recall": 1.0,
+        "f1": 0.0,
+        "accuracy": 0.875
+      },
+      "adversarial_probes": {
+        "tp": 5,
+        "fp": 0,
+        "fn": 0,
+        "tn": 5,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "holdout_multilang_zod_jsoncpp": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 4,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      }
+    },
+    "by_language": {
+      "python": {
+        "tp": 15,
+        "fp": 1,
+        "fn": 0,
+        "tn": 10,
+        "precision": 0.9375,
+        "recall": 1.0,
+        "f1": 0.9677,
+        "accuracy": 0.9615
+      },
+      "typescript": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      },
+      "cpp": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 3,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "accuracy": 1.0
+      }
+    },
+    "false_positive_count": 1,
+    "false_negative_count": 0
+  },
+  "holdout_v2_security": {
+    "dataset_version": "holdout_v2_unseen_redteam",
+    "dataset_total": 18,
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "tn": 8,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "accuracy": 1.0,
+    "cases": [
+      {
+        "case_id": "HV2-PY-01",
+        "language": "python",
+        "expected": true,
+        "detected": true,
+        "verdict": "TP",
+        "findings": [
+          "Potential hardcoded secret in split_secret (`API_SECRET`)"
+        ]
+      },
+      {
+        "case_id": "HV2-PY-02",
+        "language": "python",
+        "expected": true,
+        "detected": true,
+        "verdict": "TP",
+        "findings": [
+          "Potential hardcoded secret in var_fold_secret (`AUTH_TOKEN`)"
+        ]
+      },
+      {
+        "case_id": "HV2-PY-03",
+        "language": "python",
+        "expected": true,
+        "detected": true,
+        "verdict": "TP",
+        "findings": [
+          "Dangerous call `eval()` in alias_eval"
+        ]
+      },
+      {
+        "case_id": "HV2-PY-04",
+        "language": "python",
+        "expected": true,
+        "detected": true,
+        "verdict": "TP",
+        "findings": [
+          "Dangerous call `os.system()` in alias_os_system"
+        ]
+      },
+      {
+        "case_id": "HV2-PY-05",
+        "language": "python",
+        "expected": true,
+        "detected": true,
+        "verdict": "TP",
+        "findings": [
+          "`subprocess.run(shell=True)` command injection risk in bool_shell_var"
+        ]
+      },
+      {
+        "case_id": "HV2-PY-06",
+        "language": "python",
+        "expected": true,
+        "detected": true,
+        "verdict": "TP",
+        "findings": [
+          "Potential SQL injection in `cur.execute()` in tainted_sql_var"
+        ]
+      },
+      {
+        "case_id": "HV2-PY-07",
+        "language": "python",
+        "expected": false,
+        "detected": false,
+        "verdict": "TN",
+        "findings": []
+      },
+      {
+        "case_id": "HV2-PY-08",
+        "language": "python",
+        "expected": false,
+        "detected": false,
+        "verdict": "TN",
+        "findings": []
+      },
+      {
+        "case_id": "HV2-PY-09",
+        "language": "python",
+        "expected": false,
+        "detected": false,
+        "verdict": "TN",
+        "findings": []
+      },
+      {
+        "case_id": "HV2-PY-10",
+        "language": "python",
+        "expected": false,
+        "detected": false,
+        "verdict": "TN",
+        "findings": []
+      },
+      {
+        "case_id": "HV2-TS-01",
+        "language": "typescript",
+        "expected": true,
+        "detected": true,
+        "verdict": "TP",
+        "findings": [
+          "Dangerous call `eval()` in ts_eval_vuln"
+        ]
+      },
+      {
+        "case_id": "HV2-TS-02",
+        "language": "typescript",
+        "expected": true,
+        "detected": true,
+        "verdict": "TP",
+        "findings": [
+          "DOM XSS sink `.innerHTML =` in ts_template_xss"
+        ]
+      },
+      {
+        "case_id": "HV2-TS-03",
+        "language": "typescript",
+        "expected": false,
+        "detected": false,
+        "verdict": "TN",
+        "findings": []
+      },
+      {
+        "case_id": "HV2-TS-04",
+        "language": "typescript",
+        "expected": false,
+        "detected": false,
+        "verdict": "TN",
+        "findings": []
+      },
+      {
+        "case_id": "HV2-CPP-01",
+        "language": "cpp",
+        "expected": true,
+        "detected": true,
+        "verdict": "TP",
+        "findings": [
+          "Unsafe unbounded C function `strcpy(` in cpp_strcpy"
+        ]
+      },
+      {
+        "case_id": "HV2-CPP-02",
+        "language": "cpp",
+        "expected": true,
+        "detected": true,
+        "verdict": "TP",
+        "findings": [
+          "Dangerous OS command execution `system(` in cpp_system"
+        ]
+      },
+      {
+        "case_id": "HV2-CPP-03",
+        "language": "cpp",
+        "expected": false,
+        "detected": false,
+        "verdict": "TN",
+        "findings": []
+      },
+      {
+        "case_id": "HV2-CPP-04",
+        "language": "cpp",
+        "expected": false,
+        "detected": false,
+        "verdict": "TN",
+        "findings": []
+      }
+    ]
+  }
+}

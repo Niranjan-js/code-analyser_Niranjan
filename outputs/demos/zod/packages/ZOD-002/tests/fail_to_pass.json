@@ -1,0 +1,4 @@
+[
+  "/tests/feature_tests/test_zod_002_feature.test.ts::groupIssuesByPath maps root and nested dot paths",
+  "/tests/feature_tests/test_zod_002_feature.test.ts::formatErrorSummary returns empty string for empty ZodError"
+]

@@ -1,0 +1,227 @@
+[
+  {
+    "task_id": "ZOD-001",
+    "is_novel": true,
+    "confidence": 1.0,
+    "verdict": "NOVEL (confidence=1.00)",
+    "evidence_for": [
+      "Target modules ['src/fingerprint.ts'] do not exist in baseline",
+      "Symbols ['fingerprintSchema', 'describeSchemaStructure', 'schemasMatchStructurally'] absent from production AST",
+      "Keywords ['fingerprintSchema', 'describeSchemaStructure', 'schemasMatchStructurally'] absent across 13 source files",
+      "Test functions ['fingerprintSchema returns deterministic zf1 digest', 'object schemas ignore key declaration order', 'distinct wrappers produce distinct fingerprints'] absent across 59 test files",
+      "Semantic similarity max=0.125 < 0.78 (nearest baseline concept: src/index.ts)"
+    ],
+    "evidence_against": [],
+    "checks": {
+      "module_hits": [],
+      "symbol_hits": [],
+      "signature_hits": [],
+      "keyword_hits": [],
+      "test_hits": [],
+      "semantic_similarity": {
+        "executed": true,
+        "max_similarity": 0.1254,
+        "threshold": 0.78,
+        "nearest_unit": "src/index.ts",
+        "top_matches": [
+          {
+            "unit": "src/index.ts",
+            "similarity": 0.1254
+          },
+          {
+            "unit": "src/external.ts",
+            "similarity": 0.0964
+          },
+          {
+            "unit": "src/helpers/partialUtil.ts",
+            "similarity": 0.0864
+          }
+        ],
+        "collision": false
+      },
+      "prod_files_scanned": 13,
+      "test_files_scanned": 59,
+      "language": "typescript"
+    }
+  },
+  {
+    "task_id": "ZOD-002",
+    "is_novel": true,
+    "confidence": 1.0,
+    "verdict": "NOVEL (confidence=1.00)",
+    "evidence_for": [
+      "Target modules ['src/helpers/errorFormatter.ts'] do not exist in baseline",
+      "Symbols ['formatErrorSummary', 'groupIssuesByPath', 'countIssuesByCode'] absent from production AST",
+      "Keywords ['formatErrorSummary', 'groupIssuesByPath', 'countIssuesByCode'] absent across 13 source files",
+      "Test functions ['groupIssuesByPath maps root and nested dot paths', 'formatErrorSummary returns empty string for empty ZodError'] absent across 59 test files",
+      "Semantic similarity max=0.176 < 0.78 (nearest baseline concept: src/ZodError.ts)"
+    ],
+    "evidence_against": [],
+    "checks": {
+      "module_hits": [],
+      "symbol_hits": [],
+      "signature_hits": [],
+      "keyword_hits": [],
+      "test_hits": [],
+      "semantic_similarity": {
+        "executed": true,
+        "max_similarity": 0.1764,
+        "threshold": 0.78,
+        "nearest_unit": "src/ZodError.ts",
+        "top_matches": [
+          {
+            "unit": "src/ZodError.ts",
+            "similarity": 0.1764
+          },
+          {
+            "unit": "src/errors.ts",
+            "similarity": 0.132
+          },
+          {
+            "unit": "src/helpers/parseUtil.ts",
+            "similarity": 0.1118
+          }
+        ],
+        "collision": false
+      },
+      "prod_files_scanned": 13,
+      "test_files_scanned": 59,
+      "language": "typescript"
+    }
+  },
+  {
+    "task_id": "ZOD-003",
+    "is_novel": true,
+    "confidence": 1.0,
+    "verdict": "NOVEL (confidence=1.00)",
+    "evidence_for": [
+      "Target modules ['src/helpers/safeExtract.ts'] do not exist in baseline",
+      "Symbols ['parseWithFallback', 'pickValidFields'] absent from production AST",
+      "Keywords ['parseWithFallback', 'pickValidFields'] absent across 13 source files",
+      "Test functions ['parseWithFallback returns data on success and fallback on failure', 'pickValidFields retains valid keys and tracks rejected paths'] absent across 59 test files",
+      "Semantic similarity max=0.173 < 0.78 (nearest baseline concept: src/standard-schema.ts)"
+    ],
+    "evidence_against": [],
+    "checks": {
+      "module_hits": [],
+      "symbol_hits": [],
+      "signature_hits": [],
+      "keyword_hits": [],
+      "test_hits": [],
+      "semantic_similarity": {
+        "executed": true,
+        "max_similarity": 0.1733,
+        "threshold": 0.78,
+        "nearest_unit": "src/standard-schema.ts",
+        "top_matches": [
+          {
+            "unit": "src/standard-schema.ts",
+            "similarity": 0.1733
+          },
+          {
+            "unit": "src/helpers/parseUtil.ts",
+            "similarity": 0.1522
+          },
+          {
+            "unit": "src/types.ts",
+            "similarity": 0.1384
+          }
+        ],
+        "collision": false
+      },
+      "prod_files_scanned": 13,
+      "test_files_scanned": 59,
+      "language": "typescript"
+    }
+  },
+  {
+    "task_id": "ZOD-004",
+    "is_novel": true,
+    "confidence": 1.0,
+    "verdict": "NOVEL (confidence=1.00)",
+    "evidence_for": [
+      "Target modules ['src/helpers/schemaInspector.ts'] do not exist in baseline",
+      "Symbols ['getSchemaDepth', 'collectSchemaPaths', 'assertMaxSchemaDepth'] absent from production AST",
+      "Keywords ['getSchemaDepth', 'collectSchemaPaths', 'assertMaxSchemaDepth'] absent across 13 source files",
+      "Test functions ['getSchemaDepth and collectSchemaPaths measure nested shapes', 'assertMaxSchemaDepth handles unions and throws when depth exceeds maxDepth'] absent across 59 test files",
+      "Semantic similarity max=0.123 < 0.78 (nearest baseline concept: src/standard-schema.ts)"
+    ],
+    "evidence_against": [],
+    "checks": {
+      "module_hits": [],
+      "symbol_hits": [],
+      "signature_hits": [],
+      "keyword_hits": [],
+      "test_hits": [],
+      "semantic_similarity": {
+        "executed": true,
+        "max_similarity": 0.123,
+        "threshold": 0.78,
+        "nearest_unit": "src/standard-schema.ts",
+        "top_matches": [
+          {
+            "unit": "src/standard-schema.ts",
+            "similarity": 0.123
+          },
+          {
+            "unit": "src/external.ts",
+            "similarity": 0.1037
+          },
+          {
+            "unit": "src/helpers/parseUtil.ts",
+            "similarity": 0.0869
+          }
+        ],
+        "collision": false
+      },
+      "prod_files_scanned": 13,
+      "test_files_scanned": 59,
+      "language": "typescript"
+    }
+  },
+  {
+    "task_id": "ZOD-005",
+    "is_novel": true,
+    "confidence": 1.0,
+    "verdict": "NOVEL (confidence=1.00)",
+    "evidence_for": [
+      "Target modules ['src/helpers/redactSensitive.ts'] do not exist in baseline",
+      "Symbols ['redactSensitiveFields'] absent from production AST",
+      "Keywords ['redactSensitiveFields'] absent across 13 source files",
+      "Test functions ['redactSensitiveFields masks sensitive descriptions, arrays, and key names without mutating input'] absent across 59 test files",
+      "Semantic similarity max=0.082 < 0.78 (nearest baseline concept: src/index.ts)"
+    ],
+    "evidence_against": [],
+    "checks": {
+      "module_hits": [],
+      "symbol_hits": [],
+      "signature_hits": [],
+      "keyword_hits": [],
+      "test_hits": [],
+      "semantic_similarity": {
+        "executed": true,
+        "max_similarity": 0.0822,
+        "threshold": 0.78,
+        "nearest_unit": "src/index.ts",
+        "top_matches": [
+          {
+            "unit": "src/index.ts",
+            "similarity": 0.0822
+          },
+          {
+            "unit": "src/standard-schema.ts",
+            "similarity": 0.0753
+          },
+          {
+            "unit": "src/types.ts",
+            "similarity": 0.0735
+          }
+        ],
+        "collision": false
+      },
+      "prod_files_scanned": 13,
+      "test_files_scanned": 59,
+      "language": "typescript"
+    }
+  }
+]

@@ -1,0 +1,820 @@
+{
+  "niran_taskforge_ai": "1.0.0",
+  "repo": "zod",
+  "repo_url": "https://github.com/colinhacks/zod.git",
+  "tag": "v3.24.2",
+  "base_commit": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+  "baseline_tests_passed": true,
+  "baseline_test_summary": {
+    "returncode": 0,
+    "framework": "vitest",
+    "passed": 545,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "total_tests": 545,
+    "test_files_passed": 59,
+    "test_files_failed": 0,
+    "output_tail": "3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/date.test.ts \u001b[2m (\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/description.test.ts \u001b[2m (\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/recursive.test.ts \u001b[2m (\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/tuple.test.ts \u001b[2m (\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/void.test.ts \u001b[2m (\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 4\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/array.test.ts \u001b[2m (\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/custom.test.ts \u001b[2m (\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/object-augmentation.test.ts \u001b[2m (\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/generics.test.ts \u001b[2m (\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/safeparse.test.ts \u001b[2m (\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/all-errors.test.ts \u001b[2m (\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/anyunknown.test.ts \u001b[2m (\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/bigint.test.ts \u001b[2m (\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 4\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/async-refinements.test.ts \u001b[2m (\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/branded.test.ts \u001b[2m (\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/default.test.ts \u001b[2m (\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 11\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/firstpartyschematypes.test.ts \u001b[2m (\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/base.test.ts \u001b[2m (\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/complex.test.ts \u001b[2m (\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/mocker.test.ts \u001b[2m (\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 1\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m59 passed\u001b[39m\u001b[22m\u001b[90m (59)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m545 passed\u001b[39m\u001b[22m\u001b[90m (545)\u001b[39m\n\u001b[2m   Start at \u001b[22m 07:03:40\n\u001b[2m   Duration \u001b[22m 7.19s\u001b[2m (transform 3.20s, setup 0ms, collect 4.03s, tests 740ms, environment 8ms, prepare 799ms)\u001b[22m\n\nJSON report written to C:/Users/Niranjan/AppData/Local/Temp/tmp2cpohhow.json"
+  },
+  "tasks": [
+    {
+      "task_id": "ZOD-001",
+      "title": "Deterministic Schema Structural Fingerprinting",
+      "description": "Zod provides runtime parsing (`parse` / `safeParse`) and introspection via `_def.typeName`, but offers no built-in deterministic helper to serialize a schema's structural shape (object keys sorted, element/union/optional wrappers, literal values) into a canonical descriptor or stable hash digest.\n\nImplement `src/fingerprint.ts` (re-exported via `src/external.ts` / `src/index.ts`):\n  - `describeSchemaStructure(schema)` produces a deterministic canonical structural string.\n  - `fingerprintSchema(schema)` returns an FNV-1a 32-bit hex digest prefixed with `'zf1_'`.\n  - `schemasMatchStructurally(a, b)` compares two schemas structurally even when object keys were defined in different property orders.",
+      "feature_area": "schema introspection / structural fingerprinting",
+      "extension_point": "types.ZodType",
+      "acceptance_criteria": [
+        "describeSchemaStructure(schema) traverses primitive, optional, nullable, array, union, literal, and object schemas",
+        "fingerprintSchema(schema) returns stable 'zf1_<8hex>' identifiers",
+        "Object schemas with identical properties declared in different order produce identical fingerprints",
+        "Different constraints or optionality change the resulting structural fingerprint"
+      ],
+      "test_strategy": "Use Vitest to verify canonical structural descriptions, key-order invariance, and distinct digests.",
+      "novelty_evidence": [
+        "Target modules ['src/fingerprint.ts'] do not exist in baseline",
+        "Symbols ['fingerprintSchema', 'describeSchemaStructure', 'schemasMatchStructurally'] absent from production AST",
+        "Keywords ['fingerprintSchema', 'describeSchemaStructure', 'schemasMatchStructurally'] absent across 13 source files",
+        "Test functions ['fingerprintSchema returns deterministic zf1 digest', 'object schemas ignore key declaration order', 'distinct wrappers produce distinct fingerprints'] absent across 59 test files",
+        "Semantic similarity max=0.125 < 0.78 (nearest baseline concept: src/index.ts)"
+      ],
+      "difficulty": "medium",
+      "estimated_loc": 95,
+      "base_commit": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+      "repo_url": "https://github.com/colinhacks/zod.git",
+      "fail_to_pass_tests": [
+        "fingerprintSchema returns deterministic zf1 digest",
+        "object schemas ignore key declaration order",
+        "distinct wrappers produce distinct fingerprints"
+      ],
+      "pass_to_pass_tests": [
+        "src/__tests__/all-errors.test.ts",
+        "src/__tests__/anyunknown.test.ts",
+        "src/__tests__/array.test.ts",
+        "src/__tests__/async-parsing.test.ts",
+        "src/__tests__/async-refinements.test.ts",
+        "src/__tests__/base.test.ts",
+        "src/__tests__/bigint.test.ts",
+        "src/__tests__/branded.test.ts",
+        "src/__tests__/catch.test.ts",
+        "src/__tests__/coerce.test.ts",
+        "src/__tests__/complex.test.ts",
+        "src/__tests__/custom.test.ts",
+        "src/__tests__/date.test.ts",
+        "src/__tests__/deepmasking.test.ts",
+        "src/__tests__/default.test.ts"
+      ],
+      "archify_grounding": {
+        "file_path": "src/types.ts",
+        "lineno": 169,
+        "hook_methods": [
+          "_parseSync",
+          "_parseAsync",
+          "parse",
+          "safeParse"
+        ],
+        "init_params": [],
+        "llm_adapter": "deterministic-offline"
+      }
+    },
+    {
+      "task_id": "ZOD-002",
+      "title": "Structured ZodError Path Summary Formatter",
+      "description": "Zod's `ZodError` exposes `flatten()` and `format()`, which either collapse deep paths to top-level field names or nest objects recursively, lacking a flat dot-path reporter and issue-code histogram for API error logging.\n\nImplement `src/helpers/errorFormatter.ts` (re-exported via `src/external.ts`):\n  - `groupIssuesByPath(error)` groups issue messages keyed by dot-joined path (`'<root>'` when empty).\n  - `formatErrorSummary(error, separator='; ')` produces single-line `'path: message'` diagnostic summaries.\n  - `countIssuesByCode(error)` computes a frequency map keyed by `ZodIssueCode`.",
+      "feature_area": "error diagnostics / path formatting",
+      "extension_point": "types.ZodObject",
+      "acceptance_criteria": [
+        "groupIssuesByPath maps empty paths to '<root>' and nested paths like ['user', 'tags', 0] to 'user.tags.0'",
+        "formatErrorSummary joins formatted entries reliably and handles empty ZodError instances",
+        "countIssuesByCode accurately aggregates multi-issue ZodError code counts"
+      ],
+      "test_strategy": "Parse invalid nested objects with safeParse and inspect formatted summaries and issue counts in Vitest.",
+      "novelty_evidence": [
+        "Target modules ['src/helpers/errorFormatter.ts'] do not exist in baseline",
+        "Symbols ['formatErrorSummary', 'groupIssuesByPath', 'countIssuesByCode'] absent from production AST",
+        "Keywords ['formatErrorSummary', 'groupIssuesByPath', 'countIssuesByCode'] absent across 13 source files",
+        "Test functions ['groupIssuesByPath maps root and nested dot paths', 'formatErrorSummary returns empty string for empty ZodError'] absent across 59 test files",
+        "Semantic similarity max=0.176 < 0.78 (nearest baseline concept: src/ZodError.ts)"
+      ],
+      "difficulty": "easy",
+      "estimated_loc": 65,
+      "base_commit": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+      "repo_url": "https://github.com/colinhacks/zod.git",
+      "fail_to_pass_tests": [
+        "groupIssuesByPath maps root and nested dot paths",
+        "formatErrorSummary returns empty string for empty ZodError"
+      ],
+      "pass_to_pass_tests": [
+        "src/__tests__/all-errors.test.ts",
+        "src/__tests__/anyunknown.test.ts",
+        "src/__tests__/array.test.ts",
+        "src/__tests__/async-parsing.test.ts",
+        "src/__tests__/async-refinements.test.ts",
+        "src/__tests__/base.test.ts",
+        "src/__tests__/bigint.test.ts",
+        "src/__tests__/branded.test.ts",
+        "src/__tests__/catch.test.ts",
+        "src/__tests__/coerce.test.ts",
+        "src/__tests__/complex.test.ts",
+        "src/__tests__/custom.test.ts",
+        "src/__tests__/date.test.ts",
+        "src/__tests__/deepmasking.test.ts",
+        "src/__tests__/default.test.ts"
+      ],
+      "archify_grounding": {
+        "file_path": "src/types.ts",
+        "lineno": 2572,
+        "hook_methods": [
+          "_parse"
+        ],
+        "init_params": [],
+        "llm_adapter": "deterministic-offline"
+      }
+    },
+    {
+      "task_id": "ZOD-003",
+      "title": "Resilient Partial Object Extraction and Fallback Parsing",
+      "description": "Standard `ZodObject.safeParse` fails the entire object when a single property fails validation, leaving callers without a built-in helper to salvage valid fields or fall back on invalid input.\n\nImplement `src/helpers/safeExtract.ts` (re-exported via `src/external.ts`):\n  - `parseWithFallback(schema, data, fallback)` parses `data` with `schema` and returns `fallback` with `{ ok: false, data: fallback, error }` cleanly on failure.\n  - `pickValidFields(objectSchema, input)` independently validates every key in `objectSchema.shape` and returns `{ valid, rejectedPaths }`.",
+      "feature_area": "resilient parsing / fallback extraction",
+      "extension_point": "types.ZodString",
+      "acceptance_criteria": [
+        "parseWithFallback returns parsed data with ok=true when valid and typed fallback with ok=false when invalid",
+        "pickValidFields retains transformed valid properties while listing rejected property names in rejectedPaths",
+        "Non-object inputs return empty valid object and report '<root>' in rejectedPaths"
+      ],
+      "test_strategy": "Exercise parseWithFallback and pickValidFields across valid, partially invalid, and non-object inputs.",
+      "novelty_evidence": [
+        "Target modules ['src/helpers/safeExtract.ts'] do not exist in baseline",
+        "Symbols ['parseWithFallback', 'pickValidFields'] absent from production AST",
+        "Keywords ['parseWithFallback', 'pickValidFields'] absent across 13 source files",
+        "Test functions ['parseWithFallback returns data on success and fallback on failure', 'pickValidFields retains valid keys and tracks rejected paths'] absent across 59 test files",
+        "Semantic similarity max=0.173 < 0.78 (nearest baseline concept: src/standard-schema.ts)"
+      ],
+      "difficulty": "medium",
+      "estimated_loc": 75,
+      "base_commit": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+      "repo_url": "https://github.com/colinhacks/zod.git",
+      "fail_to_pass_tests": [
+        "parseWithFallback returns data on success and fallback on failure",
+        "pickValidFields retains valid keys and tracks rejected paths"
+      ],
+      "pass_to_pass_tests": [
+        "src/__tests__/all-errors.test.ts",
+        "src/__tests__/anyunknown.test.ts",
+        "src/__tests__/array.test.ts",
+        "src/__tests__/async-parsing.test.ts",
+        "src/__tests__/async-refinements.test.ts",
+        "src/__tests__/base.test.ts",
+        "src/__tests__/bigint.test.ts",
+        "src/__tests__/branded.test.ts",
+        "src/__tests__/catch.test.ts",
+        "src/__tests__/coerce.test.ts",
+        "src/__tests__/complex.test.ts",
+        "src/__tests__/custom.test.ts",
+        "src/__tests__/date.test.ts",
+        "src/__tests__/deepmasking.test.ts",
+        "src/__tests__/default.test.ts"
+      ],
+      "archify_grounding": {
+        "file_path": "src/types.ts",
+        "lineno": 773,
+        "hook_methods": [
+          "_parse"
+        ],
+        "init_params": [],
+        "llm_adapter": "deterministic-offline"
+      }
+    },
+    {
+      "task_id": "ZOD-004",
+      "title": "Recursive Schema Nesting Depth and Leaf Path Inspector",
+      "description": "Large runtime schemas composed of deeply nested `ZodObject`, `ZodArray`, `ZodOptional`, and wrapper types have no built-in static traversal utility for measuring nesting depth or enumerating leaf validation paths.\n\nImplement `src/helpers/schemaInspector.ts` (re-exported via `src/external.ts`):\n  - `getSchemaDepth(schema)` returns the maximum structural nesting depth (minimum 1 for primitives).\n  - `collectSchemaPaths(schema)` enumerates `{ path, typeName, optional }` descriptors in sorted path order.\n  - `assertMaxSchemaDepth(schema, maxDepth)` returns `true` within budget or throws an explicit Error.",
+      "feature_area": "schema traversal / depth guard",
+      "extension_point": "types.ZodArray",
+      "acceptance_criteria": [
+        "getSchemaDepth returns 1 for primitives and increments across nested objects and arrays",
+        "collectSchemaPaths tracks optional wrappers and array item paths ('items[]')",
+        "assertMaxSchemaDepth throws descriptive Error when depth exceeds maxDepth"
+      ],
+      "test_strategy": "Inspect flat, deeply nested object/array/optional schemas with Vitest.",
+      "novelty_evidence": [
+        "Target modules ['src/helpers/schemaInspector.ts'] do not exist in baseline",
+        "Symbols ['getSchemaDepth', 'collectSchemaPaths', 'assertMaxSchemaDepth'] absent from production AST",
+        "Keywords ['getSchemaDepth', 'collectSchemaPaths', 'assertMaxSchemaDepth'] absent across 13 source files",
+        "Test functions ['getSchemaDepth and collectSchemaPaths measure nested shapes', 'assertMaxSchemaDepth handles unions and throws when depth exceeds maxDepth'] absent across 59 test files",
+        "Semantic similarity max=0.123 < 0.78 (nearest baseline concept: src/standard-schema.ts)"
+      ],
+      "difficulty": "medium",
+      "estimated_loc": 95,
+      "base_commit": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+      "repo_url": "https://github.com/colinhacks/zod.git",
+      "fail_to_pass_tests": [
+        "getSchemaDepth and collectSchemaPaths measure nested shapes",
+        "assertMaxSchemaDepth handles unions and throws when depth exceeds maxDepth"
+      ],
+      "pass_to_pass_tests": [
+        "src/__tests__/all-errors.test.ts",
+        "src/__tests__/anyunknown.test.ts",
+        "src/__tests__/array.test.ts",
+        "src/__tests__/async-parsing.test.ts",
+        "src/__tests__/async-refinements.test.ts",
+        "src/__tests__/base.test.ts",
+        "src/__tests__/bigint.test.ts",
+        "src/__tests__/branded.test.ts",
+        "src/__tests__/catch.test.ts",
+        "src/__tests__/coerce.test.ts",
+        "src/__tests__/complex.test.ts",
+        "src/__tests__/custom.test.ts",
+        "src/__tests__/date.test.ts",
+        "src/__tests__/deepmasking.test.ts",
+        "src/__tests__/default.test.ts"
+      ],
+      "archify_grounding": {
+        "file_path": "src/types.ts",
+        "lineno": 2324,
+        "hook_methods": [
+          "_parse"
+        ],
+        "init_params": [],
+        "llm_adapter": "deterministic-offline"
+      }
+    },
+    {
+      "task_id": "ZOD-005",
+      "title": "Schema-Guided Sensitive Field Redaction",
+      "description": "Zod allows annotating schemas with `.describe(...)` metadata, but offers no built-in redactor to clone and mask sensitive fields prior to logging validated payloads.\n\nImplement `src/helpers/redactSensitive.ts` (re-exported via `src/external.ts`):\n  - `redactSensitiveFields(schema, data, mask='[REDACTED]')` recursively walks `data` alongside `schema`, redacting string/primitive leaf values when either the schema description contains sensitive markers (`secret`, `password`, `token`, `apiKey`) or the key name matches sensitive conventions.\n  - Preserves immutability (never mutates original `data`) and traverses nested objects and arrays.",
+      "feature_area": "data privacy / schema-guided redaction",
+      "extension_point": "types.ZodUnion",
+      "acceptance_criteria": [
+        "Fields annotated with sensitive .describe() labels or sensitive key names are replaced with mask",
+        "Nested objects and arrays of objects are redacted recursively",
+        "Original input object reference remains completely unmutated"
+      ],
+      "test_strategy": "Verify recursive redaction, immutability, and custom mask tokens using Vitest.",
+      "novelty_evidence": [
+        "Target modules ['src/helpers/redactSensitive.ts'] do not exist in baseline",
+        "Symbols ['redactSensitiveFields'] absent from production AST",
+        "Keywords ['redactSensitiveFields'] absent across 13 source files",
+        "Test functions ['redactSensitiveFields masks sensitive descriptions, arrays, and key names without mutating input'] absent across 59 test files",
+        "Semantic similarity max=0.082 < 0.78 (nearest baseline concept: src/index.ts)"
+      ],
+      "difficulty": "easy",
+      "estimated_loc": 80,
+      "base_commit": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+      "repo_url": "https://github.com/colinhacks/zod.git",
+      "fail_to_pass_tests": [
+        "redactSensitiveFields masks sensitive descriptions, arrays, and key names without mutating input"
+      ],
+      "pass_to_pass_tests": [
+        "src/__tests__/all-errors.test.ts",
+        "src/__tests__/anyunknown.test.ts",
+        "src/__tests__/array.test.ts",
+        "src/__tests__/async-parsing.test.ts",
+        "src/__tests__/async-refinements.test.ts",
+        "src/__tests__/base.test.ts",
+        "src/__tests__/bigint.test.ts",
+        "src/__tests__/branded.test.ts",
+        "src/__tests__/catch.test.ts",
+        "src/__tests__/coerce.test.ts",
+        "src/__tests__/complex.test.ts",
+        "src/__tests__/custom.test.ts",
+        "src/__tests__/date.test.ts",
+        "src/__tests__/deepmasking.test.ts",
+        "src/__tests__/default.test.ts"
+      ],
+      "archify_grounding": {
+        "file_path": "src/types.ts",
+        "lineno": 3088,
+        "hook_methods": [
+          "_parse"
+        ],
+        "init_params": [],
+        "llm_adapter": "deterministic-offline"
+      }
+    }
+  ],
+  "patches_generated": {
+    "ZOD-001": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\zod\\patches\\ZOD-001.patch",
+    "ZOD-002": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\zod\\patches\\ZOD-002.patch",
+    "ZOD-003": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\zod\\patches\\ZOD-003.patch",
+    "ZOD-004": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\zod\\patches\\ZOD-004.patch",
+    "ZOD-005": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\zod\\patches\\ZOD-005.patch"
+  },
+  "feature_tests_generated": {
+    "ZOD-001": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\zod\\feature_tests\\test_zod_001_feature.test.ts",
+    "ZOD-002": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\zod\\feature_tests\\test_zod_002_feature.test.ts",
+    "ZOD-003": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\zod\\feature_tests\\test_zod_003_feature.test.ts",
+    "ZOD-004": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\zod\\feature_tests\\test_zod_004_feature.test.ts",
+    "ZOD-005": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\zod\\feature_tests\\test_zod_005_feature.test.ts"
+  },
+  "patch_validation": {
+    "ZOD-001": {
+      "applies_cleanly": true,
+      "syntax_valid": true,
+      "regression_safe": true,
+      "changed_files": [
+        "src/external.ts",
+        "src/fingerprint.ts"
+      ],
+      "upstream_passed": 545,
+      "errors": []
+    },
+    "ZOD-002": {
+      "applies_cleanly": true,
+      "syntax_valid": true,
+      "regression_safe": true,
+      "changed_files": [
+        "src/external.ts",
+        "src/helpers/errorFormatter.ts"
+      ],
+      "upstream_passed": 545,
+      "errors": []
+    },
+    "ZOD-003": {
+      "applies_cleanly": true,
+      "syntax_valid": true,
+      "regression_safe": true,
+      "changed_files": [
+        "src/external.ts",
+        "src/helpers/safeExtract.ts"
+      ],
+      "upstream_passed": 545,
+      "errors": []
+    },
+    "ZOD-004": {
+      "applies_cleanly": true,
+      "syntax_valid": true,
+      "regression_safe": true,
+      "changed_files": [
+        "src/external.ts",
+        "src/helpers/schemaInspector.ts"
+      ],
+      "upstream_passed": 545,
+      "errors": []
+    },
+    "ZOD-005": {
+      "applies_cleanly": true,
+      "syntax_valid": true,
+      "regression_safe": true,
+      "changed_files": [
+        "src/external.ts",
+        "src/helpers/redactSensitive.ts"
+      ],
+      "upstream_passed": 545,
+      "errors": []
+    }
+  },
+  "local_worktree_nop_oracle": {
+    "ZOD-001": {
+      "nop_verified": true,
+      "nop_failed_count": 3,
+      "nop_error_count": 0,
+      "oracle_verified": true,
+      "oracle_passed_count": 3,
+      "oracle_failed_count": 0
+    },
+    "ZOD-002": {
+      "nop_verified": true,
+      "nop_failed_count": 2,
+      "nop_error_count": 0,
+      "oracle_verified": true,
+      "oracle_passed_count": 2,
+      "oracle_failed_count": 0
+    },
+    "ZOD-003": {
+      "nop_verified": true,
+      "nop_failed_count": 2,
+      "nop_error_count": 0,
+      "oracle_verified": true,
+      "oracle_passed_count": 2,
+      "oracle_failed_count": 0
+    },
+    "ZOD-004": {
+      "nop_verified": true,
+      "nop_failed_count": 2,
+      "nop_error_count": 0,
+      "oracle_verified": true,
+      "oracle_passed_count": 2,
+      "oracle_failed_count": 0
+    },
+    "ZOD-005": {
+      "nop_verified": true,
+      "nop_failed_count": 1,
+      "nop_error_count": 0,
+      "oracle_verified": true,
+      "oracle_passed_count": 1,
+      "oracle_failed_count": 0
+    }
+  },
+  "mutation_testing": {
+    "ZOD-001": {
+      "unmutated_passed": true,
+      "score": 1.0,
+      "killed": 6,
+      "survived": 0,
+      "details": [
+        {
+          "mutant_id": "ZOD-001-M01",
+          "index": 0,
+          "file": "src/fingerprint.ts",
+          "line": 13,
+          "operator": "negate_if_bang",
+          "before_snippet": "if (!schema || !schema._def) return \"unknown\";",
+          "after_snippet": "if (schema || !schema._def) return \"unknown\";",
+          "description": "remove '!' negation in if condition @ line 13",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 'unknown' to be 'ZodString' // Object.is equality\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-001-M02",
+          "index": 1,
+          "file": "src/fingerprint.ts",
+          "line": 17,
+          "operator": "invert_strict_eq",
+          "before_snippet": "if (typeName === \"ZodObject\") {",
+          "after_snippet": "if (typeName !== \"ZodObject\") {",
+          "description": "replace '===' with '!==' @ line 17",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 'ZodObject(strip){}' to be 'ZodString' // Object.is equality\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-001-M03",
+          "index": 2,
+          "file": "src/fingerprint.ts",
+          "line": 18,
+          "operator": "invert_strict_eq",
+          "before_snippet": "const shape = typeof def.shape === \"function\" ? def.shape() : def.shape || {};",
+          "after_snippet": "const shape = typeof def.shape !== \"function\" ? def.shape() : def.shape || {};",
+          "description": "replace '===' with '!==' @ line 18",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected true to be false // Object.is equality\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-001-M04",
+          "index": 3,
+          "file": "src/fingerprint.ts",
+          "line": 23,
+          "operator": "invert_strict_eq",
+          "before_snippet": "if (typeName === \"ZodArray\") {",
+          "after_snippet": "if (typeName !== \"ZodArray\") {",
+          "description": "replace '===' with '!==' @ line 23",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 'ZodArray<unknown>' to be 'ZodString' // Object.is equality\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-001-M05",
+          "index": 4,
+          "file": "src/fingerprint.ts",
+          "line": 26,
+          "operator": "invert_strict_eq",
+          "before_snippet": "if (typeName === \"ZodOptional\") {",
+          "after_snippet": "if (typeName !== \"ZodOptional\") {",
+          "description": "replace '===' with '!==' @ line 26",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 'ZodOptional<unknown>' to be 'ZodString' // Object.is equality\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-001-M06",
+          "index": 5,
+          "file": "src/fingerprint.ts",
+          "line": 29,
+          "operator": "invert_strict_eq",
+          "before_snippet": "if (typeName === \"ZodNullable\") {",
+          "after_snippet": "if (typeName !== \"ZodNullable\") {",
+          "description": "replace '===' with '!==' @ line 29",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 'ZodNullable<unknown>' to be 'ZodString' // Object.is equality\u001b[39m"
+        }
+      ]
+    },
+    "ZOD-002": {
+      "unmutated_passed": true,
+      "score": 1.0,
+      "killed": 2,
+      "survived": 0,
+      "details": [
+        {
+          "mutant_id": "ZOD-002-M01",
+          "index": 0,
+          "file": "src/helpers/errorFormatter.ts",
+          "line": 7,
+          "operator": "negate_if_bang",
+          "before_snippet": "if (!grouped[key]) grouped[key] = [];",
+          "after_snippet": "if (grouped[key]) grouped[key] = [];",
+          "description": "remove '!' negation in if condition @ line 7",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mTypeError\u001b[22m: Cannot read properties of undefined (reading 'push')\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-002-M02",
+          "index": 1,
+          "file": "src/helpers/errorFormatter.ts",
+          "line": 14,
+          "operator": "invert_strict_eq",
+          "before_snippet": "if (!error.issues || error.issues.length === 0) return \"\";",
+          "after_snippet": "if (!error.issues || error.issues.length !== 0) return \"\";",
+          "description": "replace '===' with '!==' @ line 14",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected '' to include 'user.age:'\u001b[39m"
+        }
+      ]
+    },
+    "ZOD-003": {
+      "unmutated_passed": true,
+      "score": 1.0,
+      "killed": 4,
+      "survived": 0,
+      "details": [
+        {
+          "mutant_id": "ZOD-003-M01",
+          "index": 0,
+          "file": "src/helpers/safeExtract.ts",
+          "line": 14,
+          "operator": "invert_strict_eq",
+          "before_snippet": "if (res.success === true) {",
+          "after_snippet": "if (res.success !== true) {",
+          "description": "replace '===' with '!==' @ line 14",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected { ok: false, data: +0, \u2026(1) } to deeply equal { ok: true, data: 20 }\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-003-M02",
+          "index": 1,
+          "file": "src/helpers/safeExtract.ts",
+          "line": 24,
+          "operator": "invert_strict_eq",
+          "before_snippet": "if (typeof input !== \"object\" || input === null || Array.isArray(input)) {",
+          "after_snippet": "if (typeof input !== \"object\" || input !== null || Array.isArray(input)) {",
+          "description": "replace '===' with '!==' @ line 24",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected {} to deeply equal { name: 'Alice', role: 'admin' }\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-003-M03",
+          "index": 2,
+          "file": "src/helpers/safeExtract.ts",
+          "line": 35,
+          "operator": "invert_strict_eq",
+          "before_snippet": "if (res.success === true) {",
+          "after_snippet": "if (res.success !== true) {",
+          "description": "replace '===' with '!==' @ line 35",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected {} to deeply equal { name: 'Alice', role: 'admin' }\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-003-M04",
+          "index": 3,
+          "file": "src/helpers/safeExtract.ts",
+          "line": 36,
+          "operator": "invert_neq",
+          "before_snippet": "if (typeof res.data !== \"undefined\") {",
+          "after_snippet": "if (typeof res.data === \"undefined\") {",
+          "description": "replace '!==' with '===' @ line 36",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected {} to deeply equal { name: 'Alice', role: 'admin' }\u001b[39m"
+        }
+      ]
+    },
+    "ZOD-004": {
+      "unmutated_passed": true,
+      "score": 1.0,
+      "killed": 6,
+      "survived": 0,
+      "details": [
+        {
+          "mutant_id": "ZOD-004-M01",
+          "index": 0,
+          "file": "src/helpers/schemaInspector.ts",
+          "line": 10,
+          "operator": "negate_if_bang",
+          "before_snippet": "if (!schema || !schema._def) return 0;",
+          "after_snippet": "if (schema || !schema._def) return 0;",
+          "description": "remove '!' negation in if condition @ line 10",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected +0 to be 1 // Object.is equality\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-004-M02",
+          "index": 1,
+          "file": "src/helpers/schemaInspector.ts",
+          "line": 13,
+          "operator": "invert_strict_eq",
+          "before_snippet": "if (typeName === \"ZodObject\") {",
+          "after_snippet": "if (typeName !== \"ZodObject\") {",
+          "description": "replace '===' with '!==' @ line 13",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 1 to be 4 // Object.is equality\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-004-M03",
+          "index": 2,
+          "file": "src/helpers/schemaInspector.ts",
+          "line": 14,
+          "operator": "invert_strict_eq",
+          "before_snippet": "const shape = typeof def.shape === \"function\" ? def.shape() : def.shape || {};",
+          "after_snippet": "const shape = typeof def.shape !== \"function\" ? def.shape() : def.shape || {};",
+          "description": "replace '===' with '!==' @ line 14",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 1 to be 4 // Object.is equality\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-004-M04",
+          "index": 3,
+          "file": "src/helpers/schemaInspector.ts",
+          "line": 16,
+          "operator": "invert_strict_eq",
+          "before_snippet": "if (keys.length === 0) return 1;",
+          "after_snippet": "if (keys.length !== 0) return 1;",
+          "description": "replace '===' with '!==' @ line 16",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 1 to be 4 // Object.is equality\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-004-M05",
+          "index": 4,
+          "file": "src/helpers/schemaInspector.ts",
+          "line": 24,
+          "operator": "invert_strict_eq",
+          "before_snippet": "if (typeName === \"ZodArray\") {",
+          "after_snippet": "if (typeName !== \"ZodArray\") {",
+          "description": "replace '===' with '!==' @ line 24",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 2 to be 4 // Object.is equality\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-004-M06",
+          "index": 5,
+          "file": "src/helpers/schemaInspector.ts",
+          "line": 27,
+          "operator": "invert_strict_eq",
+          "before_snippet": "if (typeName === \"ZodOptional\" || typeName === \"ZodNullable\" || typeName === \"ZodDefault\") {",
+          "after_snippet": "if (typeName !== \"ZodOptional\" || typeName === \"ZodNullable\" || typeName === \"ZodDefault\") {",
+          "description": "replace '===' with '!==' @ line 27",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 2 to be 4 // Object.is equality\u001b[39m"
+        }
+      ]
+    },
+    "ZOD-005": {
+      "unmutated_passed": true,
+      "score": 1.0,
+      "killed": 5,
+      "survived": 0,
+      "details": [
+        {
+          "mutant_id": "ZOD-005-M01",
+          "index": 0,
+          "file": "src/helpers/redactSensitive.ts",
+          "line": 30,
+          "operator": "invert_strict_eq",
+          "before_snippet": "if (val === null || val === undefined) return val;",
+          "after_snippet": "if (val !== null || val === undefined) return val;",
+          "description": "replace '===' with '!==' @ line 30",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 'sk-123456' to be '[MASK]' // Object.is equality\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-005-M02",
+          "index": 1,
+          "file": "src/helpers/redactSensitive.ts",
+          "line": 36,
+          "operator": "invert_strict_eq",
+          "before_snippet": "const elemSchema = def && def.typeName === \"ZodArray\" ? def.type : undefined;",
+          "after_snippet": "const elemSchema = def && def.typeName !== \"ZodArray\" ? def.type : undefined;",
+          "description": "replace '===' with '!==' @ line 36",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected [ 'internal-code' ] to deeply equal [ '[MASK]' ]\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-005-M03",
+          "index": 2,
+          "file": "src/helpers/redactSensitive.ts",
+          "line": 40,
+          "operator": "invert_strict_eq",
+          "before_snippet": "if (typeof val === \"object\") {",
+          "after_snippet": "if (typeof val !== \"object\") {",
+          "description": "replace '===' with '!==' @ line 40",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 'sk-123456' to be '[MASK]' // Object.is equality\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-005-M04",
+          "index": 3,
+          "file": "src/helpers/redactSensitive.ts",
+          "line": 42,
+          "operator": "invert_strict_eq",
+          "before_snippet": "def && def.typeName === \"ZodObject\"",
+          "after_snippet": "def && def.typeName !== \"ZodObject\"",
+          "description": "replace '===' with '!==' @ line 42",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 'tok-999' to be '[MASK]' // Object.is equality\u001b[39m"
+        },
+        {
+          "mutant_id": "ZOD-005-M05",
+          "index": 4,
+          "file": "src/helpers/redactSensitive.ts",
+          "line": 43,
+          "operator": "invert_strict_eq",
+          "before_snippet": "? typeof def.shape === \"function\"",
+          "after_snippet": "? typeof def.shape !== \"function\"",
+          "description": "replace '===' with '!==' @ line 43",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 'tok-999' to be '[MASK]' // Object.is equality\u001b[39m"
+        }
+      ]
+    }
+  },
+  "harbor_schema_lint": {
+    "ZOD-001": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings_count": 0,
+      "lint_findings": [],
+      "error": ""
+    },
+    "ZOD-002": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings_count": 0,
+      "lint_findings": [],
+      "error": ""
+    },
+    "ZOD-003": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings_count": 0,
+      "lint_findings": [],
+      "error": ""
+    },
+    "ZOD-004": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings_count": 0,
+      "lint_findings": [],
+      "error": ""
+    },
+    "ZOD-005": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings_count": 0,
+      "lint_findings": [],
+      "error": ""
+    }
+  },
+  "harbor_docker_validation": {
+    "executed": false,
+    "nop_pass": null,
+    "oracle_pass": null,
+    "runs": {}
+  },
+  "pipeline_warnings": [
+    "Containerized Harbor execution skipped (Docker daemon not running/installed). Local git-worktree NOP/ORACLE and Harbor 0.25.0 schema/lint checks were run honestly."
+  ],
+  "pipeline_errors": []
+}

@@ -1,0 +1,822 @@
+{
+  "niran_taskforge_ai": "1.0.0",
+  "repo": "jsoncpp",
+  "repo_url": "https://github.com/open-source-parsers/jsoncpp.git",
+  "tag": "1.9.6",
+  "base_commit": "89e2973c754a9c02a49974d839779b151e95afd6",
+  "baseline_tests_passed": true,
+  "baseline_test_summary": {
+    "returncode": 0,
+    "framework": "ctest",
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "total_tests": 3,
+    "elapsed_seconds": 195.26,
+    "tests": [
+      {
+        "id": 1,
+        "name": "jsoncpp_readerwriter",
+        "status": "Passed",
+        "seconds": 101.28
+      },
+      {
+        "id": 2,
+        "name": "jsoncpp_readerwriter_json_checker",
+        "status": "Passed",
+        "seconds": 93.8
+      },
+      {
+        "id": 3,
+        "name": "jsoncpp_test",
+        "status": "Passed",
+        "seconds": 0.09
+      }
+    ],
+    "output_tail": "Test project C:/Users/Niranjan/AppData/Local/Temp/taskforge_cmake_builds/jsoncpp_b75cd0dec77b\n    Start 1: jsoncpp_readerwriter\n1/3 Test #1: jsoncpp_readerwriter ................   Passed  101.28 sec\n    Start 2: jsoncpp_readerwriter_json_checker\n2/3 Test #2: jsoncpp_readerwriter_json_checker ...   Passed   93.80 sec\n    Start 3: jsoncpp_test\n3/3 Test #3: jsoncpp_test ........................   Passed    0.09 sec\n\n100% tests passed out of 3\n\nTotal Test time (real) = 195.26 sec"
+  },
+  "tasks": [
+    {
+      "task_id": "JSONCPP-001",
+      "title": "RFC 6901 JSON Pointer Lookup and Mutation",
+      "description": "JsonCpp currently supports `Json::Path` dot-notation queries (`%.key`), but lacks standard RFC 6901 slash-delimited JSON Pointer resolution with `~1` (`/`) and `~0` (`~`) unescaping.\n\nImplement `include/json/pointer.h` + `src/lib_json/json_pointer.cpp` (included from `json/json.h`):\n  - `Json::resolvePointer(const Value& root, const String& pointer, Value const*& out)` resolves empty `\"\"` to root and `/segment/0` tokens with RFC 6901 `~1`/`~0` unescaping.\n  - `Json::setPointer(Value& root, const String& pointer, const Value& value)` sets object members or existing/appendable array indices cleanly, returning `false` on malformed pointers.",
+      "feature_area": "rfc6901 json pointer navigation",
+      "extension_point": "include.json.value.Exception",
+      "acceptance_criteria": [
+        "Empty pointer '' resolves to root and rejects non-slash non-empty pointers cleanly",
+        "Escaped segments '~1' and '~0' unescape to '/' and '~' without ordering bugs",
+        "Array index segments index bounds safely and support setPointer writes"
+      ],
+      "test_strategy": "Compile standalone C++ test linked to JsonCpp exercising RFC 6901 vectors, escapes, and mutation.",
+      "novelty_evidence": [
+        "Target modules ['include/json/pointer.h', 'src/lib_json/json_pointer.cpp'] do not exist in baseline",
+        "Symbols ['resolvePointer', 'setPointer'] absent from production AST",
+        "Keywords ['resolvePointer', 'setPointer'] absent across 14 source files",
+        "Test functions ['jsoncpp_001_cpp_contract'] absent across 6 test files",
+        "Semantic similarity max=0.098 < 0.78 (nearest baseline concept: include/json/allocator.h)"
+      ],
+      "difficulty": "medium",
+      "estimated_loc": 130,
+      "base_commit": "89e2973c754a9c02a49974d839779b151e95afd6",
+      "repo_url": "https://github.com/open-source-parsers/jsoncpp.git",
+      "fail_to_pass_tests": [
+        "jsoncpp_001_cpp_contract"
+      ],
+      "pass_to_pass_tests": [
+        "jsoncpp_test"
+      ],
+      "archify_grounding": {
+        "file_path": "include/json/value.h",
+        "lineno": 68,
+        "hook_methods": [
+          "what",
+          "RuntimeError",
+          "LogicError",
+          "throwRuntimeError",
+          "throwLogicError"
+        ],
+        "init_params": [],
+        "llm_adapter": "deterministic-offline"
+      }
+    },
+    {
+      "task_id": "JSONCPP-002",
+      "title": "Deterministic Canonical JSON Serializer",
+      "description": "JsonCpp's existing `FastWriter` and `StreamWriterBuilder` serialize objects without configurable normalized compact canonicalization guarantees across nested object/array structures.\n\nImplement `include/json/canonical_writer.h` + `src/lib_json/json_canonical_writer.cpp` (included from `json/json.h`):\n  - `Json::CanonicalWriter` with `String write(const Value& root) const` and `bool escapeUnicode() const` produces single-line deterministic output with sorted object keys, minimal JSON string escaping, and no extraneous whitespace.",
+      "feature_area": "canonical serialization",
+      "extension_point": "include.json.writer.StreamWriterBuilder",
+      "acceptance_criteria": [
+        "Object keys are emitted deterministically in sorted lexicographic order at every depth",
+        "Strings escape quotes, backslashes, and control characters per RFC 8259",
+        "Booleans, null, integers, reals, and nested arrays serialize compactly without whitespace"
+      ],
+      "test_strategy": "Compile C++ feature tests comparing insertion-order-independent canonical outputs.",
+      "novelty_evidence": [
+        "Target modules ['include/json/canonical_writer.h', 'src/lib_json/json_canonical_writer.cpp'] do not exist in baseline",
+        "Symbols ['CanonicalWriter', 'writeCanonical'] absent from production AST",
+        "Keywords ['CanonicalWriter', 'writeCanonical'] absent across 14 source files",
+        "Test functions ['jsoncpp_002_cpp_contract'] absent across 6 test files",
+        "Semantic similarity max=0.160 < 0.78 (nearest baseline concept: include/json/writer.h)"
+      ],
+      "difficulty": "medium",
+      "estimated_loc": 120,
+      "base_commit": "89e2973c754a9c02a49974d839779b151e95afd6",
+      "repo_url": "https://github.com/open-source-parsers/jsoncpp.git",
+      "fail_to_pass_tests": [
+        "jsoncpp_002_cpp_contract"
+      ],
+      "pass_to_pass_tests": [
+        "jsoncpp_test"
+      ],
+      "archify_grounding": {
+        "file_path": "include/json/writer.h",
+        "lineno": 90,
+        "hook_methods": [
+          "newStreamWriter",
+          "write"
+        ],
+        "init_params": [],
+        "llm_adapter": "deterministic-offline"
+      }
+    },
+    {
+      "task_id": "JSONCPP-003",
+      "title": "RFC 7396 JSON Merge Patch Diff and Apply",
+      "description": "JsonCpp builds and parses JSON values independently, with no built-in RFC 7396 merge patch applicator or generator for updating configuration trees.\n\nImplement `include/json/diff_merge.h` + `src/lib_json/json_diff_merge.cpp` (included from `json/json.h`):\n  - `Json::applyMergePatch(Value& target, const Value& patch)` applies RFC 7396 semantics (null removes object keys, nested objects merge recursively, arrays/scalars replace cleanly).\n  - `Json::computeMergePatch(const Value& source, const Value& target)` derives the minimal merge patch.",
+      "feature_area": "rfc7396 merge patch & diff",
+      "extension_point": "include.json.reader.CharReaderBuilder",
+      "acceptance_criteria": [
+        "applyMergePatch merges nested object keys recursively and deletes keys mapped to Json::nullValue",
+        "Non-object patch replaces target value completely",
+        "computeMergePatch emits null removals for deleted keys and round-trips via applyMergePatch"
+      ],
+      "test_strategy": "Compile C++ feature test verifying RFC 7396 test vectors and round-trip compute+apply equivalence.",
+      "novelty_evidence": [
+        "Target modules ['include/json/diff_merge.h', 'src/lib_json/json_diff_merge.cpp'] do not exist in baseline",
+        "Symbols ['applyMergePatch', 'computeMergePatch'] absent from production AST",
+        "Keywords ['applyMergePatch', 'computeMergePatch'] absent across 14 source files",
+        "Test functions ['jsoncpp_003_cpp_contract'] absent across 6 test files",
+        "Semantic similarity max=0.083 < 0.78 (nearest baseline concept: include/json/version.h)"
+      ],
+      "difficulty": "medium",
+      "estimated_loc": 110,
+      "base_commit": "89e2973c754a9c02a49974d839779b151e95afd6",
+      "repo_url": "https://github.com/open-source-parsers/jsoncpp.git",
+      "fail_to_pass_tests": [
+        "jsoncpp_003_cpp_contract"
+      ],
+      "pass_to_pass_tests": [
+        "jsoncpp_test"
+      ],
+      "archify_grounding": {
+        "file_path": "include/json/reader.h",
+        "lineno": 314,
+        "hook_methods": [
+          "newCharReader"
+        ],
+        "init_params": [],
+        "llm_adapter": "deterministic-offline"
+      }
+    },
+    {
+      "task_id": "JSONCPP-004",
+      "title": "Hierarchical Json::Value Key Flattening",
+      "description": "Deeply nested `Json::Value` configurations often need flat key-value maps for environment overrides or diagnostics without writing ad-hoc recursive visitors.\n\nImplement `include/json/flatten.h` + `src/lib_json/json_flatten.cpp` (included from `json/json.h`):\n  - `Json::flattenJson(const Value& root, const String& separator = \".\")` returns `std::map<String, Value>` mapping scalar leaf nodes cleanly (`a.b`, `arr[0].id`).\n  - `Json::countJsonLeaves(const Value& root)` counts primitive/empty container leaves cleanly.",
+      "feature_area": "tree flattening & leaf metrics",
+      "extension_point": "include.json.value.ValueIteratorBase",
+      "acceptance_criteria": [
+        "Nested objects flatten into separator-delimited keys preserving scalar Value types",
+        "Arrays flatten with bracketed integer indices ('items[0].name')",
+        "Empty objects/arrays are handled safely without dropping entries or infinite recursion"
+      ],
+      "test_strategy": "Compile C++ feature test flattening nested objects, arrays, and empty containers.",
+      "novelty_evidence": [
+        "Target modules ['include/json/flatten.h', 'src/lib_json/json_flatten.cpp'] do not exist in baseline",
+        "Symbols ['flattenJson', 'countJsonLeaves'] absent from production AST",
+        "Keywords ['flattenJson', 'countJsonLeaves'] absent across 14 source files",
+        "Test functions ['jsoncpp_004_cpp_contract'] absent across 6 test files",
+        "Semantic similarity max=0.094 < 0.78 (nearest baseline concept: include/json/reader.h)"
+      ],
+      "difficulty": "easy",
+      "estimated_loc": 95,
+      "base_commit": "89e2973c754a9c02a49974d839779b151e95afd6",
+      "repo_url": "https://github.com/open-source-parsers/jsoncpp.git",
+      "fail_to_pass_tests": [
+        "jsoncpp_004_cpp_contract"
+      ],
+      "pass_to_pass_tests": [
+        "jsoncpp_test"
+      ],
+      "archify_grounding": {
+        "file_path": "include/json/value.h",
+        "lineno": 770,
+        "hook_methods": [
+          "key",
+          "index",
+          "name",
+          "JSONCPP_DEPRECATED",
+          "memberName"
+        ],
+        "init_params": [],
+        "llm_adapter": "deterministic-offline"
+      }
+    },
+    {
+      "task_id": "JSONCPP-005",
+      "title": "Declarative Object Shape Validation",
+      "description": "JsonCpp provides `Value::isMember` and typed predicates (`isInt`, `isString`), but no declarative validator for verifying required fields, field `ValueType`, and unexpected-key policies in one pass.\n\nImplement `include/json/validator.h` + `src/lib_json/json_validator.cpp` (included from `json/json.h`):\n  - `Json::SchemaFieldRule` describes `{ name, expectedType, required }`.\n  - `Json::JsonShapeValidator::validate(const Value& doc, const std::vector<SchemaFieldRule>& rules, bool strictUnknownKeys = false)` checks root objecthood, missing required keys, type compatibility, and returns a structured vector of human-readable error strings.",
+      "feature_area": "declarative object schema validation",
+      "extension_point": "include.json.writer.StreamWriter",
+      "acceptance_criteria": [
+        "Non-object inputs report an explicit error when rules are provided",
+        "Missing required keys and mismatched ValueTypes (allowing int->real widening optionally) report exact field names",
+        "strictUnknownKeys=true flags keys absent from the declared SchemaFieldRule list"
+      ],
+      "test_strategy": "Compile C++ feature test covering valid payloads, missing required keys, wrong types, and strict mode.",
+      "novelty_evidence": [
+        "Target modules ['include/json/validator.h', 'src/lib_json/json_validator.cpp'] do not exist in baseline",
+        "Symbols ['SchemaFieldRule', 'JsonShapeValidator'] absent from production AST",
+        "Keywords ['SchemaFieldRule', 'JsonShapeValidator'] absent across 14 source files",
+        "Test functions ['jsoncpp_005_cpp_contract'] absent across 6 test files",
+        "Semantic similarity max=0.116 < 0.78 (nearest baseline concept: include/json/reader.h)"
+      ],
+      "difficulty": "medium",
+      "estimated_loc": 105,
+      "base_commit": "89e2973c754a9c02a49974d839779b151e95afd6",
+      "repo_url": "https://github.com/open-source-parsers/jsoncpp.git",
+      "fail_to_pass_tests": [
+        "jsoncpp_005_cpp_contract"
+      ],
+      "pass_to_pass_tests": [
+        "jsoncpp_test"
+      ],
+      "archify_grounding": {
+        "file_path": "include/json/writer.h",
+        "lineno": 42,
+        "hook_methods": [
+          "write",
+          "newStreamWriter"
+        ],
+        "init_params": [],
+        "llm_adapter": "deterministic-offline"
+      }
+    }
+  ],
+  "patches_generated": {
+    "JSONCPP-001": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\jsoncpp\\patches\\JSONCPP-001.patch",
+    "JSONCPP-002": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\jsoncpp\\patches\\JSONCPP-002.patch",
+    "JSONCPP-003": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\jsoncpp\\patches\\JSONCPP-003.patch",
+    "JSONCPP-004": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\jsoncpp\\patches\\JSONCPP-004.patch",
+    "JSONCPP-005": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\jsoncpp\\patches\\JSONCPP-005.patch"
+  },
+  "feature_tests_generated": {
+    "JSONCPP-001": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\jsoncpp\\feature_tests\\test_jsoncpp_001_feature.cpp",
+    "JSONCPP-002": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\jsoncpp\\feature_tests\\test_jsoncpp_002_feature.cpp",
+    "JSONCPP-003": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\jsoncpp\\feature_tests\\test_jsoncpp_003_feature.cpp",
+    "JSONCPP-004": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\jsoncpp\\feature_tests\\test_jsoncpp_004_feature.cpp",
+    "JSONCPP-005": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\workspace_demos\\jsoncpp\\feature_tests\\test_jsoncpp_005_feature.cpp"
+  },
+  "patch_validation": {
+    "JSONCPP-001": {
+      "applies_cleanly": true,
+      "syntax_valid": true,
+      "regression_safe": true,
+      "changed_files": [
+        "include/json/json.h",
+        "src/lib_json/CMakeLists.txt",
+        "include/json/pointer.h",
+        "src/lib_json/json_pointer.cpp"
+      ],
+      "upstream_passed": 3,
+      "errors": []
+    },
+    "JSONCPP-002": {
+      "applies_cleanly": true,
+      "syntax_valid": true,
+      "regression_safe": true,
+      "changed_files": [
+        "include/json/json.h",
+        "src/lib_json/CMakeLists.txt",
+        "include/json/canonical_writer.h",
+        "src/lib_json/json_canonical_writer.cpp"
+      ],
+      "upstream_passed": 3,
+      "errors": []
+    },
+    "JSONCPP-003": {
+      "applies_cleanly": true,
+      "syntax_valid": true,
+      "regression_safe": true,
+      "changed_files": [
+        "include/json/json.h",
+        "src/lib_json/CMakeLists.txt",
+        "include/json/diff_merge.h",
+        "src/lib_json/json_diff_merge.cpp"
+      ],
+      "upstream_passed": 3,
+      "errors": []
+    },
+    "JSONCPP-004": {
+      "applies_cleanly": true,
+      "syntax_valid": true,
+      "regression_safe": true,
+      "changed_files": [
+        "include/json/json.h",
+        "src/lib_json/CMakeLists.txt",
+        "include/json/flatten.h",
+        "src/lib_json/json_flatten.cpp"
+      ],
+      "upstream_passed": 3,
+      "errors": []
+    },
+    "JSONCPP-005": {
+      "applies_cleanly": true,
+      "syntax_valid": true,
+      "regression_safe": true,
+      "changed_files": [
+        "include/json/json.h",
+        "src/lib_json/CMakeLists.txt",
+        "include/json/validator.h",
+        "src/lib_json/json_validator.cpp"
+      ],
+      "upstream_passed": 3,
+      "errors": []
+    }
+  },
+  "local_worktree_nop_oracle": {
+    "JSONCPP-001": {
+      "nop_verified": true,
+      "nop_failed_count": 1,
+      "nop_error_count": 0,
+      "oracle_verified": true,
+      "oracle_passed_count": 2,
+      "oracle_failed_count": 0
+    },
+    "JSONCPP-002": {
+      "nop_verified": true,
+      "nop_failed_count": 1,
+      "nop_error_count": 0,
+      "oracle_verified": true,
+      "oracle_passed_count": 2,
+      "oracle_failed_count": 0
+    },
+    "JSONCPP-003": {
+      "nop_verified": true,
+      "nop_failed_count": 1,
+      "nop_error_count": 0,
+      "oracle_verified": true,
+      "oracle_passed_count": 2,
+      "oracle_failed_count": 0
+    },
+    "JSONCPP-004": {
+      "nop_verified": true,
+      "nop_failed_count": 1,
+      "nop_error_count": 0,
+      "oracle_verified": true,
+      "oracle_passed_count": 2,
+      "oracle_failed_count": 0
+    },
+    "JSONCPP-005": {
+      "nop_verified": true,
+      "nop_failed_count": 1,
+      "nop_error_count": 0,
+      "oracle_verified": true,
+      "oracle_passed_count": 2,
+      "oracle_failed_count": 0
+    }
+  },
+  "mutation_testing": {
+    "JSONCPP-001": {
+      "unmutated_passed": true,
+      "score": 1.0,
+      "killed": 6,
+      "survived": 0,
+      "details": [
+        {
+          "mutant_id": "JSONCPP-001-M01",
+          "index": 0,
+          "file": "src/lib_json/json_pointer.cpp",
+          "line": 11,
+          "operator": "invert_eq",
+          "before_snippet": "if (raw[i] == '~') {",
+          "after_snippet": "if (raw[i] != '~') {",
+          "description": "replace '==' with '!=' @ line 11",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-001-M02",
+          "index": 1,
+          "file": "src/lib_json/json_pointer.cpp",
+          "line": 12,
+          "operator": "invert_eq",
+          "before_snippet": "if (i + 1 == raw.size()) return false;",
+          "after_snippet": "if (i + 1 != raw.size()) return false;",
+          "description": "replace '==' with '!=' @ line 12",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-001-M03",
+          "index": 2,
+          "file": "src/lib_json/json_pointer.cpp",
+          "line": 13,
+          "operator": "invert_eq",
+          "before_snippet": "if (raw[i + 1] == '0') {",
+          "after_snippet": "if (raw[i + 1] != '0') {",
+          "description": "replace '==' with '!=' @ line 13",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-001-M04",
+          "index": 3,
+          "file": "src/lib_json/json_pointer.cpp",
+          "line": 16,
+          "operator": "invert_eq",
+          "before_snippet": "} else if (raw[i + 1] == '1') {",
+          "after_snippet": "} else if (raw[i + 1] != '1') {",
+          "description": "replace '==' with '!=' @ line 16",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-001-M05",
+          "index": 4,
+          "file": "src/lib_json/json_pointer.cpp",
+          "line": 20,
+          "operator": "return_bool_true",
+          "before_snippet": "return false;",
+          "after_snippet": "return true;",
+          "description": "replace 'return false' with 'return true' @ line 20",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-001-M06",
+          "index": 5,
+          "file": "src/lib_json/json_pointer.cpp",
+          "line": 26,
+          "operator": "return_bool_false",
+          "before_snippet": "return true;",
+          "after_snippet": "return false;",
+          "description": "replace 'return true' with 'return false' @ line 26",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        }
+      ]
+    },
+    "JSONCPP-002": {
+      "unmutated_passed": true,
+      "score": 1.0,
+      "killed": 3,
+      "survived": 0,
+      "details": [
+        {
+          "mutant_id": "JSONCPP-002-M01",
+          "index": 0,
+          "file": "src/lib_json/json_canonical_writer.cpp",
+          "line": 24,
+          "operator": "invert_if_lt",
+          "before_snippet": "if (c < 0x20) {",
+          "after_snippet": "if (c >= 0x20) {",
+          "description": "replace '<' with '>=' in if condition @ line 24",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-002-M02",
+          "index": 1,
+          "file": "src/lib_json/json_canonical_writer.cpp",
+          "line": 59,
+          "operator": "flip_gt_zero_if",
+          "before_snippet": "if (i > 0) out.push_back(',');",
+          "after_snippet": "if (i >= 0) out.push_back(',');",
+          "description": "replace '> 0' with '>= 0' in if condition @ line 59",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-002-M03",
+          "index": 2,
+          "file": "src/lib_json/json_canonical_writer.cpp",
+          "line": 70,
+          "operator": "flip_gt_zero_if",
+          "before_snippet": "if (i > 0) out.push_back(',');",
+          "after_snippet": "if (i >= 0) out.push_back(',');",
+          "description": "replace '> 0' with '>= 0' in if condition @ line 70",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        }
+      ]
+    },
+    "JSONCPP-003": {
+      "unmutated_passed": true,
+      "score": 1.0,
+      "killed": 6,
+      "survived": 0,
+      "details": [
+        {
+          "mutant_id": "JSONCPP-003-M01",
+          "index": 0,
+          "file": "src/lib_json/json_diff_merge.cpp",
+          "line": 6,
+          "operator": "negate_if_bang",
+          "before_snippet": "if (!patch.isObject()) {",
+          "after_snippet": "if (patch.isObject()) {",
+          "description": "remove '!' negation in if condition @ line 6",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-003-M02",
+          "index": 1,
+          "file": "src/lib_json/json_diff_merge.cpp",
+          "line": 10,
+          "operator": "negate_if_bang",
+          "before_snippet": "if (!target.isObject()) {",
+          "after_snippet": "if (target.isObject()) {",
+          "description": "remove '!' negation in if condition @ line 10",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-003-M03",
+          "index": 2,
+          "file": "src/lib_json/json_diff_merge.cpp",
+          "line": 24,
+          "operator": "negate_if_bang",
+          "before_snippet": "if (!source.isObject() || !target.isObject()) {",
+          "after_snippet": "if (source.isObject() || !target.isObject()) {",
+          "description": "remove '!' negation in if condition @ line 24",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-003-M04",
+          "index": 3,
+          "file": "src/lib_json/json_diff_merge.cpp",
+          "line": 29,
+          "operator": "negate_if_bang",
+          "before_snippet": "if (!target.isMember(key)) {",
+          "after_snippet": "if (target.isMember(key)) {",
+          "description": "remove '!' negation in if condition @ line 29",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-003-M05",
+          "index": 4,
+          "file": "src/lib_json/json_diff_merge.cpp",
+          "line": 31,
+          "operator": "invert_c_neq",
+          "before_snippet": "} else if (source[key] != target[key]) {",
+          "after_snippet": "} else if (source[key] == target[key]) {",
+          "description": "replace '!=' with '==' @ line 31",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-003-M06",
+          "index": 5,
+          "file": "src/lib_json/json_diff_merge.cpp",
+          "line": 36,
+          "operator": "negate_if_bang",
+          "before_snippet": "if (!source.isMember(key)) {",
+          "after_snippet": "if (source.isMember(key)) {",
+          "description": "remove '!' negation in if condition @ line 36",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        }
+      ]
+    },
+    "JSONCPP-004": {
+      "unmutated_passed": true,
+      "score": 1.0,
+      "killed": 5,
+      "survived": 0,
+      "details": [
+        {
+          "mutant_id": "JSONCPP-004-M01",
+          "index": 0,
+          "file": "src/lib_json/json_flatten.cpp",
+          "line": 13,
+          "operator": "negate_conj_bang",
+          "before_snippet": "if (node.empty() && !prefix.empty()) {",
+          "after_snippet": "if (node.empty() && prefix.empty()) {",
+          "description": "remove '!' after '&&' @ line 13",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 3221226505,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-004-M02",
+          "index": 1,
+          "file": "src/lib_json/json_flatten.cpp",
+          "line": 24,
+          "operator": "negate_conj_bang",
+          "before_snippet": "if (node.empty() && !prefix.empty()) {",
+          "after_snippet": "if (node.empty() && prefix.empty()) {",
+          "description": "remove '!' after '&&' @ line 24",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 3221226505,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-004-M03",
+          "index": 2,
+          "file": "src/lib_json/json_flatten.cpp",
+          "line": 47,
+          "operator": "negate_conj_bang",
+          "before_snippet": "if (root.isObject() && !root.empty()) {",
+          "after_snippet": "if (root.isObject() && root.empty()) {",
+          "description": "remove '!' after '&&' @ line 47",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-004-M04",
+          "index": 3,
+          "file": "src/lib_json/json_flatten.cpp",
+          "line": 54,
+          "operator": "negate_conj_bang",
+          "before_snippet": "if (root.isArray() && !root.empty()) {",
+          "after_snippet": "if (root.isArray() && root.empty()) {",
+          "description": "remove '!' after '&&' @ line 54",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-004-M05",
+          "index": 4,
+          "file": "src/lib_json/json_flatten.cpp",
+          "line": 61,
+          "operator": "return_one_to_zero",
+          "before_snippet": "return 1;",
+          "after_snippet": "return 0;",
+          "description": "replace 'return 1;' with 'return 0;' @ line 61",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        }
+      ]
+    },
+    "JSONCPP-005": {
+      "unmutated_passed": true,
+      "score": 1.0,
+      "killed": 6,
+      "survived": 0,
+      "details": [
+        {
+          "mutant_id": "JSONCPP-005-M01",
+          "index": 0,
+          "file": "src/lib_json/json_validator.cpp",
+          "line": 11,
+          "operator": "negate_if_bang",
+          "before_snippet": "if (!doc.isObject()) {",
+          "after_snippet": "if (doc.isObject()) {",
+          "description": "remove '!' negation in if condition @ line 11",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-005-M02",
+          "index": 1,
+          "file": "src/lib_json/json_validator.cpp",
+          "line": 18,
+          "operator": "negate_if_bang",
+          "before_snippet": "if (!doc.isMember(rule.name)) {",
+          "after_snippet": "if (doc.isMember(rule.name)) {",
+          "description": "remove '!' negation in if condition @ line 18",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-005-M03",
+          "index": 2,
+          "file": "src/lib_json/json_validator.cpp",
+          "line": 25,
+          "operator": "invert_c_neq",
+          "before_snippet": "if (val.type() != rule.expectedType) {",
+          "after_snippet": "if (val.type() == rule.expectedType) {",
+          "description": "replace '!=' with '==' @ line 25",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-005-M04",
+          "index": 3,
+          "file": "src/lib_json/json_validator.cpp",
+          "line": 26,
+          "operator": "invert_eq",
+          "before_snippet": "bool numericCompat = (rule.expectedType == realValue && (val.isInt() || val.isUInt()));",
+          "after_snippet": "bool numericCompat = (rule.expectedType != realValue && (val.isInt() || val.isUInt()));",
+          "description": "replace '==' with '!=' @ line 26",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-005-M05",
+          "index": 4,
+          "file": "src/lib_json/json_validator.cpp",
+          "line": 27,
+          "operator": "negate_if_bang",
+          "before_snippet": "if (!numericCompat) {",
+          "after_snippet": "if (numericCompat) {",
+          "description": "remove '!' negation in if condition @ line 27",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        },
+        {
+          "mutant_id": "JSONCPP-005-M06",
+          "index": 5,
+          "file": "src/lib_json/json_validator.cpp",
+          "line": 34,
+          "operator": "invert_eq",
+          "before_snippet": "if (declared.find(key) == declared.end()) {",
+          "after_snippet": "if (declared.find(key) != declared.end()) {",
+          "description": "replace '==' with '!=' @ line 34",
+          "killed": true,
+          "status": "KILLED",
+          "returncode": 1,
+          "killing_test": ""
+        }
+      ]
+    }
+  },
+  "harbor_schema_lint": {
+    "JSONCPP-001": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings_count": 0,
+      "lint_findings": [],
+      "error": ""
+    },
+    "JSONCPP-002": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings_count": 0,
+      "lint_findings": [],
+      "error": ""
+    },
+    "JSONCPP-003": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings_count": 0,
+      "lint_findings": [],
+      "error": ""
+    },
+    "JSONCPP-004": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings_count": 0,
+      "lint_findings": [],
+      "error": ""
+    },
+    "JSONCPP-005": {
+      "harbor_installed": true,
+      "schema_valid": true,
+      "lint_findings_count": 0,
+      "lint_findings": [],
+      "error": ""
+    }
+  },
+  "harbor_docker_validation": {
+    "executed": false,
+    "nop_pass": null,
+    "oracle_pass": null,
+    "runs": {}
+  },
+  "pipeline_warnings": [
+    "Containerized Harbor execution skipped (Docker daemon not running/installed). Local git-worktree NOP/ORACLE and Harbor 0.25.0 schema/lint checks were run honestly."
+  ],
+  "pipeline_errors": []
+}

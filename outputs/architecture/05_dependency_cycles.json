@@ -1,0 +1,24 @@
+{
+  "cycle_count": 3,
+  "cycles": [
+    [
+      "click._compat",
+      "click._winconsole"
+    ],
+    [
+      "click.exceptions",
+      "click.utils"
+    ],
+    [
+      "click",
+      "click.core",
+      "click.decorators",
+      "click.formatting",
+      "click.parser",
+      "click.shell_completion",
+      "click.termui",
+      "click.types"
+    ]
+  ],
+  "edges_count": 59
+}

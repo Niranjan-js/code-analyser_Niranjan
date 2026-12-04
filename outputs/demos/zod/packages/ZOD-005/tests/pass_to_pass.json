@@ -1,0 +1,17 @@
+[
+  "src/__tests__/all-errors.test.ts",
+  "src/__tests__/anyunknown.test.ts",
+  "src/__tests__/array.test.ts",
+  "src/__tests__/async-parsing.test.ts",
+  "src/__tests__/async-refinements.test.ts",
+  "src/__tests__/base.test.ts",
+  "src/__tests__/bigint.test.ts",
+  "src/__tests__/branded.test.ts",
+  "src/__tests__/catch.test.ts",
+  "src/__tests__/coerce.test.ts",
+  "src/__tests__/complex.test.ts",
+  "src/__tests__/custom.test.ts",
+  "src/__tests__/date.test.ts",
+  "src/__tests__/deepmasking.test.ts",
+  "src/__tests__/default.test.ts"
+]

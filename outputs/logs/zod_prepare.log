@@ -1,0 +1,15 @@
+﻿
+[taskforge prepare] zod @ v3.24.2
+.\.venv\Scripts\python.exe : 08:57:19 [INFO] [GitAnalyzer] Ensuring https://github.com/colinhacks/zod.git @ v3.24.2 ...
+At line:7 char:1
++ .\.venv\Scripts\python.exe -m taskforge.cli prepare --workspace works ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (08:57:19 [INFO]...t @ v3.24.2 ...:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+08:57:24 [INFO] [GitAnalyzer] Resolved 40-char SHA: e30870369d5b8f31ff4d0130d4439fd997deb523
+08:57:26 [INFO] [GitAnalyzer] Installing zod in editable mode ...
+08:57:26 [INFO] [GitAnalyzer] Running full upstream test suite ...
+SHA:            e30870369d5b8f31ff4d0130d4439fd997deb523
+Tree clean:     True
+Baseline tests: PASS (545 passed)

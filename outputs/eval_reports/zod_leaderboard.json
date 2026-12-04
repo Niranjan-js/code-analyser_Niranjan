@@ -1,0 +1,182 @@
+{
+  "generated_at_utc": "2026-12-03T13:36:17Z",
+  "tasks_count": 5,
+  "leaderboard": [
+    {
+      "agent": "oracle-reference",
+      "tasks_evaluated": 5,
+      "solved": 5,
+      "pass_at_1": 1.0,
+      "patch_apply_rate": 1.0,
+      "fail_to_pass_rate": 1.0,
+      "regression_preservation_rate": 1.0,
+      "avg_elapsed_seconds": 18.43,
+      "by_difficulty": {
+        "easy": {
+          "tasks": 2,
+          "solved": 2,
+          "pass_rate": 1.0
+        },
+        "medium": {
+          "tasks": 3,
+          "solved": 3,
+          "pass_rate": 1.0
+        }
+      }
+    },
+    {
+      "agent": "nop-baseline",
+      "tasks_evaluated": 5,
+      "solved": 0,
+      "pass_at_1": 0.0,
+      "patch_apply_rate": 1.0,
+      "fail_to_pass_rate": 0.0,
+      "regression_preservation_rate": 1.0,
+      "avg_elapsed_seconds": 32.55,
+      "by_difficulty": {
+        "easy": {
+          "tasks": 2,
+          "solved": 0,
+          "pass_rate": 0.0
+        },
+        "medium": {
+          "tasks": 3,
+          "solved": 0,
+          "pass_rate": 0.0
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "agent": "nop-baseline",
+      "task_id": "ZOD-001",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 22.21,
+      "diff_lines": 0,
+      "error": "2m\u001b[39m\n    \u001b[90m 23| \u001b[39m  const req = z.object({ a: z.string(), items: z.array(z.literal(\"ok\")\u2026\n    \u001b[90m 24| \u001b[39m  const opt = z.object({ a: z.string().optional(), items: z.array(z.li\u2026\n    \u001b[90m 25| \u001b[39m  expect(schemasMatchStructurally(req, opt)).toBe(false);\n    \u001b[90m   | \u001b[39m         \u001b[31m^\u001b[39m\n    \u001b[90m 26| \u001b[39m});\n    \u001b[90m 27| \u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/3]\u23af\u001b[22m\u001b[39m"
+    },
+    {
+      "agent": "nop-baseline",
+      "task_id": "ZOD-002",
+      "difficulty": "easy",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 32.59,
+      "diff_lines": 0,
+      "error": "m src/__tests__/__tf_eval_test_zod_002_feature.test.test.ts:\u001b[2m27:10\u001b[22m\u001b[39m\n    \u001b[90m 25| \u001b[39m\n    \u001b[90m 26| \u001b[39mtest(\"formatErrorSummary returns empty string for empty ZodError\", () \u2026\n    \u001b[90m 27| \u001b[39m  expect(formatErrorSummary(new ZodError([]))).toBe(\"\");\n    \u001b[90m   | \u001b[39m         \u001b[31m^\u001b[39m\n    \u001b[90m 28| \u001b[39m});\n    \u001b[90m 29| \u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\u001b[22m\u001b[39m"
+    },
+    {
+      "agent": "nop-baseline",
+      "task_id": "ZOD-003",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 39.08,
+      "diff_lines": 0,
+      "error": "st userSchema = z.object({ name: z.string().trim(), age: z.number\u2026\n    \u001b[90m 17| \u001b[39m  const res = pickValidFields(userSchema, { name: \"  Alice  \", age: \"n\u2026\n    \u001b[90m   | \u001b[39m              \u001b[31m^\u001b[39m\n    \u001b[90m 18| \u001b[39m  expect(res.valid).toEqual({ name: \"Alice\", role: \"admin\" });\n    \u001b[90m 19| \u001b[39m  expect(res.rejectedPaths).toEqual([\"age\"]);\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\u001b[22m\u001b[39m"
+    },
+    {
+      "agent": "nop-baseline",
+      "task_id": "ZOD-004",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 42.93,
+      "diff_lines": 0,
+      "error": "\u2026\n    \u001b[90m 24| \u001b[39m  const unionSchema = z.union([z.string(), z.object({ nested: z.number\u2026\n    \u001b[90m 25| \u001b[39m  expect(getSchemaDepth(unionSchema)).toBe(3);\n    \u001b[90m   | \u001b[39m         \u001b[31m^\u001b[39m\n    \u001b[90m 26| \u001b[39m  const deep = z.object({ a: z.object({ b: z.string() }) });\n    \u001b[90m 27| \u001b[39m  expect(assertMaxSchemaDepth(deep, 3)).toBe(true);\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\u001b[22m\u001b[39m"
+    },
+    {
+      "agent": "nop-baseline",
+      "task_id": "ZOD-005",
+      "difficulty": "easy",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 25.93,
+      "diff_lines": 0,
+      "error": "est.test.ts:\u001b[2m20:15\u001b[22m\u001b[39m\n    \u001b[90m 18| \u001b[39m    notes: [\"internal-code\"],\n    \u001b[90m 19| \u001b[39m  };\n    \u001b[90m 20| \u001b[39m  const out = redactSensitiveFields(cfgSchema, raw, \"[MASK]\");\n    \u001b[90m   | \u001b[39m              \u001b[31m^\u001b[39m\n    \u001b[90m 21| \u001b[39m  expect(out.host).toBe(\"localhost\");\n    \u001b[90m 22| \u001b[39m  expect(out.auth.apiKey).toBe(\"[MASK]\");\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\u001b[22m\u001b[39m"
+    },
+    {
+      "agent": "oracle-reference",
+      "task_id": "ZOD-001",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": true,
+      "pass_to_pass_passed": true,
+      "reward": 1.0,
+      "elapsed_seconds": 20.29,
+      "diff_lines": 55,
+      "error": ""
+    },
+    {
+      "agent": "oracle-reference",
+      "task_id": "ZOD-002",
+      "difficulty": "easy",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": true,
+      "pass_to_pass_passed": true,
+      "reward": 1.0,
+      "elapsed_seconds": 21.31,
+      "diff_lines": 31,
+      "error": ""
+    },
+    {
+      "agent": "oracle-reference",
+      "task_id": "ZOD-003",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": true,
+      "pass_to_pass_passed": true,
+      "reward": 1.0,
+      "elapsed_seconds": 17.3,
+      "diff_lines": 45,
+      "error": ""
+    },
+    {
+      "agent": "oracle-reference",
+      "task_id": "ZOD-004",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": true,
+      "pass_to_pass_passed": true,
+      "reward": 1.0,
+      "elapsed_seconds": 15.29,
+      "diff_lines": 86,
+      "error": ""
+    },
+    {
+      "agent": "oracle-reference",
+      "task_id": "ZOD-005",
+      "difficulty": "easy",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": true,
+      "pass_to_pass_passed": true,
+      "reward": 1.0,
+      "elapsed_seconds": 17.96,
+      "diff_lines": 67,
+      "error": ""
+    }
+  ]
+}

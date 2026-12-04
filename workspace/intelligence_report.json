@@ -1,0 +1,279 @@
+{
+  "repo_name": "click",
+  "repo": "https://github.com/pallets/click.git",
+  "tag": "8.5.1",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "is_clean": true,
+  "baseline_tests_passed": true,
+  "test_summary": {
+    "returncode": 0,
+    "passed": 2350,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 108,
+    "xfailed": 1,
+    "output_tail": "........................... [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss......................ssssss........... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 13.16s"
+  },
+  "ast_summary": {
+    "modules": 17,
+    "public_functions": 89,
+    "public_classes": 59,
+    "extension_points": [
+      "click.core.Context",
+      "click.core.Command",
+      "click.core.Group",
+      "click.core.Parameter",
+      "click.core.Option",
+      "click.decorators",
+      "click.testing.CliRunner"
+    ],
+    "extension_point_details": [
+      {
+        "qualified_name": "click.core.Context",
+        "module": "click.core",
+        "class_name": "Context",
+        "file_path": "src/click/core.py",
+        "lineno": 213,
+        "hook_methods": [
+          "get_help",
+          "invoke",
+          "invoke",
+          "invoke"
+        ],
+        "init_params": [
+          "self",
+          "command",
+          "parent",
+          "info_name",
+          "obj",
+          "auto_envvar_prefix",
+          "default_map",
+          "terminal_width",
+          "max_content_width",
+          "resilient_parsing",
+          "allow_extra_args",
+          "allow_interspersed_args",
+          "ignore_unknown_options",
+          "help_option_names",
+          "token_normalize_func",
+          "color",
+          "show_default"
+        ],
+        "bases": []
+      },
+      {
+        "qualified_name": "click.core.Command",
+        "module": "click.core",
+        "class_name": "Command",
+        "file_path": "src/click/core.py",
+        "lineno": 960,
+        "hook_methods": [
+          "get_params",
+          "format_usage",
+          "make_parser",
+          "get_help",
+          "make_context",
+          "parse_args",
+          "invoke",
+          "main",
+          "main",
+          "main"
+        ],
+        "init_params": [
+          "self",
+          "name",
+          "context_settings",
+          "callback",
+          "params",
+          "help",
+          "epilog",
+          "short_help",
+          "options_metavar",
+          "add_help_option",
+          "no_args_is_help",
+          "hidden",
+          "deprecated"
+        ],
+        "bases": []
+      },
+      {
+        "qualified_name": "click.core.Group",
+        "module": "click.core",
+        "class_name": "Group",
+        "file_path": "src/click/core.py",
+        "lineno": 1671,
+        "hook_methods": [
+          "result_callback",
+          "parse_args",
+          "invoke"
+        ],
+        "init_params": [
+          "self",
+          "name",
+          "commands",
+          "invoke_without_command",
+          "no_args_is_help",
+          "subcommand_metavar",
+          "chain",
+          "result_callback",
+          "**kwargs"
+        ],
+        "bases": [
+          "Command"
+        ]
+      },
+      {
+        "qualified_name": "click.core.Parameter",
+        "module": "click.core",
+        "class_name": "Parameter",
+        "file_path": "src/click/core.py",
+        "lineno": 2209,
+        "hook_methods": [
+          "consume_value",
+          "type_cast_value",
+          "process_value",
+          "resolve_envvar_value",
+          "handle_parse_result"
+        ],
+        "init_params": [
+          "self",
+          "param_decls",
+          "type",
+          "required",
+          "default",
+          "callback",
+          "nargs",
+          "multiple",
+          "metavar",
+          "expose_value",
+          "is_eager",
+          "envvar",
+          "shell_complete",
+          "deprecated",
+          "help"
+        ],
+        "bases": [
+          "ABC"
+        ]
+      },
+      {
+        "qualified_name": "click.core.Option",
+        "module": "click.core",
+        "class_name": "Option",
+        "file_path": "src/click/core.py",
+        "lineno": 2891,
+        "hook_methods": [
+          "resolve_envvar_value",
+          "consume_value",
+          "process_value"
+        ],
+        "init_params": [
+          "self",
+          "param_decls",
+          "show_default",
+          "prompt",
+          "confirmation_prompt",
+          "prompt_required",
+          "hide_input",
+          "is_flag",
+          "flag_value",
+          "multiple",
+          "count",
+          "allow_from_autoenv",
+          "type",
+          "help",
+          "hidden",
+          "show_choices",
+          "show_envvar",
+          "deprecated",
+          "**attrs"
+        ],
+        "bases": [
+          "Parameter"
+        ]
+      },
+      {
+        "qualified_name": "click.decorators",
+        "module": "click.decorators",
+        "class_name": "(decorator module)",
+        "file_path": "src/click/decorators.py",
+        "lineno": 1,
+        "hook_methods": [
+          "pass_context",
+          "pass_obj",
+          "make_pass_decorator",
+          "pass_meta_key",
+          "command",
+          "command",
+          "command",
+          "command",
+          "command",
+          "group",
+          "group",
+          "group",
+          "group",
+          "group",
+          "argument",
+          "option",
+          "confirmation_option",
+          "password_option",
+          "version_option",
+          "custom_version_option",
+          "help_option"
+        ],
+        "init_params": [],
+        "bases": []
+      },
+      {
+        "qualified_name": "click.testing.CliRunner",
+        "module": "click.testing",
+        "class_name": "CliRunner",
+        "file_path": "src/click/testing.py",
+        "lineno": 317,
+        "hook_methods": [
+          "invoke"
+        ],
+        "init_params": [
+          "self",
+          "charset",
+          "env",
+          "echo_stdin",
+          "catch_exceptions",
+          "capture"
+        ],
+        "bases": []
+      }
+    ],
+    "decorator_usage": {
+      "contextlib.contextmanager": 5,
+      "contextmanager": 1,
+      "t.overload": 24
+    }
+  },
+  "dependency_summary": {
+    "total_modules": 17,
+    "total_edges": 59,
+    "cycle_count": 3,
+    "max_fan_in": 9,
+    "max_fan_out": 11,
+    "unreferenced_modules": 1
+  },
+  "architecture_summary": {
+    "total_nodes": 17,
+    "total_edges": 59,
+    "extension_points": 7,
+    "extension_point_modules": [
+      "click.core",
+      "click.decorators",
+      "click.testing"
+    ],
+    "hotspots": [
+      "click.core",
+      "click.types",
+      "click._termui_impl",
+      "click.termui",
+      "click.shell_completion"
+    ],
+    "cycles": 3
+  }
+}

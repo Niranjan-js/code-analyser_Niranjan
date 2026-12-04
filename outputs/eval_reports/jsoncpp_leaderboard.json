@@ -1,0 +1,182 @@
+{
+  "generated_at_utc": "2026-12-04T08:49:53Z",
+  "tasks_count": 5,
+  "leaderboard": [
+    {
+      "agent": "oracle-reference",
+      "tasks_evaluated": 5,
+      "solved": 5,
+      "pass_at_1": 1.0,
+      "patch_apply_rate": 1.0,
+      "fail_to_pass_rate": 1.0,
+      "regression_preservation_rate": 1.0,
+      "avg_elapsed_seconds": 157.86,
+      "by_difficulty": {
+        "easy": {
+          "tasks": 1,
+          "solved": 1,
+          "pass_rate": 1.0
+        },
+        "medium": {
+          "tasks": 4,
+          "solved": 4,
+          "pass_rate": 1.0
+        }
+      }
+    },
+    {
+      "agent": "nop-baseline",
+      "tasks_evaluated": 5,
+      "solved": 0,
+      "pass_at_1": 0.0,
+      "patch_apply_rate": 1.0,
+      "fail_to_pass_rate": 0.0,
+      "regression_preservation_rate": 1.0,
+      "avg_elapsed_seconds": 237.17,
+      "by_difficulty": {
+        "easy": {
+          "tasks": 1,
+          "solved": 0,
+          "pass_rate": 0.0
+        },
+        "medium": {
+          "tasks": 4,
+          "solved": 0,
+          "pass_rate": 0.0
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "agent": "nop-baseline",
+      "task_id": "JSONCPP-001",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 296.34,
+      "diff_lines": 0,
+      "error": "\nC:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\demos\\jsoncpp\\packages\\JSONCPP-001\\tests\\feature_tests\\test_jsoncpp_001_feature.cpp:2:10: fatal error: json/pointer.h: No such file or directory\n    2 | #include <json/pointer.h>\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\n"
+    },
+    {
+      "agent": "nop-baseline",
+      "task_id": "JSONCPP-002",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 162.18,
+      "diff_lines": 0,
+      "error": "\nC:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\demos\\jsoncpp\\packages\\JSONCPP-002\\tests\\feature_tests\\test_jsoncpp_002_feature.cpp:2:10: fatal error: json/canonical_writer.h: No such file or directory\n    2 | #include <json/canonical_writer.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\n"
+    },
+    {
+      "agent": "nop-baseline",
+      "task_id": "JSONCPP-003",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 226.28,
+      "diff_lines": 0,
+      "error": "\nC:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\demos\\jsoncpp\\packages\\JSONCPP-003\\tests\\feature_tests\\test_jsoncpp_003_feature.cpp:2:10: fatal error: json/diff_merge.h: No such file or directory\n    2 | #include <json/diff_merge.h>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\n"
+    },
+    {
+      "agent": "nop-baseline",
+      "task_id": "JSONCPP-004",
+      "difficulty": "easy",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 216.02,
+      "diff_lines": 0,
+      "error": "\nC:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\demos\\jsoncpp\\packages\\JSONCPP-004\\tests\\feature_tests\\test_jsoncpp_004_feature.cpp:2:10: fatal error: json/flatten.h: No such file or directory\n    2 | #include <json/flatten.h>\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\n"
+    },
+    {
+      "agent": "nop-baseline",
+      "task_id": "JSONCPP-005",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 285.01,
+      "diff_lines": 0,
+      "error": "\nC:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\demos\\jsoncpp\\packages\\JSONCPP-005\\tests\\feature_tests\\test_jsoncpp_005_feature.cpp:2:10: fatal error: json/validator.h: No such file or directory\n    2 | #include <json/validator.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\n"
+    },
+    {
+      "agent": "oracle-reference",
+      "task_id": "JSONCPP-001",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": true,
+      "pass_to_pass_passed": true,
+      "reward": 1.0,
+      "elapsed_seconds": 199.05,
+      "diff_lines": 156,
+      "error": ""
+    },
+    {
+      "agent": "oracle-reference",
+      "task_id": "JSONCPP-002",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": true,
+      "pass_to_pass_passed": true,
+      "reward": 1.0,
+      "elapsed_seconds": 213.56,
+      "diff_lines": 121,
+      "error": ""
+    },
+    {
+      "agent": "oracle-reference",
+      "task_id": "JSONCPP-003",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": true,
+      "pass_to_pass_passed": true,
+      "reward": 1.0,
+      "elapsed_seconds": 150.22,
+      "diff_lines": 61,
+      "error": ""
+    },
+    {
+      "agent": "oracle-reference",
+      "task_id": "JSONCPP-004",
+      "difficulty": "easy",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": true,
+      "pass_to_pass_passed": true,
+      "reward": 1.0,
+      "elapsed_seconds": 102.22,
+      "diff_lines": 85,
+      "error": ""
+    },
+    {
+      "agent": "oracle-reference",
+      "task_id": "JSONCPP-005",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": true,
+      "pass_to_pass_passed": true,
+      "reward": 1.0,
+      "elapsed_seconds": 124.25,
+      "diff_lines": 72,
+      "error": ""
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+[
+  "/tests/feature_tests/test_click_005_feature.py::test_before_and_after_invoke_execution_order",
+  "/tests/feature_tests/test_click_005_feature.py::test_after_invoke_runs_when_callback_raises",
+  "/tests/feature_tests/test_click_005_feature.py::test_before_invoke_exception_aborts_and_skips_callback",
+  "/tests/feature_tests/test_click_005_feature.py::test_command_hooks_isolated_between_commands"
+]

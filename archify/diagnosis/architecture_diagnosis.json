@@ -1,0 +1,248 @@
+{
+  "repo": "click",
+  "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "modules_count": 17,
+  "extension_points": [
+    {
+      "qualified_name": "click.core.Context",
+      "module": "click.core",
+      "class_name": "Context",
+      "file_path": "src/click/core.py",
+      "lineno": 213,
+      "hook_methods": [
+        "get_help",
+        "invoke",
+        "invoke",
+        "invoke"
+      ],
+      "init_params": [
+        "self",
+        "command",
+        "parent",
+        "info_name",
+        "obj",
+        "auto_envvar_prefix",
+        "default_map",
+        "terminal_width",
+        "max_content_width",
+        "resilient_parsing",
+        "allow_extra_args",
+        "allow_interspersed_args",
+        "ignore_unknown_options",
+        "help_option_names",
+        "token_normalize_func",
+        "color",
+        "show_default"
+      ],
+      "bases": []
+    },
+    {
+      "qualified_name": "click.core.Command",
+      "module": "click.core",
+      "class_name": "Command",
+      "file_path": "src/click/core.py",
+      "lineno": 960,
+      "hook_methods": [
+        "get_params",
+        "format_usage",
+        "make_parser",
+        "get_help",
+        "make_context",
+        "parse_args",
+        "invoke",
+        "main",
+        "main",
+        "main"
+      ],
+      "init_params": [
+        "self",
+        "name",
+        "context_settings",
+        "callback",
+        "params",
+        "help",
+        "epilog",
+        "short_help",
+        "options_metavar",
+        "add_help_option",
+        "no_args_is_help",
+        "hidden",
+        "deprecated"
+      ],
+      "bases": []
+    },
+    {
+      "qualified_name": "click.core.Group",
+      "module": "click.core",
+      "class_name": "Group",
+      "file_path": "src/click/core.py",
+      "lineno": 1671,
+      "hook_methods": [
+        "result_callback",
+        "parse_args",
+        "invoke"
+      ],
+      "init_params": [
+        "self",
+        "name",
+        "commands",
+        "invoke_without_command",
+        "no_args_is_help",
+        "subcommand_metavar",
+        "chain",
+        "result_callback",
+        "**kwargs"
+      ],
+      "bases": [
+        "Command"
+      ]
+    },
+    {
+      "qualified_name": "click.core.Parameter",
+      "module": "click.core",
+      "class_name": "Parameter",
+      "file_path": "src/click/core.py",
+      "lineno": 2209,
+      "hook_methods": [
+        "consume_value",
+        "type_cast_value",
+        "process_value",
+        "resolve_envvar_value",
+        "handle_parse_result"
+      ],
+      "init_params": [
+        "self",
+        "param_decls",
+        "type",
+        "required",
+        "default",
+        "callback",
+        "nargs",
+        "multiple",
+        "metavar",
+        "expose_value",
+        "is_eager",
+        "envvar",
+        "shell_complete",
+        "deprecated",
+        "help"
+      ],
+      "bases": [
+        "ABC"
+      ]
+    },
+    {
+      "qualified_name": "click.core.Option",
+      "module": "click.core",
+      "class_name": "Option",
+      "file_path": "src/click/core.py",
+      "lineno": 2891,
+      "hook_methods": [
+        "resolve_envvar_value",
+        "consume_value",
+        "process_value"
+      ],
+      "init_params": [
+        "self",
+        "param_decls",
+        "show_default",
+        "prompt",
+        "confirmation_prompt",
+        "prompt_required",
+        "hide_input",
+        "is_flag",
+        "flag_value",
+        "multiple",
+        "count",
+        "allow_from_autoenv",
+        "type",
+        "help",
+        "hidden",
+        "show_choices",
+        "show_envvar",
+        "deprecated",
+        "**attrs"
+      ],
+      "bases": [
+        "Parameter"
+      ]
+    },
+    {
+      "qualified_name": "click.decorators",
+      "module": "click.decorators",
+      "class_name": "(decorator module)",
+      "file_path": "src/click/decorators.py",
+      "lineno": 1,
+      "hook_methods": [
+        "pass_context",
+        "pass_obj",
+        "make_pass_decorator",
+        "pass_meta_key",
+        "command",
+        "command",
+        "command",
+        "command",
+        "command",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "argument",
+        "option",
+        "confirmation_option",
+        "password_option",
+        "version_option",
+        "custom_version_option",
+        "help_option"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "click.testing.CliRunner",
+      "module": "click.testing",
+      "class_name": "CliRunner",
+      "file_path": "src/click/testing.py",
+      "lineno": 317,
+      "hook_methods": [
+        "invoke"
+      ],
+      "init_params": [
+        "self",
+        "charset",
+        "env",
+        "echo_stdin",
+        "catch_exceptions",
+        "capture"
+      ],
+      "bases": []
+    }
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "category": "complexity-concentration",
+      "location": "src/click/core.py:1-3825",
+      "detail": "`click.core` concentrates 3825 LOC and cyclomatic complexity 654 (11 classes), making isolated helper modules or thin hooks safer than monolithic additions."
+    },
+    {
+      "severity": "info",
+      "category": "dependency-cycles",
+      "location": "package-graph",
+      "detail": "Detected 3 runtime import cycle(s): [['click._compat', 'click._winconsole'], ['click.exceptions', 'click.utils'], ['click', 'click.core', 'click.decorators', 'click.formatting', 'click.parser', 'click.shell_completion', 'click.termui', 'click.types']]. New modules must import lazily or keep acyclic imports."
+    },
+    {
+      "severity": "info",
+      "category": "extension-surface",
+      "location": "click",
+      "detail": "Identified 7 AST extension point(s) including click.core.Context, click.core.Command, click.core.Group, click.core.Parameter, click.core.Option."
+    },
+    {
+      "severity": "high",
+      "category": "startup-import-budget",
+      "location": "tests/test_imports.py",
+      "detail": "Click enforces `test_light_imports` restricting top-level stdlib imports at `import click` time to `ALLOWED_IMPORTS` (e.g., `dataclasses` and `unicodedata` are NOT allowed at import time)."
+    }
+  ]
+}

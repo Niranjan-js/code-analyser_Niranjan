@@ -1,0 +1,45 @@
+schema_version = "1.4"
+
+[task]
+name = "niran-taskforge/zod-002"
+version = "1.0.0"
+description = "Structured ZodError Path Summary Formatter — error diagnostics / path formatting (types.ZodObject)"
+keywords = ["zod", "typescript", "feature-development", "niran-taskforge"]
+
+[[task.authors]]
+name = "NIRAN Team"
+
+[metadata]
+task_id = "ZOD-002"
+title = "Structured ZodError Path Summary Formatter"
+repo_url = "https://github.com/colinhacks/zod.git"
+base_commit = "e30870369d5b8f31ff4d0130d4439fd997deb523"
+difficulty = "easy"
+estimated_loc = 65
+feature_area = "error diagnostics / path formatting"
+extension_point = "types.ZodObject"
+patch_checksum = "f76be7c6e6ac13c1ef347e801fcc190f677328df07cf581ed7b5ee4946c8fc4c"
+nop_expected_reward = 0.0
+oracle_expected_reward = 1.0
+fail_to_pass = "tests/fail_to_pass.json"
+pass_to_pass = "tests/pass_to_pass.json"
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = 600.0
+user = "root"
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 900.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 600.0
+workdir = "/repo"
+cpus = 2
+memory_mb = 2048
+
+[solution]

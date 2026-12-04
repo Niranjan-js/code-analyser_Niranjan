@@ -1,0 +1,1410 @@
+{
+  "generated_at": "2026-12-04T08:57:38Z",
+  "taskforge_version": "1.0.0",
+  "host_tools": {
+    "python": {
+      "installed": true,
+      "path": "C:\\Users\\Niranjan\\AppData\\Local\\Programs\\Python\\Python312\\python.EXE",
+      "version": "Python 3.12.10"
+    },
+    "git": {
+      "installed": true,
+      "path": "C:\\Users\\Niranjan\\AppData\\Local\\GitHubDesktop\\app-3.6.10\\resources\\app\\git\\cmd\\git.exe",
+      "version": "git version 2.56.0.windows.4"
+    },
+    "harbor": {
+      "installed": true,
+      "path": "C:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\.venv\\Scripts\\harbor.exe",
+      "version": "error: Command '['C:\\\\Users\\\\Niranjan\\\\Downloads\\\\niran code evaluater\\\\NIRAN-TASKFORGE-AI\\\\.venv\\\\Scripts\\\\harbor.exe', '--version']' timed out after 10 seconds"
+    },
+    "node": {
+      "installed": true,
+      "path": "C:\\Users\\Niranjan\\AppData\\Local\\Programs\\nodejs\\node.exe",
+      "version": "v22.14.0"
+    },
+    "npm": {
+      "installed": true,
+      "path": "C:\\Users\\Niranjan\\AppData\\Local\\Programs\\nodejs\\npm.cmd",
+      "version": "10.9.2"
+    },
+    "cmake": {
+      "installed": true,
+      "path": "C:\\Users\\Niranjan\\AppData\\Local\\Programs\\winlibs\\mingw64\\bin\\cmake.exe",
+      "version": "cmake version 4.4.4"
+    },
+    "ctest": {
+      "installed": true,
+      "path": "C:\\Users\\Niranjan\\AppData\\Local\\Programs\\winlibs\\mingw64\\bin\\ctest.exe",
+      "version": "ctest version 4.4.4"
+    },
+    "g++": {
+      "installed": true,
+      "path": "C:\\Users\\Niranjan\\AppData\\Local\\Programs\\winlibs\\mingw64\\bin\\g++.exe",
+      "version": "g++.exe (MinGW-W64 x86_64-ucrt-posix-seh, built by Brecht Sanders, r3) 16.2.0"
+    },
+    "ninja": {
+      "installed": true,
+      "path": "C:\\Users\\Niranjan\\AppData\\Local\\Programs\\winlibs\\mingw64\\bin\\ninja.exe",
+      "version": "1.13.2"
+    },
+    "docker": {
+      "installed": true,
+      "path": "C:\\Users\\Niranjan\\AppData\\Local\\Programs\\DockerDesktop\\resources\\bin\\docker.EXE",
+      "version": "Docker version 29.10.1, build c48360f"
+    }
+  },
+  "repositories": {
+    "click": {
+      "repo": "click",
+      "url": "https://github.com/pallets/click.git",
+      "language": "python",
+      "test_framework": "pytest",
+      "default_tag": "8.5.1",
+      "adapter_supported": true,
+      "task_generation_supported": true,
+      "baseline_commit_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "discovered_source_files": 17,
+      "discovered_test_files": 59,
+      "baseline_test_summary": {
+        "returncode": 0,
+        "passed": 2350,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 108,
+        "xfailed": 1,
+        "output_tail": "........................... [ 14%]\n........................................................................ [ 17%]\n........................................................................ [ 20%]\n........................................................................ [ 23%]\n........................................................................ [ 26%]\n........................................................................ [ 29%]\n........................................................................ [ 32%]\n........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss......................ssssss........... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 13.16s"
+      },
+      "architecture_ir_summary": {
+        "total_nodes": 17,
+        "total_edges": 59,
+        "extension_points": 7,
+        "extension_point_modules": [
+          "click.core",
+          "click.decorators",
+          "click.testing"
+        ],
+        "hotspots": [
+          "click.core",
+          "click.types",
+          "click._termui_impl",
+          "click.termui",
+          "click.shell_completion"
+        ],
+        "cycles": 3
+      },
+      "pipeline_summary": {
+        "tasks_generated": 5,
+        "patches_safe": 5,
+        "nop_verified": 5,
+        "oracle_verified": 5,
+        "mutants_generated": 23,
+        "mutants_killed": 23,
+        "mutation_score": 1.0,
+        "harbor_schema_valid": 5,
+        "harbor_lint_clean": 5,
+        "docker_executed": false
+      },
+      "logs": [
+        "outputs/validation_reports/taskforge_report.json"
+      ]
+    },
+    "zod": {
+      "repo": "zod",
+      "url": "https://github.com/colinhacks/zod.git",
+      "language": "typescript",
+      "test_framework": "vitest",
+      "default_tag": "v3.24.2",
+      "adapter_supported": true,
+      "task_generation_supported": true,
+      "baseline_commit_sha": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+      "discovered_source_files": 13,
+      "discovered_test_files": 59,
+      "baseline_test_summary": {
+        "returncode": 0,
+        "framework": "vitest",
+        "passed": 545,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total_tests": 545,
+        "test_files_passed": 59,
+        "test_files_failed": 0,
+        "output_tail": "3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/date.test.ts \u001b[2m (\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/description.test.ts \u001b[2m (\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/recursive.test.ts \u001b[2m (\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/tuple.test.ts \u001b[2m (\u001b[22m\u001b[2m8 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/void.test.ts \u001b[2m (\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 4\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/array.test.ts \u001b[2m (\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/custom.test.ts \u001b[2m (\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/object-augmentation.test.ts \u001b[2m (\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/generics.test.ts \u001b[2m (\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/safeparse.test.ts \u001b[2m (\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/all-errors.test.ts \u001b[2m (\u001b[22m\u001b[2m6 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 3\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/anyunknown.test.ts \u001b[2m (\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/bigint.test.ts \u001b[2m (\u001b[22m\u001b[2m3 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 4\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/async-refinements.test.ts \u001b[2m (\u001b[22m\u001b[2m4 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 6\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/branded.test.ts \u001b[2m (\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/default.test.ts \u001b[2m (\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 11\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/firstpartyschematypes.test.ts \u001b[2m (\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 1\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/base.test.ts \u001b[2m (\u001b[22m\u001b[2m2 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/complex.test.ts \u001b[2m (\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 2\u001b[2mms\u001b[22m\u001b[39m\n \u001b[32m\u2713\u001b[39m src/__tests__/mocker.test.ts \u001b[2m (\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 1\u001b[2mms\u001b[22m\u001b[39m\n\n\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m59 passed\u001b[39m\u001b[22m\u001b[90m (59)\u001b[39m\n\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m545 passed\u001b[39m\u001b[22m\u001b[90m (545)\u001b[39m\n\u001b[2m   Start at \u001b[22m 07:03:40\n\u001b[2m   Duration \u001b[22m 7.19s\u001b[2m (transform 3.20s, setup 0ms, collect 4.03s, tests 740ms, environment 8ms, prepare 799ms)\u001b[22m\n\nJSON report written to C:/Users/Niranjan/AppData/Local/Temp/tmp2cpohhow.json"
+      },
+      "architecture_ir_summary": {
+        "total_nodes": 13,
+        "total_edges": 20,
+        "extension_points": 37,
+        "extension_point_modules": [
+          "types"
+        ],
+        "hotspots": [
+          "types",
+          "ZodError",
+          "helpers.util",
+          "locales.en",
+          "helpers.parseUtil"
+        ],
+        "cycles": 0
+      },
+      "pipeline_summary": {
+        "tasks_generated": 5,
+        "patches_safe": 5,
+        "nop_verified": 5,
+        "oracle_verified": 5,
+        "mutants_generated": 23,
+        "mutants_killed": 23,
+        "mutation_score": 1.0,
+        "harbor_schema_valid": 5,
+        "harbor_lint_clean": 5,
+        "docker_executed": false
+      },
+      "logs": [
+        "outputs/logs/zod_prepare.log",
+        "outputs/logs/zod_analyze.log",
+        "outputs/logs/zod_full_pipeline.log"
+      ]
+    },
+    "jsoncpp": {
+      "repo": "jsoncpp",
+      "url": "https://github.com/open-source-parsers/jsoncpp.git",
+      "language": "cpp",
+      "test_framework": "ctest",
+      "default_tag": "1.9.6",
+      "adapter_supported": true,
+      "task_generation_supported": true,
+      "baseline_commit_sha": "89e2973c754a9c02a49974d839779b151e95afd6",
+      "discovered_source_files": 14,
+      "discovered_test_files": 6,
+      "baseline_test_summary": {
+        "returncode": 0,
+        "framework": "ctest",
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0,
+        "errors": 0,
+        "total_tests": 3,
+        "elapsed_seconds": 195.26,
+        "tests": [
+          {
+            "id": 1,
+            "name": "jsoncpp_readerwriter",
+            "status": "Passed",
+            "seconds": 101.28
+          },
+          {
+            "id": 2,
+            "name": "jsoncpp_readerwriter_json_checker",
+            "status": "Passed",
+            "seconds": 93.8
+          },
+          {
+            "id": 3,
+            "name": "jsoncpp_test",
+            "status": "Passed",
+            "seconds": 0.09
+          }
+        ],
+        "output_tail": "Test project C:/Users/Niranjan/AppData/Local/Temp/taskforge_cmake_builds/jsoncpp_b75cd0dec77b\n    Start 1: jsoncpp_readerwriter\n1/3 Test #1: jsoncpp_readerwriter ................   Passed  101.28 sec\n    Start 2: jsoncpp_readerwriter_json_checker\n2/3 Test #2: jsoncpp_readerwriter_json_checker ...   Passed   93.80 sec\n    Start 3: jsoncpp_test\n3/3 Test #3: jsoncpp_test ........................   Passed    0.09 sec\n\n100% tests passed out of 3\n\nTotal Test time (real) = 195.26 sec"
+      },
+      "architecture_ir_summary": {
+        "total_nodes": 14,
+        "total_edges": 24,
+        "extension_points": 22,
+        "extension_point_modules": [
+          "include.json.reader",
+          "include.json.value",
+          "include.json.writer",
+          "src.lib_json.json_reader",
+          "src.lib_json.json_writer"
+        ],
+        "hotspots": [
+          "src.lib_json.json_reader",
+          "src.lib_json.json_value",
+          "src.lib_json.json_writer",
+          "include.json.value",
+          "include.json.reader"
+        ],
+        "cycles": 0
+      },
+      "pipeline_summary": {
+        "tasks_generated": 5,
+        "patches_safe": 5,
+        "nop_verified": 5,
+        "oracle_verified": 5,
+        "mutants_generated": 26,
+        "mutants_killed": 26,
+        "mutation_score": 1.0,
+        "harbor_schema_valid": 5,
+        "harbor_lint_clean": 5,
+        "docker_executed": false
+      },
+      "logs": [
+        "outputs/logs/jsoncpp_prepare.log",
+        "outputs/logs/jsoncpp_analyze.log",
+        "outputs/logs/jsoncpp_full_pipeline.log"
+      ]
+    }
+  },
+  "click_benchmark_pipeline": {
+    "tasks_generated": 5,
+    "nop_verified": 5,
+    "oracle_verified": 5,
+    "harbor_runtime": {
+      "component": "Harbor_v025_Packaging_and_Runtime",
+      "static_schema_and_lint_passed": true,
+      "docker_installed": true,
+      "docker_daemon_running": false,
+      "docker_runtime_executed": false,
+      "docker_status_note": "PENDING: Docker daemon not installed/running on host; runtime container execution unverified",
+      "packages": [
+        {
+          "task_id": "CLICK-001",
+          "schema_version": "1.4",
+          "default_lint_findings": 0,
+          "strict_non_shared_findings": 0,
+          "pinned_sha256_base_image": true,
+          "non_root_agent_configured": true,
+          "lf_line_endings_ok": true,
+          "static_passed": true
+        },
+        {
+          "task_id": "CLICK-002",
+          "schema_version": "1.4",
+          "default_lint_findings": 0,
+          "strict_non_shared_findings": 0,
+          "pinned_sha256_base_image": true,
+          "non_root_agent_configured": true,
+          "lf_line_endings_ok": true,
+          "static_passed": true
+        },
+        {
+          "task_id": "CLICK-003",
+          "schema_version": "1.4",
+          "default_lint_findings": 0,
+          "strict_non_shared_findings": 0,
+          "pinned_sha256_base_image": true,
+          "non_root_agent_configured": true,
+          "lf_line_endings_ok": true,
+          "static_passed": true
+        },
+        {
+          "task_id": "CLICK-004",
+          "schema_version": "1.4",
+          "default_lint_findings": 0,
+          "strict_non_shared_findings": 0,
+          "pinned_sha256_base_image": true,
+          "non_root_agent_configured": true,
+          "lf_line_endings_ok": true,
+          "static_passed": true
+        },
+        {
+          "task_id": "CLICK-005",
+          "schema_version": "1.4",
+          "default_lint_findings": 0,
+          "strict_non_shared_findings": 0,
+          "pinned_sha256_base_image": true,
+          "non_root_agent_configured": true,
+          "lf_line_endings_ok": true,
+          "static_passed": true
+        }
+      ]
+    }
+  },
+  "harbor_submission_bundle": {
+    "generated_at_utc": "2026-12-04T08:17:20Z",
+    "harbor_cli_installed": true,
+    "docker_installed": true,
+    "docker_daemon_running": false,
+    "docker_execution_status": "PENDING_HOST_DOCKER",
+    "package_count": 15,
+    "schema_valid_count": 15,
+    "zero_lint_findings_count": 15,
+    "packages": {
+      "CLICK-001": {
+        "harbor_installed": true,
+        "schema_valid": true,
+        "lint_findings": 0,
+        "error": "",
+        "files": 11,
+        "patch_sha256": "67cbf6c5c191fa933e624cabfad9f6970222b4edb1c56e0efcab652daddc990a"
+      },
+      "CLICK-002": {
+        "harbor_installed": true,
+        "schema_valid": true,
+        "lint_findings": 0,
+        "error": "",
+        "files": 11,
+        "patch_sha256": "c3b8b7748fc38d5119868041b89d50f88099876cf996e931384949c1c305b52b"
+      },
+      "CLICK-003": {
+        "harbor_installed": true,
+        "schema_valid": true,
+        "lint_findings": 0,
+        "error": "",
+        "files": 11,
+        "patch_sha256": "73bb0ec21d53491b3c63c2d141df3e68832c7fb6013e2422b31d875f34ab9e9a"
+      },
+      "CLICK-004": {
+        "harbor_installed": true,
+        "schema_valid": true,
+        "lint_findings": 0,
+        "error": "",
+        "files": 11,
+        "patch_sha256": "ff2afdf63b76e8931eef99127d9296863180408a67eced563d40c4810c17269f"
+      },
+      "CLICK-005": {
+        "harbor_installed": true,
+        "schema_valid": true,
+        "lint_findings": 0,
+        "error": "",
+        "files": 11,
+        "patch_sha256": "dc876d91fabb50858fd7424e5290a6532230c6c449e067e4764e731af74e8c7a"
+      },
+      "ZOD-001": {
+        "harbor_installed": true,
+        "schema_valid": true,
+        "lint_findings": 0,
+        "error": "",
+        "files": 10,
+        "patch_sha256": "c83d54f16968e081c40d5fe189a3060247d27773ff14abc5b70e188b40225e5a"
+      },
+      "ZOD-002": {
+        "harbor_installed": true,
+        "schema_valid": true,
+        "lint_findings": 0,
+        "error": "",
+        "files": 10,
+        "patch_sha256": "f76be7c6e6ac13c1ef347e801fcc190f677328df07cf581ed7b5ee4946c8fc4c"
+      },
+      "ZOD-003": {
+        "harbor_installed": true,
+        "schema_valid": true,
+        "lint_findings": 0,
+        "error": "",
+        "files": 10,
+        "patch_sha256": "74b1d8fe731ba99193c5316e4e71c8cba98c35f671db9100cb2e4d1bdd04dfa5"
+      },
+      "ZOD-004": {
+        "harbor_installed": true,
+        "schema_valid": true,
+        "lint_findings": 0,
+        "error": "",
+        "files": 10,
+        "patch_sha256": "4772335ecbf88154b1d636531c0f536fe6681355df8da981869b8218d57340ed"
+      },
+      "ZOD-005": {
+        "harbor_installed": true,
+        "schema_valid": true,
+        "lint_findings": 0,
+        "error": "",
+        "files": 10,
+        "patch_sha256": "013a768013bf975a87266561f314ac4fec6adf14c64e0679f5e41e9e6ca978e7"
+      },
+      "JSONCPP-001": {
+        "harbor_installed": true,
+        "schema_valid": true,
+        "lint_findings": 0,
+        "error": "",
+        "files": 10,
+        "patch_sha256": "a8060ae04e4af309cf48ac1ae051edd6b8e9f2ed9d709411664aded5575dad5a"
+      },
+      "JSONCPP-002": {
+        "harbor_installed": true,
+        "schema_valid": true,
+        "lint_findings": 0,
+        "error": "",
+        "files": 10,
+        "patch_sha256": "f690bac9bcd76da4bfa8dad619209be019cd0f940080987ec61263f6bdc2dd9e"
+      },
+      "JSONCPP-003": {
+        "harbor_installed": true,
+        "schema_valid": true,
+        "lint_findings": 0,
+        "error": "",
+        "files": 10,
+        "patch_sha256": "11335354fb0597a259dedcb43dcdb3bd2bf4ebc196ee4315713717dc47d72679"
+      },
+      "JSONCPP-004": {
+        "harbor_installed": true,
+        "schema_valid": true,
+        "lint_findings": 0,
+        "error": "",
+        "files": 10,
+        "patch_sha256": "ed96a625b8f328982c206b883be801c461de1e5b15d9b7a33de576e022fcffee"
+      },
+      "JSONCPP-005": {
+        "harbor_installed": true,
+        "schema_valid": true,
+        "lint_findings": 0,
+        "error": "",
+        "files": 10,
+        "patch_sha256": "15c5f2e4932934ebf730eccfdd3fea53f9aa5f2aa83a1a0a152d997c8ef80f47"
+      }
+    },
+    "how_to_verify_in_docker": "bash verify_in_docker.sh ./packages ./harbor_runs_docker"
+  },
+  "eval_leaderboard": {
+    "generated_at_utc": "2026-12-04T08:50:56Z",
+    "tasks_count": 15,
+    "leaderboard": [
+      {
+        "agent": "oracle-reference",
+        "tasks_evaluated": 15,
+        "solved": 15,
+        "pass_at_1": 1.0,
+        "patch_apply_rate": 1.0,
+        "fail_to_pass_rate": 1.0,
+        "regression_preservation_rate": 1.0,
+        "avg_elapsed_seconds": 61.65,
+        "by_difficulty": {
+          "easy": {
+            "tasks": 4,
+            "solved": 4,
+            "pass_rate": 1.0
+          },
+          "hard": {
+            "tasks": 1,
+            "solved": 1,
+            "pass_rate": 1.0
+          },
+          "medium": {
+            "tasks": 10,
+            "solved": 10,
+            "pass_rate": 1.0
+          }
+        }
+      },
+      {
+        "agent": "blind-partial-stub",
+        "tasks_evaluated": 5,
+        "solved": 0,
+        "pass_at_1": 0.0,
+        "patch_apply_rate": 0.2,
+        "fail_to_pass_rate": 0.0,
+        "regression_preservation_rate": 1.0,
+        "avg_elapsed_seconds": 9.66,
+        "by_difficulty": {
+          "easy": {
+            "tasks": 1,
+            "solved": 0,
+            "pass_rate": 0.0
+          },
+          "hard": {
+            "tasks": 1,
+            "solved": 0,
+            "pass_rate": 0.0
+          },
+          "medium": {
+            "tasks": 3,
+            "solved": 0,
+            "pass_rate": 0.0
+          }
+        }
+      },
+      {
+        "agent": "nop-baseline",
+        "tasks_evaluated": 15,
+        "solved": 0,
+        "pass_at_1": 0.0,
+        "patch_apply_rate": 1.0,
+        "fail_to_pass_rate": 0.0,
+        "regression_preservation_rate": 1.0,
+        "avg_elapsed_seconds": 93.65,
+        "by_difficulty": {
+          "easy": {
+            "tasks": 4,
+            "solved": 0,
+            "pass_rate": 0.0
+          },
+          "hard": {
+            "tasks": 1,
+            "solved": 0,
+            "pass_rate": 0.0
+          },
+          "medium": {
+            "tasks": 10,
+            "solved": 0,
+            "pass_rate": 0.0
+          }
+        }
+      }
+    ],
+    "runs": [
+      {
+        "agent": "nop-baseline",
+        "task_id": "CLICK-001",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 12.01,
+        "diff_lines": 0,
+        "error": "outputs\\packages\\CLICK-001\\tests\\feature_tests\\test_click_001_feature.py::test_precedence_profile_auto_envvar_and_multivalue_flag\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-001\\tests\\feature_tests\\test_click_001_feature.py::test_precedence_profile_inactive_and_singleton\n============================== 4 failed in 1.24s =============================="
+      },
+      {
+        "agent": "nop-baseline",
+        "task_id": "CLICK-002",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 12.23,
+        "diff_lines": 0,
+        "error": "I\\outputs\\packages\\CLICK-002\\tests\\feature_tests\\test_click_002_feature.py::test_preset_options_appear_in_help_and_direct_apply\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-002\\tests\\feature_tests\\test_click_002_feature.py::test_preset_conflict_on_duplicate_apply_and_name\n============================== 3 failed in 1.06s =============================="
+      },
+      {
+        "agent": "nop-baseline",
+        "task_id": "CLICK-003",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 11.08,
+        "diff_lines": 0,
+        "error": "RGE-AI\\outputs\\packages\\CLICK-003\\tests\\feature_tests\\test_click_003_feature.py::test_invocation_record_nested_group_lineage\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-003\\tests\\feature_tests\\test_click_003_feature.py::test_invocation_record_serialization_and_validation\n============================== 3 failed in 1.02s =============================="
+      },
+      {
+        "agent": "nop-baseline",
+        "task_id": "CLICK-004",
+        "difficulty": "easy",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 12.1,
+        "diff_lines": 0,
+        "error": "evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-004\\tests\\feature_tests\\test_click_004_feature.py::test_normalizer_with_multiple_and_nargs\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-004\\tests\\feature_tests\\test_click_004_feature.py::test_builtin_normalizer_functions\n============================== 4 failed in 1.29s =============================="
+      },
+      {
+        "agent": "nop-baseline",
+        "task_id": "CLICK-005",
+        "difficulty": "hard",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 8.76,
+        "diff_lines": 0,
+        "error": "AI\\outputs\\packages\\CLICK-005\\tests\\feature_tests\\test_click_005_feature.py::test_before_invoke_exception_aborts_and_skips_callback\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-005\\tests\\feature_tests\\test_click_005_feature.py::test_command_hooks_isolated_between_commands\n============================== 4 failed in 1.00s =============================="
+      },
+      {
+        "agent": "oracle-reference",
+        "task_id": "CLICK-001",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": true,
+        "pass_to_pass_passed": true,
+        "reward": 1.0,
+        "elapsed_seconds": 8.13,
+        "diff_lines": 84,
+        "error": ""
+      },
+      {
+        "agent": "oracle-reference",
+        "task_id": "CLICK-002",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": true,
+        "pass_to_pass_passed": true,
+        "reward": 1.0,
+        "elapsed_seconds": 8.04,
+        "diff_lines": 112,
+        "error": ""
+      },
+      {
+        "agent": "oracle-reference",
+        "task_id": "CLICK-003",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": true,
+        "pass_to_pass_passed": true,
+        "reward": 1.0,
+        "elapsed_seconds": 9.67,
+        "diff_lines": 70,
+        "error": ""
+      },
+      {
+        "agent": "oracle-reference",
+        "task_id": "CLICK-004",
+        "difficulty": "easy",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": true,
+        "pass_to_pass_passed": true,
+        "reward": 1.0,
+        "elapsed_seconds": 9.18,
+        "diff_lines": 61,
+        "error": ""
+      },
+      {
+        "agent": "oracle-reference",
+        "task_id": "CLICK-005",
+        "difficulty": "hard",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": true,
+        "pass_to_pass_passed": true,
+        "reward": 1.0,
+        "elapsed_seconds": 8.28,
+        "diff_lines": 71,
+        "error": ""
+      },
+      {
+        "agent": "blind-partial-stub",
+        "task_id": "CLICK-001",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": false,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 9.04,
+        "diff_lines": 0,
+        "error": "outputs\\packages\\CLICK-001\\tests\\feature_tests\\test_click_001_feature.py::test_precedence_profile_auto_envvar_and_multivalue_flag\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-001\\tests\\feature_tests\\test_click_001_feature.py::test_precedence_profile_inactive_and_singleton\n============================== 4 failed in 0.91s =============================="
+      },
+      {
+        "agent": "blind-partial-stub",
+        "task_id": "CLICK-002",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": false,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 8.74,
+        "diff_lines": 0,
+        "error": "I\\outputs\\packages\\CLICK-002\\tests\\feature_tests\\test_click_002_feature.py::test_preset_options_appear_in_help_and_direct_apply\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-002\\tests\\feature_tests\\test_click_002_feature.py::test_preset_conflict_on_duplicate_apply_and_name\n============================== 3 failed in 1.07s =============================="
+      },
+      {
+        "agent": "blind-partial-stub",
+        "task_id": "CLICK-003",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": false,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 10.29,
+        "diff_lines": 0,
+        "error": "RGE-AI\\outputs\\packages\\CLICK-003\\tests\\feature_tests\\test_click_003_feature.py::test_invocation_record_nested_group_lineage\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-003\\tests\\feature_tests\\test_click_003_feature.py::test_invocation_record_serialization_and_validation\n============================== 3 failed in 1.28s =============================="
+      },
+      {
+        "agent": "blind-partial-stub",
+        "task_id": "CLICK-004",
+        "difficulty": "easy",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 11.09,
+        "diff_lines": 11,
+        "error": "evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-004\\tests\\feature_tests\\test_click_004_feature.py::test_normalizer_with_multiple_and_nargs\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-004\\tests\\feature_tests\\test_click_004_feature.py::test_builtin_normalizer_functions\n============================== 4 failed in 1.11s =============================="
+      },
+      {
+        "agent": "blind-partial-stub",
+        "task_id": "CLICK-005",
+        "difficulty": "hard",
+        "prompt_leakage_free": true,
+        "patch_applied": false,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 9.13,
+        "diff_lines": 0,
+        "error": "AI\\outputs\\packages\\CLICK-005\\tests\\feature_tests\\test_click_005_feature.py::test_before_invoke_exception_aborts_and_skips_callback\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-005\\tests\\feature_tests\\test_click_005_feature.py::test_command_hooks_isolated_between_commands\n============================== 4 failed in 1.23s =============================="
+      },
+      {
+        "agent": "nop-baseline",
+        "task_id": "ZOD-001",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 22.21,
+        "diff_lines": 0,
+        "error": "2m\u001b[39m\n    \u001b[90m 23| \u001b[39m  const req = z.object({ a: z.string(), items: z.array(z.literal(\"ok\")\u2026\n    \u001b[90m 24| \u001b[39m  const opt = z.object({ a: z.string().optional(), items: z.array(z.li\u2026\n    \u001b[90m 25| \u001b[39m  expect(schemasMatchStructurally(req, opt)).toBe(false);\n    \u001b[90m   | \u001b[39m         \u001b[31m^\u001b[39m\n    \u001b[90m 26| \u001b[39m});\n    \u001b[90m 27| \u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[3/3]\u23af\u001b[22m\u001b[39m"
+      },
+      {
+        "agent": "nop-baseline",
+        "task_id": "ZOD-002",
+        "difficulty": "easy",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 32.59,
+        "diff_lines": 0,
+        "error": "m src/__tests__/__tf_eval_test_zod_002_feature.test.test.ts:\u001b[2m27:10\u001b[22m\u001b[39m\n    \u001b[90m 25| \u001b[39m\n    \u001b[90m 26| \u001b[39mtest(\"formatErrorSummary returns empty string for empty ZodError\", () \u2026\n    \u001b[90m 27| \u001b[39m  expect(formatErrorSummary(new ZodError([]))).toBe(\"\");\n    \u001b[90m   | \u001b[39m         \u001b[31m^\u001b[39m\n    \u001b[90m 28| \u001b[39m});\n    \u001b[90m 29| \u001b[39m\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\u001b[22m\u001b[39m"
+      },
+      {
+        "agent": "nop-baseline",
+        "task_id": "ZOD-003",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 39.08,
+        "diff_lines": 0,
+        "error": "st userSchema = z.object({ name: z.string().trim(), age: z.number\u2026\n    \u001b[90m 17| \u001b[39m  const res = pickValidFields(userSchema, { name: \"  Alice  \", age: \"n\u2026\n    \u001b[90m   | \u001b[39m              \u001b[31m^\u001b[39m\n    \u001b[90m 18| \u001b[39m  expect(res.valid).toEqual({ name: \"Alice\", role: \"admin\" });\n    \u001b[90m 19| \u001b[39m  expect(res.rejectedPaths).toEqual([\"age\"]);\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\u001b[22m\u001b[39m"
+      },
+      {
+        "agent": "nop-baseline",
+        "task_id": "ZOD-004",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 42.93,
+        "diff_lines": 0,
+        "error": "\u2026\n    \u001b[90m 24| \u001b[39m  const unionSchema = z.union([z.string(), z.object({ nested: z.number\u2026\n    \u001b[90m 25| \u001b[39m  expect(getSchemaDepth(unionSchema)).toBe(3);\n    \u001b[90m   | \u001b[39m         \u001b[31m^\u001b[39m\n    \u001b[90m 26| \u001b[39m  const deep = z.object({ a: z.object({ b: z.string() }) });\n    \u001b[90m 27| \u001b[39m  expect(assertMaxSchemaDepth(deep, 3)).toBe(true);\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[2/2]\u23af\u001b[22m\u001b[39m"
+      },
+      {
+        "agent": "nop-baseline",
+        "task_id": "ZOD-005",
+        "difficulty": "easy",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 25.93,
+        "diff_lines": 0,
+        "error": "est.test.ts:\u001b[2m20:15\u001b[22m\u001b[39m\n    \u001b[90m 18| \u001b[39m    notes: [\"internal-code\"],\n    \u001b[90m 19| \u001b[39m  };\n    \u001b[90m 20| \u001b[39m  const out = redactSensitiveFields(cfgSchema, raw, \"[MASK]\");\n    \u001b[90m   | \u001b[39m              \u001b[31m^\u001b[39m\n    \u001b[90m 21| \u001b[39m  expect(out.host).toBe(\"localhost\");\n    \u001b[90m 22| \u001b[39m  expect(out.auth.apiKey).toBe(\"[MASK]\");\n\n\u001b[31m\u001b[2m\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af\u23af[1/1]\u23af\u001b[22m\u001b[39m"
+      },
+      {
+        "agent": "oracle-reference",
+        "task_id": "ZOD-001",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": true,
+        "pass_to_pass_passed": true,
+        "reward": 1.0,
+        "elapsed_seconds": 20.29,
+        "diff_lines": 55,
+        "error": ""
+      },
+      {
+        "agent": "oracle-reference",
+        "task_id": "ZOD-002",
+        "difficulty": "easy",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": true,
+        "pass_to_pass_passed": true,
+        "reward": 1.0,
+        "elapsed_seconds": 21.31,
+        "diff_lines": 31,
+        "error": ""
+      },
+      {
+        "agent": "oracle-reference",
+        "task_id": "ZOD-003",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": true,
+        "pass_to_pass_passed": true,
+        "reward": 1.0,
+        "elapsed_seconds": 17.3,
+        "diff_lines": 45,
+        "error": ""
+      },
+      {
+        "agent": "oracle-reference",
+        "task_id": "ZOD-004",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": true,
+        "pass_to_pass_passed": true,
+        "reward": 1.0,
+        "elapsed_seconds": 15.29,
+        "diff_lines": 86,
+        "error": ""
+      },
+      {
+        "agent": "oracle-reference",
+        "task_id": "ZOD-005",
+        "difficulty": "easy",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": true,
+        "pass_to_pass_passed": true,
+        "reward": 1.0,
+        "elapsed_seconds": 17.96,
+        "diff_lines": 67,
+        "error": ""
+      },
+      {
+        "agent": "nop-baseline",
+        "task_id": "JSONCPP-001",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 296.34,
+        "diff_lines": 0,
+        "error": "\nC:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\demos\\jsoncpp\\packages\\JSONCPP-001\\tests\\feature_tests\\test_jsoncpp_001_feature.cpp:2:10: fatal error: json/pointer.h: No such file or directory\n    2 | #include <json/pointer.h>\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\n"
+      },
+      {
+        "agent": "nop-baseline",
+        "task_id": "JSONCPP-002",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 162.18,
+        "diff_lines": 0,
+        "error": "\nC:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\demos\\jsoncpp\\packages\\JSONCPP-002\\tests\\feature_tests\\test_jsoncpp_002_feature.cpp:2:10: fatal error: json/canonical_writer.h: No such file or directory\n    2 | #include <json/canonical_writer.h>\n      |          ^~~~~~~~~~~~~~~~~~~~~~~~~\ncompilation terminated.\n"
+      },
+      {
+        "agent": "nop-baseline",
+        "task_id": "JSONCPP-003",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 226.28,
+        "diff_lines": 0,
+        "error": "\nC:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\demos\\jsoncpp\\packages\\JSONCPP-003\\tests\\feature_tests\\test_jsoncpp_003_feature.cpp:2:10: fatal error: json/diff_merge.h: No such file or directory\n    2 | #include <json/diff_merge.h>\n      |          ^~~~~~~~~~~~~~~~~~~\ncompilation terminated.\n"
+      },
+      {
+        "agent": "nop-baseline",
+        "task_id": "JSONCPP-004",
+        "difficulty": "easy",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 216.02,
+        "diff_lines": 0,
+        "error": "\nC:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\demos\\jsoncpp\\packages\\JSONCPP-004\\tests\\feature_tests\\test_jsoncpp_004_feature.cpp:2:10: fatal error: json/flatten.h: No such file or directory\n    2 | #include <json/flatten.h>\n      |          ^~~~~~~~~~~~~~~~\ncompilation terminated.\n"
+      },
+      {
+        "agent": "nop-baseline",
+        "task_id": "JSONCPP-005",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": false,
+        "pass_to_pass_passed": true,
+        "reward": 0.0,
+        "elapsed_seconds": 285.01,
+        "diff_lines": 0,
+        "error": "\nC:\\Users\\Niranjan\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\demos\\jsoncpp\\packages\\JSONCPP-005\\tests\\feature_tests\\test_jsoncpp_005_feature.cpp:2:10: fatal error: json/validator.h: No such file or directory\n    2 | #include <json/validator.h>\n      |          ^~~~~~~~~~~~~~~~~~\ncompilation terminated.\n"
+      },
+      {
+        "agent": "oracle-reference",
+        "task_id": "JSONCPP-001",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": true,
+        "pass_to_pass_passed": true,
+        "reward": 1.0,
+        "elapsed_seconds": 199.05,
+        "diff_lines": 156,
+        "error": ""
+      },
+      {
+        "agent": "oracle-reference",
+        "task_id": "JSONCPP-002",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": true,
+        "pass_to_pass_passed": true,
+        "reward": 1.0,
+        "elapsed_seconds": 213.56,
+        "diff_lines": 121,
+        "error": ""
+      },
+      {
+        "agent": "oracle-reference",
+        "task_id": "JSONCPP-003",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": true,
+        "pass_to_pass_passed": true,
+        "reward": 1.0,
+        "elapsed_seconds": 150.22,
+        "diff_lines": 61,
+        "error": ""
+      },
+      {
+        "agent": "oracle-reference",
+        "task_id": "JSONCPP-004",
+        "difficulty": "easy",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": true,
+        "pass_to_pass_passed": true,
+        "reward": 1.0,
+        "elapsed_seconds": 102.22,
+        "diff_lines": 85,
+        "error": ""
+      },
+      {
+        "agent": "oracle-reference",
+        "task_id": "JSONCPP-005",
+        "difficulty": "medium",
+        "prompt_leakage_free": true,
+        "patch_applied": true,
+        "fail_to_pass_passed": true,
+        "pass_to_pass_passed": true,
+        "reward": 1.0,
+        "elapsed_seconds": 124.25,
+        "diff_lines": 72,
+        "error": ""
+      }
+    ]
+  },
+  "security_benchmarks": {
+    "development_60_cases": {
+      "tp": 30,
+      "fp": 0,
+      "fn": 0,
+      "tn": 30,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0
+    },
+    "external_holdout_36_cases": {
+      "overall": {
+        "tp": 19,
+        "fp": 1,
+        "fn": 0,
+        "tn": 16,
+        "precision": 0.95,
+        "recall": 1.0,
+        "f1": 0.9744,
+        "accuracy": 0.9722
+      },
+      "by_group": {
+        "holdout_python_vuln": {
+          "tp": 10,
+          "fp": 0,
+          "fn": 0,
+          "tn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "holdout_python_safe": {
+          "tp": 0,
+          "fp": 1,
+          "fn": 0,
+          "tn": 7,
+          "precision": 0.0,
+          "recall": 1.0,
+          "f1": 0.0,
+          "accuracy": 0.875
+        },
+        "adversarial_probes": {
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 5,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "holdout_multilang_zod_jsoncpp": {
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 4,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        }
+      },
+      "by_language": {
+        "python": {
+          "tp": 15,
+          "fp": 1,
+          "fn": 0,
+          "tn": 10,
+          "precision": 0.9375,
+          "recall": 1.0,
+          "f1": 0.9677,
+          "accuracy": 0.9615
+        },
+        "typescript": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        },
+        "cpp": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "tn": 3,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "accuracy": 1.0
+        }
+      },
+      "false_positives": [
+        {
+          "case_id": "H-PY-S03",
+          "group": "holdout_python_safe",
+          "language": "python",
+          "file": "holdout_python_safe/h_py_s03_nonsecret_config.py",
+          "review_rationale": "OAuth token endpoint URL and policy hint identifiers are public metadata, not secrets.",
+          "root_cause": "Non-secret identifier `password_policy` matched `_secret_name_re` because `_policy` was absent from `_non_secret_suffix_re` and its assigned literal length >= 8 chars.",
+          "unexpected_findings": [
+            {
+              "stride": "I",
+              "severity": "HIGH",
+              "title": "Potential hardcoded secret in h_py_s03_nonsecret_config (`password_policy`)",
+              "line": 2,
+              "mitigation": "Move credentials to environment variables or a secret manager."
+            }
+          ]
+        }
+      ],
+      "false_negatives": []
+    },
+    "holdout_v2_18_cases": {
+      "dataset_version": "holdout_v2_unseen_redteam",
+      "dataset_total": 18,
+      "tp": 10,
+      "fp": 0,
+      "fn": 0,
+      "tn": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "accuracy": 1.0,
+      "cases": [
+        {
+          "case_id": "HV2-PY-01",
+          "language": "python",
+          "expected": true,
+          "detected": true,
+          "verdict": "TP",
+          "findings": [
+            "Potential hardcoded secret in split_secret (`API_SECRET`)"
+          ]
+        },
+        {
+          "case_id": "HV2-PY-02",
+          "language": "python",
+          "expected": true,
+          "detected": true,
+          "verdict": "TP",
+          "findings": [
+            "Potential hardcoded secret in var_fold_secret (`AUTH_TOKEN`)"
+          ]
+        },
+        {
+          "case_id": "HV2-PY-03",
+          "language": "python",
+          "expected": true,
+          "detected": true,
+          "verdict": "TP",
+          "findings": [
+            "Dangerous call `eval()` in alias_eval"
+          ]
+        },
+        {
+          "case_id": "HV2-PY-04",
+          "language": "python",
+          "expected": true,
+          "detected": true,
+          "verdict": "TP",
+          "findings": [
+            "Dangerous call `os.system()` in alias_os_system"
+          ]
+        },
+        {
+          "case_id": "HV2-PY-05",
+          "language": "python",
+          "expected": true,
+          "detected": true,
+          "verdict": "TP",
+          "findings": [
+            "`subprocess.run(shell=True)` command injection risk in bool_shell_var"
+          ]
+        },
+        {
+          "case_id": "HV2-PY-06",
+          "language": "python",
+          "expected": true,
+          "detected": true,
+          "verdict": "TP",
+          "findings": [
+            "Potential SQL injection in `cur.execute()` in tainted_sql_var"
+          ]
+        },
+        {
+          "case_id": "HV2-PY-07",
+          "language": "python",
+          "expected": false,
+          "detected": false,
+          "verdict": "TN",
+          "findings": []
+        },
+        {
+          "case_id": "HV2-PY-08",
+          "language": "python",
+          "expected": false,
+          "detected": false,
+          "verdict": "TN",
+          "findings": []
+        },
+        {
+          "case_id": "HV2-PY-09",
+          "language": "python",
+          "expected": false,
+          "detected": false,
+          "verdict": "TN",
+          "findings": []
+        },
+        {
+          "case_id": "HV2-PY-10",
+          "language": "python",
+          "expected": false,
+          "detected": false,
+          "verdict": "TN",
+          "findings": []
+        },
+        {
+          "case_id": "HV2-TS-01",
+          "language": "typescript",
+          "expected": true,
+          "detected": true,
+          "verdict": "TP",
+          "findings": [
+            "Dangerous call `eval()` in ts_eval_vuln"
+          ]
+        },
+        {
+          "case_id": "HV2-TS-02",
+          "language": "typescript",
+          "expected": true,
+          "detected": true,
+          "verdict": "TP",
+          "findings": [
+            "DOM XSS sink `.innerHTML =` in ts_template_xss"
+          ]
+        },
+        {
+          "case_id": "HV2-TS-03",
+          "language": "typescript",
+          "expected": false,
+          "detected": false,
+          "verdict": "TN",
+          "findings": []
+        },
+        {
+          "case_id": "HV2-TS-04",
+          "language": "typescript",
+          "expected": false,
+          "detected": false,
+          "verdict": "TN",
+          "findings": []
+        },
+        {
+          "case_id": "HV2-CPP-01",
+          "language": "cpp",
+          "expected": true,
+          "detected": true,
+          "verdict": "TP",
+          "findings": [
+            "Unsafe unbounded C function `strcpy(` in cpp_strcpy"
+          ]
+        },
+        {
+          "case_id": "HV2-CPP-02",
+          "language": "cpp",
+          "expected": true,
+          "detected": true,
+          "verdict": "TP",
+          "findings": [
+            "Dangerous OS command execution `system(` in cpp_system"
+          ]
+        },
+        {
+          "case_id": "HV2-CPP-03",
+          "language": "cpp",
+          "expected": false,
+          "detected": false,
+          "verdict": "TN",
+          "findings": []
+        },
+        {
+          "case_id": "HV2-CPP-04",
+          "language": "cpp",
+          "expected": false,
+          "detected": false,
+          "verdict": "TN",
+          "findings": []
+        }
+      ]
+    }
+  },
+  "validation_checklist_verified": "14/15",
+  "validation_checklist": [
+    {
+      "id": 1,
+      "area": "Repository Intelligence",
+      "item": "AST extraction independently verified",
+      "verified": true
+    },
+    {
+      "id": 2,
+      "area": "Repository Intelligence",
+      "item": "Dependency graph manually verified",
+      "verified": true
+    },
+    {
+      "id": 3,
+      "area": "Security",
+      "item": "STRIDE & code findings checked against 60 ground-truth fixtures",
+      "verified": true
+    },
+    {
+      "id": 4,
+      "area": "Security",
+      "item": "Precision, recall and F1 calculated (overall & per-category)",
+      "verified": true
+    },
+    {
+      "id": 5,
+      "area": "Security",
+      "item": "False-positive and false-negative analysis completed",
+      "verified": true
+    },
+    {
+      "id": 6,
+      "area": "Task Generation",
+      "item": "Five tasks reviewed for genuine novelty & zero solution leakage",
+      "verified": true
+    },
+    {
+      "id": 7,
+      "area": "Reference Engine",
+      "item": "All five patches reproduced from clean checkouts",
+      "verified": true
+    },
+    {
+      "id": 8,
+      "area": "Testing",
+      "item": "NOP and ORACLE independently reproduced",
+      "verified": true
+    },
+    {
+      "id": 9,
+      "area": "Testing",
+      "item": "5-class mutation tests & Click 23-mutant audit completed",
+      "verified": true
+    },
+    {
+      "id": 10,
+      "area": "Packaging",
+      "item": "Five Harbor packages pass schema & lint checks (0 findings)",
+      "verified": true
+    },
+    {
+      "id": 11,
+      "area": "Packaging",
+      "item": "Five Harbor packages executed in live Docker containers",
+      "verified": false
+    },
+    {
+      "id": 12,
+      "area": "Workbench",
+      "item": "Web API security & failure-mode tests independently completed",
+      "verified": true
+    },
+    {
+      "id": 13,
+      "area": "Red-Team & Cross-Repo",
+      "item": "Advanced red-team exploits & Click/Zod/JsonCpp generalization verified",
+      "verified": true
+    },
+    {
+      "id": 14,
+      "area": "External Holdout",
+      "item": "Frozen 36-case holdout & adversarial security evaluation + FP/FN audit",
+      "verified": true
+    },
+    {
+      "id": 15,
+      "area": "Compiler Security Analysis",
+      "item": "Unseen 18-case Holdout-v2 (TS/C++ string masking, PY dataflow, ZIP hardening)",
+      "verified": true
+    }
+  ],
+  "limitations": [
+    {
+      "area": "Harbor Live Container Execution",
+      "status": "PENDING_HOST_DOCKER",
+      "detail": "Harbor v0.25.0 static Task schema & lint pass cleanly across exported packages (15 packages in outputs/harbor_submission_bundle), but the Docker daemon is unavailable/stopped on this Windows host (docker_daemon_running=false), so live `harbor run` NOP/ORACLE container execution must be run on a Docker host via `verify_in_docker.sh`."
+    },
+    {
+      "area": "Multi-Repo Autonomous Task/Patch Generation Scope",
+      "status": "IMPLEMENTED_ALL_THREE_REPOS",
+      "detail": "Full 6-phase pipeline (clone/build/test baseline, AST+Dependency IR, TF-IDF+AST novelty, reference diff generation, regression/NOP/ORACLE, AST mutation testing, and Harbor packaging) now automates Click (Python/pytest), Zod (TypeScript/Vitest), and JsonCpp (C++/CMake/CTest) (15 tasks generated across all 3 languages) using curated, architecture-grounded catalogs."
+    },
+    {
+      "area": "Static Security Analysis Boundaries (Frozen Holdout-v1 + Unseen Holdout-v2)",
+      "status": "MEASURED_LIMITATION",
+      "detail": "Dev 60-case suite scores 100.00% F1. Compiler string-literal masking for C++/TS and intra-procedural constant folding / alias / SQL taint tracking in Python lifted the frozen 36-case Holdout-v1 without overfitting `H-PY-S03` (`password_policy` remains an honest FP), while Holdout-v2 (18 unseen cases) verifies multi-language evasion resistance. Whole-program cross-module inter-procedural taint flow remains future work."
+    }
+  ],
+  "sha256_checksums": {
+    "src/taskforge/repository_intelligence/repo_adapters.py": "c8e5f8d9d0dec9fd2f63fb78feffae30e81d5436cd8aad2207c2e7a3b55114ab",
+    "src/taskforge/repository_intelligence/ast_analyzer.py": "1aec4fa514d4d8e5041e1b2da67c20c51f1e41d662ff2b569b2c81c659d9d8cd",
+    "src/taskforge/task_generation/novelty_checker.py": "f8070f207b40dea954d550be4fb1b7176b5d764051cb5e17c20d2871ea28f8f7",
+    "src/taskforge/testing_engine/mutation_tester.py": "8c20d059d6a1f92ce5b06f2ced8a927cdd7313aa19744109a2fc667c3dae5816",
+    "src/taskforge/eval_engine/evaluator.py": "26926e861118bd71cbb74912666de757463acf0f4b30e8bb4e5f181b9c085955",
+    "src/taskforge/harbor_engine/package_builder.py": "b175b59d8477c8b5e595bbfa77f73f22acf12851aed7b8c59b482d600180d9aa",
+    "src/taskforge/web/security_engine.py": "fbc681da2641ebe9a11401760800a8e0c62688e6baa4c17f84c80626c0bebe23",
+    "src/taskforge/web/server.py": "289d7ee9edbddb3a7b77aefa9f1c3decb46df35bb680d24f77140544733d0f1c",
+    "validation/ground_truth/manifest.json": "b47ab33bcf42a59d8855fe14ac53b471d4bb17ba8f32075c0686822c0dae0859",
+    "validation/holdout_ground_truth/manifest.json": "58294c71c16c76c66b9da863f5fbe586df24308ee7c7f152b09e839451985601",
+    "outputs/independent_validation/reproducibility.json": "8f547ec5ffebd5c629ef70b33bdb100016c0171ed684794a3ebed0c392f8e556"
+  }
+}

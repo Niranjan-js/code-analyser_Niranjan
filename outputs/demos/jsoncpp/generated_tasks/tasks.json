@@ -1,0 +1,207 @@
+[
+  {
+    "task_id": "JSONCPP-001",
+    "title": "RFC 6901 JSON Pointer Lookup and Mutation",
+    "description": "JsonCpp currently supports `Json::Path` dot-notation queries (`%.key`), but lacks standard RFC 6901 slash-delimited JSON Pointer resolution with `~1` (`/`) and `~0` (`~`) unescaping.\n\nImplement `include/json/pointer.h` + `src/lib_json/json_pointer.cpp` (included from `json/json.h`):\n  - `Json::resolvePointer(const Value& root, const String& pointer, Value const*& out)` resolves empty `\"\"` to root and `/segment/0` tokens with RFC 6901 `~1`/`~0` unescaping.\n  - `Json::setPointer(Value& root, const String& pointer, const Value& value)` sets object members or existing/appendable array indices cleanly, returning `false` on malformed pointers.",
+    "feature_area": "rfc6901 json pointer navigation",
+    "extension_point": "include.json.value.Exception",
+    "acceptance_criteria": [
+      "Empty pointer '' resolves to root and rejects non-slash non-empty pointers cleanly",
+      "Escaped segments '~1' and '~0' unescape to '/' and '~' without ordering bugs",
+      "Array index segments index bounds safely and support setPointer writes"
+    ],
+    "test_strategy": "Compile standalone C++ test linked to JsonCpp exercising RFC 6901 vectors, escapes, and mutation.",
+    "novelty_evidence": [
+      "Target modules ['include/json/pointer.h', 'src/lib_json/json_pointer.cpp'] do not exist in baseline",
+      "Symbols ['resolvePointer', 'setPointer'] absent from production AST",
+      "Keywords ['resolvePointer', 'setPointer'] absent across 14 source files",
+      "Test functions ['jsoncpp_001_cpp_contract'] absent across 6 test files",
+      "Semantic similarity max=0.098 < 0.78 (nearest baseline concept: include/json/allocator.h)"
+    ],
+    "difficulty": "medium",
+    "estimated_loc": 130,
+    "base_commit": "89e2973c754a9c02a49974d839779b151e95afd6",
+    "repo_url": "https://github.com/open-source-parsers/jsoncpp.git",
+    "fail_to_pass_tests": [
+      "jsoncpp_001_cpp_contract"
+    ],
+    "pass_to_pass_tests": [
+      "jsoncpp_test"
+    ],
+    "archify_grounding": {
+      "file_path": "include/json/value.h",
+      "lineno": 68,
+      "hook_methods": [
+        "what",
+        "RuntimeError",
+        "LogicError",
+        "throwRuntimeError",
+        "throwLogicError"
+      ],
+      "init_params": [],
+      "llm_adapter": "deterministic-offline"
+    }
+  },
+  {
+    "task_id": "JSONCPP-002",
+    "title": "Deterministic Canonical JSON Serializer",
+    "description": "JsonCpp's existing `FastWriter` and `StreamWriterBuilder` serialize objects without configurable normalized compact canonicalization guarantees across nested object/array structures.\n\nImplement `include/json/canonical_writer.h` + `src/lib_json/json_canonical_writer.cpp` (included from `json/json.h`):\n  - `Json::CanonicalWriter` with `String write(const Value& root) const` and `bool escapeUnicode() const` produces single-line deterministic output with sorted object keys, minimal JSON string escaping, and no extraneous whitespace.",
+    "feature_area": "canonical serialization",
+    "extension_point": "include.json.writer.StreamWriterBuilder",
+    "acceptance_criteria": [
+      "Object keys are emitted deterministically in sorted lexicographic order at every depth",
+      "Strings escape quotes, backslashes, and control characters per RFC 8259",
+      "Booleans, null, integers, reals, and nested arrays serialize compactly without whitespace"
+    ],
+    "test_strategy": "Compile C++ feature tests comparing insertion-order-independent canonical outputs.",
+    "novelty_evidence": [
+      "Target modules ['include/json/canonical_writer.h', 'src/lib_json/json_canonical_writer.cpp'] do not exist in baseline",
+      "Symbols ['CanonicalWriter', 'writeCanonical'] absent from production AST",
+      "Keywords ['CanonicalWriter', 'writeCanonical'] absent across 14 source files",
+      "Test functions ['jsoncpp_002_cpp_contract'] absent across 6 test files",
+      "Semantic similarity max=0.160 < 0.78 (nearest baseline concept: include/json/writer.h)"
+    ],
+    "difficulty": "medium",
+    "estimated_loc": 120,
+    "base_commit": "89e2973c754a9c02a49974d839779b151e95afd6",
+    "repo_url": "https://github.com/open-source-parsers/jsoncpp.git",
+    "fail_to_pass_tests": [
+      "jsoncpp_002_cpp_contract"
+    ],
+    "pass_to_pass_tests": [
+      "jsoncpp_test"
+    ],
+    "archify_grounding": {
+      "file_path": "include/json/writer.h",
+      "lineno": 90,
+      "hook_methods": [
+        "newStreamWriter",
+        "write"
+      ],
+      "init_params": [],
+      "llm_adapter": "deterministic-offline"
+    }
+  },
+  {
+    "task_id": "JSONCPP-003",
+    "title": "RFC 7396 JSON Merge Patch Diff and Apply",
+    "description": "JsonCpp builds and parses JSON values independently, with no built-in RFC 7396 merge patch applicator or generator for updating configuration trees.\n\nImplement `include/json/diff_merge.h` + `src/lib_json/json_diff_merge.cpp` (included from `json/json.h`):\n  - `Json::applyMergePatch(Value& target, const Value& patch)` applies RFC 7396 semantics (null removes object keys, nested objects merge recursively, arrays/scalars replace cleanly).\n  - `Json::computeMergePatch(const Value& source, const Value& target)` derives the minimal merge patch.",
+    "feature_area": "rfc7396 merge patch & diff",
+    "extension_point": "include.json.reader.CharReaderBuilder",
+    "acceptance_criteria": [
+      "applyMergePatch merges nested object keys recursively and deletes keys mapped to Json::nullValue",
+      "Non-object patch replaces target value completely",
+      "computeMergePatch emits null removals for deleted keys and round-trips via applyMergePatch"
+    ],
+    "test_strategy": "Compile C++ feature test verifying RFC 7396 test vectors and round-trip compute+apply equivalence.",
+    "novelty_evidence": [
+      "Target modules ['include/json/diff_merge.h', 'src/lib_json/json_diff_merge.cpp'] do not exist in baseline",
+      "Symbols ['applyMergePatch', 'computeMergePatch'] absent from production AST",
+      "Keywords ['applyMergePatch', 'computeMergePatch'] absent across 14 source files",
+      "Test functions ['jsoncpp_003_cpp_contract'] absent across 6 test files",
+      "Semantic similarity max=0.083 < 0.78 (nearest baseline concept: include/json/version.h)"
+    ],
+    "difficulty": "medium",
+    "estimated_loc": 110,
+    "base_commit": "89e2973c754a9c02a49974d839779b151e95afd6",
+    "repo_url": "https://github.com/open-source-parsers/jsoncpp.git",
+    "fail_to_pass_tests": [
+      "jsoncpp_003_cpp_contract"
+    ],
+    "pass_to_pass_tests": [
+      "jsoncpp_test"
+    ],
+    "archify_grounding": {
+      "file_path": "include/json/reader.h",
+      "lineno": 314,
+      "hook_methods": [
+        "newCharReader"
+      ],
+      "init_params": [],
+      "llm_adapter": "deterministic-offline"
+    }
+  },
+  {
+    "task_id": "JSONCPP-004",
+    "title": "Hierarchical Json::Value Key Flattening",
+    "description": "Deeply nested `Json::Value` configurations often need flat key-value maps for environment overrides or diagnostics without writing ad-hoc recursive visitors.\n\nImplement `include/json/flatten.h` + `src/lib_json/json_flatten.cpp` (included from `json/json.h`):\n  - `Json::flattenJson(const Value& root, const String& separator = \".\")` returns `std::map<String, Value>` mapping scalar leaf nodes cleanly (`a.b`, `arr[0].id`).\n  - `Json::countJsonLeaves(const Value& root)` counts primitive/empty container leaves cleanly.",
+    "feature_area": "tree flattening & leaf metrics",
+    "extension_point": "include.json.value.ValueIteratorBase",
+    "acceptance_criteria": [
+      "Nested objects flatten into separator-delimited keys preserving scalar Value types",
+      "Arrays flatten with bracketed integer indices ('items[0].name')",
+      "Empty objects/arrays are handled safely without dropping entries or infinite recursion"
+    ],
+    "test_strategy": "Compile C++ feature test flattening nested objects, arrays, and empty containers.",
+    "novelty_evidence": [
+      "Target modules ['include/json/flatten.h', 'src/lib_json/json_flatten.cpp'] do not exist in baseline",
+      "Symbols ['flattenJson', 'countJsonLeaves'] absent from production AST",
+      "Keywords ['flattenJson', 'countJsonLeaves'] absent across 14 source files",
+      "Test functions ['jsoncpp_004_cpp_contract'] absent across 6 test files",
+      "Semantic similarity max=0.094 < 0.78 (nearest baseline concept: include/json/reader.h)"
+    ],
+    "difficulty": "easy",
+    "estimated_loc": 95,
+    "base_commit": "89e2973c754a9c02a49974d839779b151e95afd6",
+    "repo_url": "https://github.com/open-source-parsers/jsoncpp.git",
+    "fail_to_pass_tests": [
+      "jsoncpp_004_cpp_contract"
+    ],
+    "pass_to_pass_tests": [
+      "jsoncpp_test"
+    ],
+    "archify_grounding": {
+      "file_path": "include/json/value.h",
+      "lineno": 770,
+      "hook_methods": [
+        "key",
+        "index",
+        "name",
+        "JSONCPP_DEPRECATED",
+        "memberName"
+      ],
+      "init_params": [],
+      "llm_adapter": "deterministic-offline"
+    }
+  },
+  {
+    "task_id": "JSONCPP-005",
+    "title": "Declarative Object Shape Validation",
+    "description": "JsonCpp provides `Value::isMember` and typed predicates (`isInt`, `isString`), but no declarative validator for verifying required fields, field `ValueType`, and unexpected-key policies in one pass.\n\nImplement `include/json/validator.h` + `src/lib_json/json_validator.cpp` (included from `json/json.h`):\n  - `Json::SchemaFieldRule` describes `{ name, expectedType, required }`.\n  - `Json::JsonShapeValidator::validate(const Value& doc, const std::vector<SchemaFieldRule>& rules, bool strictUnknownKeys = false)` checks root objecthood, missing required keys, type compatibility, and returns a structured vector of human-readable error strings.",
+    "feature_area": "declarative object schema validation",
+    "extension_point": "include.json.writer.StreamWriter",
+    "acceptance_criteria": [
+      "Non-object inputs report an explicit error when rules are provided",
+      "Missing required keys and mismatched ValueTypes (allowing int->real widening optionally) report exact field names",
+      "strictUnknownKeys=true flags keys absent from the declared SchemaFieldRule list"
+    ],
+    "test_strategy": "Compile C++ feature test covering valid payloads, missing required keys, wrong types, and strict mode.",
+    "novelty_evidence": [
+      "Target modules ['include/json/validator.h', 'src/lib_json/json_validator.cpp'] do not exist in baseline",
+      "Symbols ['SchemaFieldRule', 'JsonShapeValidator'] absent from production AST",
+      "Keywords ['SchemaFieldRule', 'JsonShapeValidator'] absent across 14 source files",
+      "Test functions ['jsoncpp_005_cpp_contract'] absent across 6 test files",
+      "Semantic similarity max=0.116 < 0.78 (nearest baseline concept: include/json/reader.h)"
+    ],
+    "difficulty": "medium",
+    "estimated_loc": 105,
+    "base_commit": "89e2973c754a9c02a49974d839779b151e95afd6",
+    "repo_url": "https://github.com/open-source-parsers/jsoncpp.git",
+    "fail_to_pass_tests": [
+      "jsoncpp_005_cpp_contract"
+    ],
+    "pass_to_pass_tests": [
+      "jsoncpp_test"
+    ],
+    "archify_grounding": {
+      "file_path": "include/json/writer.h",
+      "lineno": 42,
+      "hook_methods": [
+        "write",
+        "newStreamWriter"
+      ],
+      "init_params": [],
+      "llm_adapter": "deterministic-offline"
+    }
+  }
+]

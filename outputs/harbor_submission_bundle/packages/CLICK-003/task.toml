@@ -1,0 +1,45 @@
+schema_version = "1.4"
+
+[task]
+name = "niran-taskforge/click-003"
+version = "1.0.0"
+description = "Structured Command Invocation Metadata — context / invocation tracing (click.core.Context)"
+keywords = ["click", "python", "feature-development", "niran-taskforge"]
+
+[[task.authors]]
+name = "NIRAN Team"
+
+[metadata]
+task_id = "CLICK-003"
+title = "Structured Command Invocation Metadata"
+repo_url = "https://github.com/pallets/click.git"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+difficulty = "medium"
+estimated_loc = 110
+feature_area = "context / invocation tracing"
+extension_point = "click.core.Context"
+patch_checksum = "73bb0ec21d53491b3c63c2d141df3e68832c7fb6013e2422b31d875f34ab9e9a"
+nop_expected_reward = 0.0
+oracle_expected_reward = 1.0
+fail_to_pass = "tests/fail_to_pass.json"
+pass_to_pass = "tests/pass_to_pass.json"
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = 600.0
+user = "root"
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 900.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 600.0
+workdir = "/repo"
+cpus = 2
+memory_mb = 2048
+
+[solution]

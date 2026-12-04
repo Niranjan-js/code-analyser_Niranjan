@@ -1,0 +1,5 @@
+[
+  "/tests/feature_tests/test_click_003_feature.py::test_invocation_record_sources_cli_env_default",
+  "/tests/feature_tests/test_click_003_feature.py::test_invocation_record_nested_group_lineage",
+  "/tests/feature_tests/test_click_003_feature.py::test_invocation_record_serialization_and_validation"
+]

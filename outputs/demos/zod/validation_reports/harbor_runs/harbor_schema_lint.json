@@ -1,0 +1,32 @@
+{
+  "ZOD-001": {
+    "harbor_installed": true,
+    "schema_valid": true,
+    "lint_findings": [],
+    "error": ""
+  },
+  "ZOD-002": {
+    "harbor_installed": true,
+    "schema_valid": true,
+    "lint_findings": [],
+    "error": ""
+  },
+  "ZOD-003": {
+    "harbor_installed": true,
+    "schema_valid": true,
+    "lint_findings": [],
+    "error": ""
+  },
+  "ZOD-004": {
+    "harbor_installed": true,
+    "schema_valid": true,
+    "lint_findings": [],
+    "error": ""
+  },
+  "ZOD-005": {
+    "harbor_installed": true,
+    "schema_valid": true,
+    "lint_findings": [],
+    "error": ""
+  }
+}

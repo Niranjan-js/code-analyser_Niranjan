@@ -1,0 +1,140 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..95a4a65 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -27,6 +27,10 @@ from .decorators import pass_context as pass_context
+ from .decorators import pass_obj as pass_obj
+ from .decorators import password_option as password_option
+ from .decorators import version_option as version_option
++from .presets import apply_preset as apply_preset
++from .presets import preset as preset
++from .presets import Preset as Preset
++from .presets import PresetConflictError as PresetConflictError
+ from .exceptions import Abort as Abort
+ from .exceptions import BadArgumentUsage as BadArgumentUsage
+ from .exceptions import BadOptionUsage as BadOptionUsage
+diff --git a/src/click/decorators.py b/src/click/decorators.py
+index 0c7b6c4..07fea87 100644
+--- a/src/click/decorators.py
++++ b/src/click/decorators.py
+@@ -12,6 +12,8 @@ from .core import Group
+ from .core import Option
+ from .core import Parameter
+ from .globals import get_current_context
++from .presets import apply_preset as apply_preset
++from .presets import preset as preset
+ from .utils import echo
+ 
+ if t.TYPE_CHECKING:
+diff --git a/src/click/presets.py b/src/click/presets.py
+new file mode 100644
+index 0000000..7cfec9a
+--- /dev/null
++++ b/src/click/presets.py
+@@ -0,0 +1,106 @@
++from __future__ import annotations
++
++import typing as t
++
++if t.TYPE_CHECKING:
++    from .core import Command
++    from .core import Parameter
++
++
++class PresetConflictError(Exception):
++    """Raised when a preset name collides or is applied twice to one target."""
++
++
++def _clone_param(param: Parameter) -> Parameter:
++    import copy
++
++    return copy.deepcopy(param)
++
++
++class Preset:
++    """Reusable named bundle of Click Option and Argument definitions."""
++
++    _registry: dict[str, Preset] = {}
++
++    def __init__(self, name: str) -> None:
++        if not name or not isinstance(name, str):
++            raise ValueError("Preset name must be a non-empty string.")
++        if name in Preset._registry:
++            raise PresetConflictError(f"Preset {name!r} is already registered.")
++        self.name = name
++        self._params: list[Parameter] = []
++        Preset._registry[name] = self
++
++    def include(self, func: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
++        from .core import Command
++
++        if isinstance(func, Command):
++            # Command.params are stored top-down; reverse so decorator order matches.
++            self._params.extend(_clone_param(p) for p in reversed(func.params))
++            return func
++
++        click_params = getattr(func, "__click_params__", None)
++        if click_params:
++            self._params.extend(_clone_param(p) for p in click_params)
++        return func
++
++    def apply(self, target: t.Any) -> t.Any:
++        from .core import Command
++
++        applied: set[str] = getattr(target, "_click_applied_presets", set())
++        if self.name in applied:
++            target_name = getattr(target, "name", None) or getattr(
++                target, "__name__", repr(target)
++            )
++            raise PresetConflictError(
++                f"Preset {self.name!r} is already applied to {target_name!r}."
++            )
++        new_applied = set(applied)
++        new_applied.add(self.name)
++        setattr(target, "_click_applied_presets", new_applied)
++
++        if isinstance(target, Command):
++            existing = {p.name for p in target.params}
++            for param in reversed(self._params):
++                cloned = _clone_param(param)
++                if cloned.name not in existing:
++                    target.params.append(cloned)
++            return target
++
++        if not hasattr(target, "__click_params__"):
++            target.__click_params__ = []
++        target.__click_params__.extend(_clone_param(p) for p in self._params)
++        return target
++
++    @classmethod
++    def get(cls, name: str) -> Preset:
++        if name not in cls._registry:
++            raise KeyError(f"No preset named {name!r} is registered.")
++        return cls._registry[name]
++
++    @classmethod
++    def clear_registry(cls) -> None:
++        cls._registry.clear()
++
++
++def preset(name: str) -> t.Callable[[t.Callable[..., t.Any]], t.Callable[..., t.Any]]:
++    """Decorator factory that registers a Preset from a stub function's parameters."""
++    p = Preset(name)
++
++    def decorator(func: t.Callable[..., t.Any]) -> t.Callable[..., t.Any]:
++        return p.include(func)
++
++    return decorator
++
++
++def apply_preset(cmd_or_name: t.Any, name: str | None = None) -> t.Any:
++    """Either a decorator ``@apply_preset('auth')`` or ``apply_preset(cmd, 'auth')``."""
++    if name is not None:
++        return Preset.get(name).apply(cmd_or_name)
++
++    preset_name = cmd_or_name
++
++    def decorator(target: t.Any) -> t.Any:
++        return Preset.get(preset_name).apply(target)
++
++    return decorator

@@ -1,0 +1,45 @@
+diff --git a/src/external.ts b/src/external.ts
+index 002e17d..2c31847 100644
+--- a/src/external.ts
++++ b/src/external.ts
+@@ -4,3 +4,4 @@ export * from "./helpers/typeAliases";
+ export * from "./helpers/util";
+ export * from "./types";
+ export * from "./ZodError";
++export * from "./helpers/errorFormatter";
+diff --git a/src/helpers/errorFormatter.ts b/src/helpers/errorFormatter.ts
+new file mode 100644
+index 0000000..5fe6101
+--- /dev/null
++++ b/src/helpers/errorFormatter.ts
+@@ -0,0 +1,30 @@
++import type { ZodError } from "../ZodError";
++
++export function groupIssuesByPath(error: ZodError<any>): Record<string, string[]> {
++  const grouped: Record<string, string[]> = {};
++  for (const issue of error.issues) {
++    const key = issue.path && issue.path.length > 0 ? issue.path.join(".") : "<root>";
++    if (!grouped[key]) grouped[key] = [];
++    grouped[key].push(issue.message);
++  }
++  return grouped;
++}
++
++export function formatErrorSummary(error: ZodError<any>, separator = "; "): string {
++  if (!error.issues || error.issues.length === 0) return "";
++  const parts: string[] = [];
++  for (const issue of error.issues) {
++    const pathLabel = issue.path && issue.path.length > 0 ? issue.path.join(".") : "<root>";
++    parts.push(`${pathLabel}: ${issue.message}`);
++  }
++  return parts.join(separator);
++}
++
++export function countIssuesByCode(error: ZodError<any>): Record<string, number> {
++  const counts: Record<string, number> = {};
++  for (const issue of error.issues) {
++    const code = String(issue.code);
++    counts[code] = (counts[code] || 0) + 1;
++  }
++  return counts;
++}

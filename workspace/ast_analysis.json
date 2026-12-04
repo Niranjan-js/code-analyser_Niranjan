@@ -1,0 +1,6542 @@
+{
+  "modules": [
+    {
+      "path": "src/click/__init__.py",
+      "module_name": "click",
+      "is_package": true,
+      "loc": 144,
+      "complexity": 8,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "__getattr__",
+          "lineno": 76,
+          "end_lineno": 144,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "name"
+          ],
+          "kwonlyargs": [],
+          "complexity": 7,
+          "docstring": ""
+        }
+      ],
+      "classes": [],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "click.core",
+        "click.core.Argument",
+        "click.core.Command",
+        "click.core.CommandCollection",
+        "click.core.Context",
+        "click.core.Group",
+        "click.core.Option",
+        "click.core.Parameter",
+        "click.core.ParameterSource",
+        "click.core._BaseCommand",
+        "click.core._MultiCommand",
+        "click.decorators",
+        "click.decorators.argument",
+        "click.decorators.command",
+        "click.decorators.confirmation_option",
+        "click.decorators.custom_version_option",
+        "click.decorators.group",
+        "click.decorators.help_option",
+        "click.decorators.make_pass_decorator",
+        "click.decorators.option",
+        "click.decorators.pass_context",
+        "click.decorators.pass_obj",
+        "click.decorators.password_option",
+        "click.decorators.version_option",
+        "click.exceptions",
+        "click.exceptions.Abort",
+        "click.exceptions.BadArgumentUsage",
+        "click.exceptions.BadOptionUsage",
+        "click.exceptions.BadParameter",
+        "click.exceptions.ClickException",
+        "click.exceptions.FileError",
+        "click.exceptions.MissingParameter",
+        "click.exceptions.NoSuchCommand",
+        "click.exceptions.NoSuchOption",
+        "click.exceptions.UsageError",
+        "click.formatting",
+        "click.formatting.HelpFormatter",
+        "click.formatting.wrap_text",
+        "click.globals",
+        "click.globals.get_current_context",
+        "click.parser",
+        "click.parser._OptionParser",
+        "click.termui",
+        "click.termui.clear",
+        "click.termui.confirm",
+        "click.termui.echo_via_pager",
+        "click.termui.edit",
+        "click.termui.get_pager_file",
+        "click.termui.getchar",
+        "click.termui.launch",
+        "click.termui.pause",
+        "click.termui.progressbar",
+        "click.termui.prompt",
+        "click.termui.secho",
+        "click.termui.style",
+        "click.termui.unstyle",
+        "click.types",
+        "click.types.BOOL",
+        "click.types.Choice",
+        "click.types.DateTime",
+        "click.types.FLOAT",
+        "click.types.File",
+        "click.types.FloatRange",
+        "click.types.INT",
+        "click.types.IntRange",
+        "click.types.ParamType",
+        "click.types.Path",
+        "click.types.STRING",
+        "click.types.Tuple",
+        "click.types.UNPROCESSED",
+        "click.types.UUID",
+        "click.utils",
+        "click.utils._get_binary_stream",
+        "click.utils._get_text_stream",
+        "click.utils.echo",
+        "click.utils.format_filename",
+        "click.utils.get_app_dir",
+        "click.utils.open_file",
+        "importlib.metadata",
+        "warnings"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "src/click/_compat.py",
+      "module_name": "click._compat",
+      "is_package": false,
+      "loc": 590,
+      "complexity": 117,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "_make_text_stream",
+          "lineno": 22,
+          "end_lineno": 40,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "stream",
+            "encoding",
+            "errors",
+            "force_readable",
+            "force_writable"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": ""
+        },
+        {
+          "name": "is_ascii_encoding",
+          "lineno": 43,
+          "end_lineno": 48,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "encoding"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Checks if a given encoding is ascii."
+        },
+        {
+          "name": "get_best_encoding",
+          "lineno": 51,
+          "end_lineno": 56,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "stream"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": "Returns the default stream encoding if not found."
+        },
+        {
+          "name": "_is_binary_reader",
+          "lineno": 154,
+          "end_lineno": 158,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "stream",
+            "default"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "_is_binary_writer",
+          "lineno": 163,
+          "end_lineno": 173,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "stream",
+            "default"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": ""
+        },
+        {
+          "name": "_find_binary_reader",
+          "lineno": 176,
+          "end_lineno": 191,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "stream"
+          ],
+          "kwonlyargs": [],
+          "complexity": 4,
+          "docstring": ""
+        },
+        {
+          "name": "_find_binary_writer",
+          "lineno": 194,
+          "end_lineno": 209,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "stream"
+          ],
+          "kwonlyargs": [],
+          "complexity": 4,
+          "docstring": ""
+        },
+        {
+          "name": "_stream_is_misconfigured",
+          "lineno": 212,
+          "end_lineno": 218,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "stream"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "A stream is misconfigured if its encoding is ASCII."
+        },
+        {
+          "name": "_is_compat_stream_attr",
+          "lineno": 221,
+          "end_lineno": 227,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "stream",
+            "attr",
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": "A stream attribute is compatible if it is equal to the\ndesired value or the desired value is unset and the attribute\nhas a value."
+        },
+        {
+          "name": "_is_compatible_text_stream",
+          "lineno": 230,
+          "end_lineno": 238,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "stream",
+            "encoding",
+            "errors"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Check if a stream's encoding and errors attributes are\ncompatible with the desired values."
+        },
+        {
+          "name": "_force_correct_text_stream",
+          "lineno": 241,
+          "end_lineno": 284,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "text_stream",
+            "encoding",
+            "errors",
+            "is_binary",
+            "find_binary",
+            "force_readable",
+            "force_writable"
+          ],
+          "kwonlyargs": [],
+          "complexity": 7,
+          "docstring": ""
+        },
+        {
+          "name": "_force_correct_text_reader",
+          "lineno": 287,
+          "end_lineno": 300,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "text_reader",
+            "encoding",
+            "errors",
+            "force_readable"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "_force_correct_text_writer",
+          "lineno": 303,
+          "end_lineno": 316,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "text_writer",
+            "encoding",
+            "errors",
+            "force_writable"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "get_binary_stdin",
+          "lineno": 319,
+          "end_lineno": 323,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "get_binary_stdout",
+          "lineno": 326,
+          "end_lineno": 330,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "get_binary_stderr",
+          "lineno": 333,
+          "end_lineno": 337,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "get_text_stdin",
+          "lineno": 340,
+          "end_lineno": 344,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "encoding",
+            "errors"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "get_text_stdout",
+          "lineno": 347,
+          "end_lineno": 351,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "encoding",
+            "errors"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "get_text_stderr",
+          "lineno": 354,
+          "end_lineno": 358,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "encoding",
+            "errors"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "_wrap_io_open",
+          "lineno": 361,
+          "end_lineno": 371,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "file",
+            "mode",
+            "encoding",
+            "errors"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Handles not passing ``encoding`` and ``errors`` in binary mode."
+        },
+        {
+          "name": "open_stream",
+          "lineno": 374,
+          "end_lineno": 452,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "filename",
+            "mode",
+            "encoding",
+            "errors",
+            "atomic"
+          ],
+          "kwonlyargs": [],
+          "complexity": 21,
+          "docstring": ""
+        },
+        {
+          "name": "strip_ansi",
+          "lineno": 491,
+          "end_lineno": 492,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "_is_jupyter_kernel_output",
+          "lineno": 495,
+          "end_lineno": 499,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "stream"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "should_strip_ansi",
+          "lineno": 502,
+          "end_lineno": 513,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "stream",
+            "color"
+          ],
+          "kwonlyargs": [],
+          "complexity": 5,
+          "docstring": ""
+        },
+        {
+          "name": "term_len",
+          "lineno": 536,
+          "end_lineno": 537,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "x"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "isatty",
+          "lineno": 540,
+          "end_lineno": 544,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "stream"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "_make_cached_stream_func",
+          "lineno": 547,
+          "end_lineno": 572,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "src_func",
+            "wrapper_func"
+          ],
+          "kwonlyargs": [],
+          "complexity": 5,
+          "docstring": ""
+        }
+      ],
+      "classes": [
+        {
+          "name": "_NonClosingTextIOWrapper",
+          "lineno": 59,
+          "end_lineno": 82,
+          "bases": [
+            "io.TextIOWrapper"
+          ],
+          "methods": [
+            "__init__",
+            "__del__",
+            "isatty"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "stream",
+              "encoding",
+              "errors",
+              "force_readable",
+              "force_writable",
+              "**extra"
+            ],
+            "__del__": [
+              "self"
+            ],
+            "isatty": [
+              "self"
+            ]
+          },
+          "complexity": 4,
+          "decorators": []
+        },
+        {
+          "name": "_FixupStream",
+          "lineno": 85,
+          "end_lineno": 151,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "__getattr__",
+            "read1",
+            "readable",
+            "writable",
+            "seekable"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "stream",
+              "force_readable",
+              "force_writable"
+            ],
+            "__getattr__": [
+              "self",
+              "name"
+            ],
+            "read1": [
+              "self",
+              "size"
+            ],
+            "readable": [
+              "self"
+            ],
+            "writable": [
+              "self"
+            ],
+            "seekable": [
+              "self"
+            ]
+          },
+          "complexity": 16,
+          "decorators": []
+        },
+        {
+          "name": "_AtomicFile",
+          "lineno": 455,
+          "end_lineno": 488,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "name",
+            "close",
+            "__getattr__",
+            "__enter__",
+            "__exit__",
+            "__repr__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "f",
+              "tmp_filename",
+              "real_filename"
+            ],
+            "name": [
+              "self"
+            ],
+            "close": [
+              "self",
+              "delete"
+            ],
+            "__getattr__": [
+              "self",
+              "name"
+            ],
+            "__enter__": [
+              "self"
+            ],
+            "__exit__": [
+              "self",
+              "exc_type",
+              "exc_value",
+              "tb"
+            ],
+            "__repr__": [
+              "self"
+            ]
+          },
+          "complexity": 8,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "click._winconsole",
+        "click._winconsole._get_windows_console_stream",
+        "codecs",
+        "collections.abc",
+        "errno",
+        "io",
+        "locale",
+        "os",
+        "random",
+        "re",
+        "sys",
+        "types",
+        "types.TracebackType",
+        "typing",
+        "weakref",
+        "weakref.WeakKeyDictionary"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "src/click/_termui_impl.py",
+      "module_name": "click._termui_impl",
+      "is_package": false,
+      "loc": 970,
+      "complexity": 169,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "_resolve_pager_command",
+          "lineno": 423,
+          "end_lineno": 446,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "cmd_parts"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": "Resolve a pager ``argv`` to an absolute command path and its parameters.\n\nThe command is looked up with :func:`shutil.which`, which the\n:mod:`subprocess` docs recommend on every platform for an unqual"
+        },
+        {
+          "name": "_pager_contextmanager",
+          "lineno": 449,
+          "end_lineno": 491,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "color"
+          ],
+          "kwonlyargs": [],
+          "complexity": 10,
+          "docstring": "Decide what method to use for paging through text."
+        },
+        {
+          "name": "get_pager_file",
+          "lineno": 495,
+          "end_lineno": 515,
+          "is_async": false,
+          "decorators": [
+            "contextlib.contextmanager"
+          ],
+          "args": [
+            "color"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Context manager.\n\nYields a writable file-like object which can be used as an output pager.\n\n.. versionadded:: 8.4.0\n\n:param color: controls if the pager supports ANSI colors or not.  The\n             "
+        },
+        {
+          "name": "_less_uses_raw_mode",
+          "lineno": 518,
+          "end_lineno": 543,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "less_env",
+            "cmd_params"
+          ],
+          "kwonlyargs": [],
+          "complexity": 8,
+          "docstring": "Detect a raw-control-characters request in a ``less`` invocation.\n\nParses the tokens of the ``LESS`` environment variable and the command\nline: only short-option clusters (``-R``, ``-rX``, ``-XrY``) a"
+        },
+        {
+          "name": "_pipepager",
+          "lineno": 547,
+          "end_lineno": 630,
+          "is_async": false,
+          "decorators": [
+            "contextlib.contextmanager"
+          ],
+          "args": [
+            "cmd_path",
+            "cmd_params",
+            "color"
+          ],
+          "kwonlyargs": [],
+          "complexity": 12,
+          "docstring": "Page through text by feeding it to another program.\n\nInvokes the pager via :class:`subprocess.Popen` with an ``argv`` list.\n\nInvoking a pager through this might support colors: if piping to\n``less`` a"
+        },
+        {
+          "name": "_tempfilepager",
+          "lineno": 634,
+          "end_lineno": 665,
+          "is_async": false,
+          "decorators": [
+            "contextlib.contextmanager"
+          ],
+          "args": [
+            "cmd_path",
+            "cmd_params",
+            "color"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": "Page through text by invoking a program on a temporary file.\n\nUsed as the primary pager strategy on Windows (where piping to\n``more`` adds spurious ``\\r\\n``), and as a fallback on other\nplatforms. The"
+        },
+        {
+          "name": "_nullpager",
+          "lineno": 669,
+          "end_lineno": 678,
+          "is_async": false,
+          "decorators": [
+            "contextlib.contextmanager"
+          ],
+          "args": [
+            "stream",
+            "color"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": "Simply print unformatted text. This is the ultimate fallback.\n\nThe stream comes from elsewhere (typically ``sys.stdout``), so its lifecycle\nis left untouched: :class:`_PagerWriter` never closes what i"
+        },
+        {
+          "name": "open_url",
+          "lineno": 797,
+          "end_lineno": 864,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "url",
+            "wait",
+            "locate"
+          ],
+          "kwonlyargs": [],
+          "complexity": 20,
+          "docstring": ""
+        },
+        {
+          "name": "_translate_ch_to_exc",
+          "lineno": 867,
+          "end_lineno": 875,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "ch"
+          ],
+          "kwonlyargs": [],
+          "complexity": 6,
+          "docstring": ""
+        }
+      ],
+      "classes": [
+        {
+          "name": "ProgressBar",
+          "lineno": 43,
+          "end_lineno": 380,
+          "bases": [
+            "t.Generic[V]"
+          ],
+          "methods": [
+            "__init__",
+            "__enter__",
+            "__exit__",
+            "__iter__",
+            "__next__",
+            "render_finish",
+            "pct",
+            "time_per_iteration",
+            "eta",
+            "format_eta",
+            "format_pos",
+            "format_pct",
+            "format_bar",
+            "format_progress_line",
+            "render_progress",
+            "make_step",
+            "update",
+            "finish",
+            "generator"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "iterable",
+              "length",
+              "fill_char",
+              "empty_char",
+              "bar_template",
+              "info_sep",
+              "hidden",
+              "show_eta",
+              "show_percent",
+              "show_pos",
+              "item_show_func",
+              "label",
+              "file",
+              "color",
+              "update_min_steps",
+              "width"
+            ],
+            "__enter__": [
+              "self"
+            ],
+            "__exit__": [
+              "self",
+              "exc_type",
+              "exc_value",
+              "tb"
+            ],
+            "__iter__": [
+              "self"
+            ],
+            "__next__": [
+              "self"
+            ],
+            "render_finish": [
+              "self"
+            ],
+            "pct": [
+              "self"
+            ],
+            "time_per_iteration": [
+              "self"
+            ],
+            "eta": [
+              "self"
+            ],
+            "format_eta": [
+              "self"
+            ],
+            "format_pos": [
+              "self"
+            ],
+            "format_pct": [
+              "self"
+            ],
+            "format_bar": [
+              "self"
+            ],
+            "format_progress_line": [
+              "self"
+            ],
+            "render_progress": [
+              "self"
+            ],
+            "make_step": [
+              "self",
+              "n_steps"
+            ],
+            "update": [
+              "self",
+              "n_steps",
+              "current_item"
+            ],
+            "finish": [
+              "self"
+            ],
+            "generator": [
+              "self"
+            ]
+          },
+          "complexity": 72,
+          "decorators": []
+        },
+        {
+          "name": "_PagerWriter",
+          "lineno": 383,
+          "end_lineno": 420,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "write",
+            "writelines",
+            "flush",
+            "close",
+            "__getattr__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "stream",
+              "color"
+            ],
+            "write": [
+              "self",
+              "text"
+            ],
+            "writelines": [
+              "self",
+              "lines"
+            ],
+            "flush": [
+              "self"
+            ],
+            "close": [
+              "self"
+            ],
+            "__getattr__": [
+              "self",
+              "name"
+            ]
+          },
+          "complexity": 8,
+          "decorators": []
+        },
+        {
+          "name": "Editor",
+          "lineno": 681,
+          "end_lineno": 794,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "get_editor",
+            "edit_files",
+            "edit",
+            "edit",
+            "edit"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "editor",
+              "env",
+              "require_save",
+              "extension"
+            ],
+            "get_editor": [
+              "self"
+            ],
+            "edit_files": [
+              "self",
+              "filenames"
+            ],
+            "edit": [
+              "self",
+              "text"
+            ]
+          },
+          "complexity": 25,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "click._compat",
+        "click._compat.CYGWIN",
+        "click._compat.WIN",
+        "click._compat._default_text_stdout",
+        "click._compat.get_best_encoding",
+        "click._compat.isatty",
+        "click._compat.strip_ansi",
+        "click._compat.term_len",
+        "click.exceptions",
+        "click.exceptions.ClickException",
+        "click.utils",
+        "click.utils.echo",
+        "collections.abc",
+        "contextlib",
+        "gettext",
+        "gettext.gettext",
+        "io",
+        "io.StringIO",
+        "math",
+        "msvcrt",
+        "operator",
+        "operator.length_hint",
+        "os",
+        "pathlib",
+        "pathlib.Path",
+        "shlex",
+        "shutil",
+        "shutil.which",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "termios",
+        "time",
+        "tty",
+        "types",
+        "types.TracebackType",
+        "typing",
+        "urllib.parse",
+        "urllib.parse.unquote",
+        "webbrowser"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "src/click/_textwrap.py",
+      "module_name": "click._textwrap",
+      "is_package": false,
+      "loc": 188,
+      "complexity": 43,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "_truncate_visible",
+          "lineno": 11,
+          "end_lineno": 35,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "text",
+            "n"
+          ],
+          "kwonlyargs": [],
+          "complexity": 5,
+          "docstring": "Return the longest prefix of ``text`` containing at most ``n`` visible\ncharacters.\n\nANSI escape sequences inside the prefix are kept intact and do not count\ntoward the visible width. A cut is never pl"
+        }
+      ],
+      "classes": [
+        {
+          "name": "TextWrapper",
+          "lineno": 38,
+          "end_lineno": 188,
+          "bases": [
+            "textwrap.TextWrapper"
+          ],
+          "methods": [
+            "_handle_long_word",
+            "_wrap_chunks",
+            "extra_indent",
+            "indent_only"
+          ],
+          "method_signatures": {
+            "_handle_long_word": [
+              "self",
+              "reversed_chunks",
+              "cur_line",
+              "cur_len",
+              "width"
+            ],
+            "_wrap_chunks": [
+              "self",
+              "chunks"
+            ],
+            "extra_indent": [
+              "self",
+              "indent"
+            ],
+            "indent_only": [
+              "self",
+              "text"
+            ]
+          },
+          "complexity": 37,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "click._compat",
+        "click._compat._ansi_re",
+        "click._compat.term_len",
+        "collections.abc",
+        "contextlib",
+        "contextlib.contextmanager",
+        "textwrap"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "src/click/_utils.py",
+      "module_name": "click._utils",
+      "is_package": false,
+      "loc": 45,
+      "complexity": 5,
+      "has_tests": true,
+      "functions": [],
+      "classes": [
+        {
+          "name": "Sentinel",
+          "lineno": 7,
+          "end_lineno": 28,
+          "bases": [
+            "enum.Enum"
+          ],
+          "methods": [
+            "__repr__",
+            "__copy__",
+            "__deepcopy__",
+            "__reduce_ex__"
+          ],
+          "method_signatures": {
+            "__repr__": [
+              "self"
+            ],
+            "__copy__": [
+              "self"
+            ],
+            "__deepcopy__": [
+              "self",
+              "memo"
+            ],
+            "__reduce_ex__": [
+              "self",
+              "protocol"
+            ]
+          },
+          "complexity": 4,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "enum",
+        "typing"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "src/click/_winconsole.py",
+      "module_name": "click._winconsole",
+      "is_package": false,
+      "loc": 292,
+      "complexity": 40,
+      "has_tests": false,
+      "functions": [
+        {
+          "name": "_get_text_stdin",
+          "lineno": 222,
+          "end_lineno": 229,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "buffer_stream"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "_get_text_stdout",
+          "lineno": 232,
+          "end_lineno": 239,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "buffer_stream"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "_get_text_stderr",
+          "lineno": 242,
+          "end_lineno": 249,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "buffer_stream"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "_is_console",
+          "lineno": 259,
+          "end_lineno": 269,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "f"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": ""
+        },
+        {
+          "name": "_get_windows_console_stream",
+          "lineno": 272,
+          "end_lineno": 292,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "f",
+            "encoding",
+            "errors"
+          ],
+          "kwonlyargs": [],
+          "complexity": 7,
+          "docstring": ""
+        }
+      ],
+      "classes": [
+        {
+          "name": "_WindowsConsoleRawIOBase",
+          "lineno": 114,
+          "end_lineno": 120,
+          "bases": [
+            "io.RawIOBase"
+          ],
+          "methods": [
+            "__init__",
+            "isatty"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "handle"
+            ],
+            "isatty": [
+              "self"
+            ]
+          },
+          "complexity": 2,
+          "decorators": []
+        },
+        {
+          "name": "_WindowsConsoleReader",
+          "lineno": 123,
+          "end_lineno": 155,
+          "bases": [
+            "_WindowsConsoleRawIOBase"
+          ],
+          "methods": [
+            "readable",
+            "readinto"
+          ],
+          "method_signatures": {
+            "readable": [
+              "self"
+            ],
+            "readinto": [
+              "self",
+              "b"
+            ]
+          },
+          "complexity": 7,
+          "decorators": []
+        },
+        {
+          "name": "_WindowsConsoleWriter",
+          "lineno": 158,
+          "end_lineno": 187,
+          "bases": [
+            "_WindowsConsoleRawIOBase"
+          ],
+          "methods": [
+            "writable",
+            "_get_error_message",
+            "write"
+          ],
+          "method_signatures": {
+            "writable": [
+              "self"
+            ],
+            "_get_error_message": [
+              "errno"
+            ],
+            "write": [
+              "self",
+              "b"
+            ]
+          },
+          "complexity": 7,
+          "decorators": []
+        },
+        {
+          "name": "ConsoleStream",
+          "lineno": 190,
+          "end_lineno": 219,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "name",
+            "write",
+            "writelines",
+            "__getattr__",
+            "isatty",
+            "__repr__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "text_stream",
+              "byte_stream"
+            ],
+            "name": [
+              "self"
+            ],
+            "write": [
+              "self",
+              "x"
+            ],
+            "writelines": [
+              "self",
+              "lines"
+            ],
+            "__getattr__": [
+              "self",
+              "name"
+            ],
+            "isatty": [
+              "self"
+            ],
+            "__repr__": [
+              "self"
+            ]
+          },
+          "complexity": 10,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "click._compat",
+        "click._compat._NonClosingTextIOWrapper",
+        "collections.abc",
+        "ctypes",
+        "ctypes.Array",
+        "ctypes.POINTER",
+        "ctypes.Structure",
+        "ctypes.WINFUNCTYPE",
+        "ctypes.byref",
+        "ctypes.c_char",
+        "ctypes.c_char_p",
+        "ctypes.c_int",
+        "ctypes.c_ssize_t",
+        "ctypes.c_ulong",
+        "ctypes.c_void_p",
+        "ctypes.py_object",
+        "ctypes.pythonapi",
+        "ctypes.windll",
+        "ctypes.wintypes",
+        "ctypes.wintypes.DWORD",
+        "ctypes.wintypes.HANDLE",
+        "ctypes.wintypes.LPCWSTR",
+        "ctypes.wintypes.LPWSTR",
+        "gettext",
+        "gettext.gettext",
+        "io",
+        "msvcrt",
+        "sys",
+        "time",
+        "typing"
+      ],
+      "type_imports": [
+        "collections.abc",
+        "collections.abc.Buffer",
+        "typing_extensions",
+        "typing_extensions.Buffer"
+      ]
+    },
+    {
+      "path": "src/click/core.py",
+      "module_name": "click.core",
+      "is_package": false,
+      "loc": 3825,
+      "complexity": 654,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "_complete_visible_commands",
+          "lineno": 63,
+          "end_lineno": 79,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "ctx",
+            "incomplete"
+          ],
+          "kwonlyargs": [],
+          "complexity": 5,
+          "docstring": "List all the subcommands of a group that start with the\nincomplete value and aren't hidden.\n\n:param ctx: Invocation context for the group.\n:param incomplete: Value being completed. May be empty."
+        },
+        {
+          "name": "_check_nested_chain",
+          "lineno": 82,
+          "end_lineno": 99,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "base_command",
+            "cmd_name",
+            "cmd",
+            "register"
+          ],
+          "kwonlyargs": [],
+          "complexity": 4,
+          "docstring": ""
+        },
+        {
+          "name": "_echo_aborted",
+          "lineno": 102,
+          "end_lineno": 104,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": "Write the final abort message to standard error."
+        },
+        {
+          "name": "_format_deprecated_label",
+          "lineno": 107,
+          "end_lineno": 112,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "deprecated"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Return the parenthesized deprecation label shown in help text."
+        },
+        {
+          "name": "_format_deprecated_suffix",
+          "lineno": 115,
+          "end_lineno": 121,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "deprecated"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Return the trailing reason for a ``DeprecationWarning`` message,\nprefixed with a space, or an empty string when no reason was given."
+        },
+        {
+          "name": "batch",
+          "lineno": 124,
+          "end_lineno": 125,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "iterable",
+            "batch_size"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "augment_usage_errors",
+          "lineno": 129,
+          "end_lineno": 144,
+          "is_async": false,
+          "decorators": [
+            "contextmanager"
+          ],
+          "args": [
+            "ctx",
+            "param"
+          ],
+          "kwonlyargs": [],
+          "complexity": 7,
+          "docstring": "Context manager that attaches extra information to exceptions."
+        },
+        {
+          "name": "iter_params_for_processing",
+          "lineno": 147,
+          "end_lineno": 171,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "invocation_order",
+            "declaration_order"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Returns all declared parameters in the order they should be processed.\n\nThe declared parameters are re-shuffled depending on the order in which\nthey were invoked, as well as the eagerness of each para"
+        },
+        {
+          "name": "_check_iter",
+          "lineno": 2199,
+          "end_lineno": 2206,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Check if the value is iterable but not a string. Raises a type\nerror, or return an iterator over the value."
+        },
+        {
+          "name": "__getattr__",
+          "lineno": 3804,
+          "end_lineno": 3825,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "name"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": ""
+        }
+      ],
+      "classes": [
+        {
+          "name": "ParameterSource",
+          "lineno": 174,
+          "end_lineno": 210,
+          "bases": [
+            "enum.IntEnum"
+          ],
+          "methods": [],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "Context",
+          "lineno": 213,
+          "end_lineno": 957,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "protected_args",
+            "to_info_dict",
+            "__enter__",
+            "__exit__",
+            "scope",
+            "meta",
+            "make_formatter",
+            "with_resource",
+            "call_on_close",
+            "close",
+            "_close_with_exception_info",
+            "command_path",
+            "find_root",
+            "find_object",
+            "ensure_object",
+            "_default_map_has",
+            "lookup_default",
+            "lookup_default",
+            "lookup_default",
+            "fail",
+            "abort",
+            "exit",
+            "get_usage",
+            "get_help",
+            "_make_sub_context",
+            "invoke",
+            "invoke",
+            "invoke",
+            "forward",
+            "set_parameter_source",
+            "get_parameter_source"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "command",
+              "parent",
+              "info_name",
+              "obj",
+              "auto_envvar_prefix",
+              "default_map",
+              "terminal_width",
+              "max_content_width",
+              "resilient_parsing",
+              "allow_extra_args",
+              "allow_interspersed_args",
+              "ignore_unknown_options",
+              "help_option_names",
+              "token_normalize_func",
+              "color",
+              "show_default"
+            ],
+            "protected_args": [
+              "self"
+            ],
+            "to_info_dict": [
+              "self"
+            ],
+            "__enter__": [
+              "self"
+            ],
+            "__exit__": [
+              "self",
+              "exc_type",
+              "exc_value",
+              "tb"
+            ],
+            "scope": [
+              "self",
+              "cleanup"
+            ],
+            "meta": [
+              "self"
+            ],
+            "make_formatter": [
+              "self"
+            ],
+            "with_resource": [
+              "self",
+              "context_manager"
+            ],
+            "call_on_close": [
+              "self",
+              "f"
+            ],
+            "close": [
+              "self"
+            ],
+            "_close_with_exception_info": [
+              "self",
+              "exc_type",
+              "exc_value",
+              "tb"
+            ],
+            "command_path": [
+              "self"
+            ],
+            "find_root": [
+              "self"
+            ],
+            "find_object": [
+              "self",
+              "object_type"
+            ],
+            "ensure_object": [
+              "self",
+              "object_type"
+            ],
+            "_default_map_has": [
+              "self",
+              "name"
+            ],
+            "lookup_default": [
+              "self",
+              "name",
+              "call"
+            ],
+            "fail": [
+              "self",
+              "message"
+            ],
+            "abort": [
+              "self"
+            ],
+            "exit": [
+              "self",
+              "code"
+            ],
+            "get_usage": [
+              "self"
+            ],
+            "get_help": [
+              "self"
+            ],
+            "_make_sub_context": [
+              "self",
+              "command"
+            ],
+            "invoke": [
+              "**kwargs"
+            ],
+            "forward": [
+              "**kwargs"
+            ],
+            "set_parameter_source": [
+              "self",
+              "name",
+              "source"
+            ],
+            "get_parameter_source": [
+              "self",
+              "name"
+            ]
+          },
+          "complexity": 87,
+          "decorators": []
+        },
+        {
+          "name": "Command",
+          "lineno": 960,
+          "end_lineno": 1653,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "to_info_dict",
+            "__repr__",
+            "get_usage",
+            "get_params",
+            "format_usage",
+            "collect_usage_pieces",
+            "get_help_option_names",
+            "get_help_option",
+            "make_parser",
+            "get_help",
+            "get_short_help_str",
+            "format_help",
+            "format_help_text",
+            "format_options",
+            "format_arguments",
+            "format_epilog",
+            "make_context",
+            "parse_args",
+            "invoke",
+            "shell_complete",
+            "main",
+            "main",
+            "main",
+            "_main_shell_completion",
+            "__call__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "name",
+              "context_settings",
+              "callback",
+              "params",
+              "help",
+              "epilog",
+              "short_help",
+              "options_metavar",
+              "add_help_option",
+              "no_args_is_help",
+              "hidden",
+              "deprecated"
+            ],
+            "to_info_dict": [
+              "self",
+              "ctx"
+            ],
+            "__repr__": [
+              "self"
+            ],
+            "get_usage": [
+              "self",
+              "ctx"
+            ],
+            "get_params": [
+              "self",
+              "ctx"
+            ],
+            "format_usage": [
+              "self",
+              "ctx",
+              "formatter"
+            ],
+            "collect_usage_pieces": [
+              "self",
+              "ctx"
+            ],
+            "get_help_option_names": [
+              "self",
+              "ctx"
+            ],
+            "get_help_option": [
+              "self",
+              "ctx"
+            ],
+            "make_parser": [
+              "self",
+              "ctx"
+            ],
+            "get_help": [
+              "self",
+              "ctx"
+            ],
+            "get_short_help_str": [
+              "self",
+              "limit"
+            ],
+            "format_help": [
+              "self",
+              "ctx",
+              "formatter"
+            ],
+            "format_help_text": [
+              "self",
+              "ctx",
+              "formatter"
+            ],
+            "format_options": [
+              "self",
+              "ctx",
+              "formatter"
+            ],
+            "format_arguments": [
+              "self",
+              "ctx",
+              "formatter"
+            ],
+            "format_epilog": [
+              "self",
+              "ctx",
+              "formatter"
+            ],
+            "make_context": [
+              "self",
+              "info_name",
+              "args",
+              "parent",
+              "**extra"
+            ],
+            "parse_args": [
+              "self",
+              "ctx",
+              "args"
+            ],
+            "invoke": [
+              "self",
+              "ctx"
+            ],
+            "shell_complete": [
+              "self",
+              "ctx",
+              "incomplete"
+            ],
+            "main": [
+              "self",
+              "args",
+              "prog_name",
+              "complete_var",
+              "standalone_mode",
+              "windows_expand_args",
+              "**extra"
+            ],
+            "_main_shell_completion": [
+              "self",
+              "ctx_args",
+              "prog_name",
+              "complete_var"
+            ],
+            "__call__": [
+              "self",
+              "**kwargs"
+            ]
+          },
+          "complexity": 123,
+          "decorators": []
+        },
+        {
+          "name": "_FakeSubclassCheck",
+          "lineno": 1656,
+          "end_lineno": 1661,
+          "bases": [
+            "type"
+          ],
+          "methods": [
+            "__subclasscheck__",
+            "__instancecheck__"
+          ],
+          "method_signatures": {
+            "__subclasscheck__": [
+              "cls",
+              "subclass"
+            ],
+            "__instancecheck__": [
+              "cls",
+              "instance"
+            ]
+          },
+          "complexity": 2,
+          "decorators": []
+        },
+        {
+          "name": "_BaseCommand",
+          "lineno": 1664,
+          "end_lineno": 1668,
+          "bases": [
+            "Command"
+          ],
+          "methods": [],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "Group",
+          "lineno": 1671,
+          "end_lineno": 2131,
+          "bases": [
+            "Command"
+          ],
+          "methods": [
+            "__init__",
+            "to_info_dict",
+            "add_command",
+            "command",
+            "command",
+            "command",
+            "group",
+            "group",
+            "group",
+            "result_callback",
+            "get_command",
+            "list_commands",
+            "collect_usage_pieces",
+            "format_options",
+            "format_commands",
+            "parse_args",
+            "invoke",
+            "resolve_command",
+            "shell_complete"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "name",
+              "commands",
+              "invoke_without_command",
+              "no_args_is_help",
+              "subcommand_metavar",
+              "chain",
+              "result_callback",
+              "**kwargs"
+            ],
+            "to_info_dict": [
+              "self",
+              "ctx"
+            ],
+            "add_command": [
+              "self",
+              "cmd",
+              "name"
+            ],
+            "command": [
+              "self",
+              "**kwargs"
+            ],
+            "group": [
+              "self",
+              "**kwargs"
+            ],
+            "result_callback": [
+              "self",
+              "replace"
+            ],
+            "get_command": [
+              "self",
+              "ctx",
+              "cmd_name"
+            ],
+            "list_commands": [
+              "self",
+              "ctx"
+            ],
+            "collect_usage_pieces": [
+              "self",
+              "ctx"
+            ],
+            "format_options": [
+              "self",
+              "ctx",
+              "formatter"
+            ],
+            "format_commands": [
+              "self",
+              "ctx",
+              "formatter"
+            ],
+            "parse_args": [
+              "self",
+              "ctx",
+              "args"
+            ],
+            "invoke": [
+              "self",
+              "ctx"
+            ],
+            "resolve_command": [
+              "self",
+              "ctx",
+              "args"
+            ],
+            "shell_complete": [
+              "self",
+              "ctx",
+              "incomplete"
+            ]
+          },
+          "complexity": 85,
+          "decorators": []
+        },
+        {
+          "name": "_MultiCommand",
+          "lineno": 2134,
+          "end_lineno": 2138,
+          "bases": [
+            "Group"
+          ],
+          "methods": [],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "CommandCollection",
+          "lineno": 2141,
+          "end_lineno": 2196,
+          "bases": [
+            "Group"
+          ],
+          "methods": [
+            "__init__",
+            "add_source",
+            "get_command",
+            "list_commands"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "name",
+              "sources",
+              "**kwargs"
+            ],
+            "add_source": [
+              "self",
+              "group"
+            ],
+            "get_command": [
+              "self",
+              "ctx",
+              "cmd_name"
+            ],
+            "list_commands": [
+              "self",
+              "ctx"
+            ]
+          },
+          "complexity": 10,
+          "decorators": []
+        },
+        {
+          "name": "Parameter",
+          "lineno": 2209,
+          "end_lineno": 2888,
+          "bases": [
+            "ABC"
+          ],
+          "methods": [
+            "__init__",
+            "_hide_unset",
+            "to_info_dict",
+            "__repr__",
+            "_parse_decls",
+            "human_readable_name",
+            "make_metavar",
+            "get_default",
+            "get_default",
+            "get_default",
+            "add_to_parser",
+            "consume_value",
+            "type_cast_value",
+            "value_is_missing",
+            "process_value",
+            "resolve_envvar_value",
+            "value_from_envvar",
+            "handle_parse_result",
+            "get_help_record",
+            "get_usage_pieces",
+            "get_error_hint",
+            "shell_complete"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "param_decls",
+              "type",
+              "required",
+              "default",
+              "callback",
+              "nargs",
+              "multiple",
+              "metavar",
+              "expose_value",
+              "is_eager",
+              "envvar",
+              "shell_complete",
+              "deprecated",
+              "help"
+            ],
+            "_hide_unset": [
+              "value"
+            ],
+            "to_info_dict": [
+              "self"
+            ],
+            "__repr__": [
+              "self"
+            ],
+            "_parse_decls": [
+              "self",
+              "decls",
+              "expose_value"
+            ],
+            "human_readable_name": [
+              "self"
+            ],
+            "make_metavar": [
+              "self",
+              "ctx"
+            ],
+            "get_default": [
+              "self",
+              "ctx",
+              "call"
+            ],
+            "add_to_parser": [
+              "self",
+              "parser",
+              "ctx"
+            ],
+            "consume_value": [
+              "self",
+              "ctx",
+              "opts"
+            ],
+            "type_cast_value": [
+              "self",
+              "ctx",
+              "value"
+            ],
+            "value_is_missing": [
+              "self",
+              "value"
+            ],
+            "process_value": [
+              "self",
+              "ctx",
+              "value"
+            ],
+            "resolve_envvar_value": [
+              "self",
+              "ctx"
+            ],
+            "value_from_envvar": [
+              "self",
+              "ctx"
+            ],
+            "handle_parse_result": [
+              "self",
+              "ctx",
+              "opts",
+              "args"
+            ],
+            "get_help_record": [
+              "self",
+              "ctx"
+            ],
+            "get_usage_pieces": [
+              "self",
+              "ctx"
+            ],
+            "get_error_hint": [
+              "self",
+              "ctx"
+            ],
+            "shell_complete": [
+              "self",
+              "ctx",
+              "incomplete"
+            ]
+          },
+          "complexity": 111,
+          "decorators": []
+        },
+        {
+          "name": "Option",
+          "lineno": 2891,
+          "end_lineno": 3695,
+          "bases": [
+            "Parameter"
+          ],
+          "methods": [
+            "__init__",
+            "is_bool_flag",
+            "flag_activation_value",
+            "_infer_flag_kind",
+            "_pick_type",
+            "_resolve_lazy_default",
+            "_validate",
+            "to_info_dict",
+            "get_default",
+            "get_error_hint",
+            "_parse_decls",
+            "add_to_parser",
+            "get_help_spec",
+            "get_help_record",
+            "get_help_extra",
+            "prompt_for_value",
+            "resolve_envvar_value",
+            "value_from_envvar",
+            "consume_value",
+            "process_value"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "param_decls",
+              "show_default",
+              "prompt",
+              "confirmation_prompt",
+              "prompt_required",
+              "hide_input",
+              "is_flag",
+              "flag_value",
+              "multiple",
+              "count",
+              "allow_from_autoenv",
+              "type",
+              "help",
+              "hidden",
+              "show_choices",
+              "show_envvar",
+              "deprecated",
+              "**attrs"
+            ],
+            "is_bool_flag": [
+              "self"
+            ],
+            "flag_activation_value": [
+              "self"
+            ],
+            "_infer_flag_kind": [
+              "self",
+              "is_flag",
+              "flag_value"
+            ],
+            "_pick_type": [
+              "self",
+              "type_arg",
+              "flag_value",
+              "count",
+              "is_flag"
+            ],
+            "_resolve_lazy_default": [
+              "self",
+              "value"
+            ],
+            "_validate": [
+              "self",
+              "prompt",
+              "deprecated"
+            ],
+            "to_info_dict": [
+              "self"
+            ],
+            "get_default": [
+              "self",
+              "ctx",
+              "call"
+            ],
+            "get_error_hint": [
+              "self",
+              "ctx"
+            ],
+            "_parse_decls": [
+              "self",
+              "decls",
+              "expose_value"
+            ],
+            "add_to_parser": [
+              "self",
+              "parser",
+              "ctx"
+            ],
+            "get_help_spec": [
+              "self",
+              "ctx"
+            ],
+            "get_help_record": [
+              "self",
+              "ctx"
+            ],
+            "get_help_extra": [
+              "self",
+              "ctx"
+            ],
+            "prompt_for_value": [
+              "self",
+              "ctx"
+            ],
+            "resolve_envvar_value": [
+              "self",
+              "ctx"
+            ],
+            "value_from_envvar": [
+              "self",
+              "ctx"
+            ],
+            "consume_value": [
+              "self",
+              "ctx",
+              "opts"
+            ],
+            "process_value": [
+              "self",
+              "ctx",
+              "value"
+            ]
+          },
+          "complexity": 179,
+          "decorators": []
+        },
+        {
+          "name": "Argument",
+          "lineno": 3698,
+          "end_lineno": 3801,
+          "bases": [
+            "Parameter"
+          ],
+          "methods": [
+            "__init__",
+            "human_readable_name",
+            "make_metavar",
+            "_parse_decls",
+            "get_usage_pieces",
+            "get_help_record",
+            "get_error_hint",
+            "add_to_parser"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "param_decls",
+              "required",
+              "help",
+              "**attrs"
+            ],
+            "human_readable_name": [
+              "self"
+            ],
+            "make_metavar": [
+              "self",
+              "ctx"
+            ],
+            "_parse_decls": [
+              "self",
+              "decls",
+              "expose_value"
+            ],
+            "get_usage_pieces": [
+              "self",
+              "ctx"
+            ],
+            "get_help_record": [
+              "self",
+              "ctx"
+            ],
+            "get_error_hint": [
+              "self",
+              "ctx"
+            ],
+            "add_to_parser": [
+              "self",
+              "parser",
+              "ctx"
+            ]
+          },
+          "complexity": 24,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "abc",
+        "abc.ABC",
+        "abc.abstractmethod",
+        "click",
+        "click._utils",
+        "click._utils.FLAG_NEEDS_VALUE",
+        "click._utils.UNSET",
+        "click.decorators",
+        "click.decorators.command",
+        "click.decorators.group",
+        "click.decorators.help_option",
+        "click.exceptions",
+        "click.exceptions.Abort",
+        "click.exceptions.BadParameter",
+        "click.exceptions.ClickException",
+        "click.exceptions.Exit",
+        "click.exceptions.MissingParameter",
+        "click.exceptions.NoArgsIsHelpError",
+        "click.exceptions.NoSuchCommand",
+        "click.exceptions.UsageError",
+        "click.formatting",
+        "click.formatting.HelpFormatter",
+        "click.formatting.join_options",
+        "click.globals",
+        "click.globals.pop_context",
+        "click.globals.push_context",
+        "click.parser",
+        "click.parser._OptionParser",
+        "click.parser._split_opt",
+        "click.shell_completion",
+        "click.shell_completion.CompletionItem",
+        "click.shell_completion.shell_complete",
+        "click.termui",
+        "click.termui.confirm",
+        "click.termui.prompt",
+        "click.termui.style",
+        "click.types",
+        "click.utils",
+        "click.utils._PacifyFlushWrapper",
+        "click.utils._detect_program_name",
+        "click.utils._expand_args",
+        "click.utils._make_default_short_help",
+        "click.utils.echo",
+        "click.utils.make_str",
+        "collections",
+        "collections.Counter",
+        "collections.abc",
+        "contextlib",
+        "contextlib.AbstractContextManager",
+        "contextlib.ExitStack",
+        "contextlib.contextmanager",
+        "enum",
+        "errno",
+        "functools",
+        "functools.update_wrapper",
+        "gettext",
+        "gettext.gettext",
+        "gettext.ngettext",
+        "inspect",
+        "itertools",
+        "itertools.repeat",
+        "os",
+        "sys",
+        "types",
+        "types.TracebackType",
+        "typing",
+        "warnings"
+      ],
+      "type_imports": [
+        "click.shell_completion",
+        "click.shell_completion.CompletionItem",
+        "typing_extensions",
+        "typing_extensions.Self"
+      ]
+    },
+    {
+      "path": "src/click/decorators.py",
+      "module_name": "click.decorators",
+      "is_package": false,
+      "loc": 625,
+      "complexity": 70,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "pass_context",
+          "lineno": 28,
+          "end_lineno": 36,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "f"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": "Marks a callback as wanting to receive the current context\nobject as first argument."
+        },
+        {
+          "name": "pass_obj",
+          "lineno": 39,
+          "end_lineno": 48,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "f"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": "Similar to :func:`pass_context`, but only pass the object on the\ncontext onwards (:attr:`Context.obj`).  This is useful if that object\nrepresents the state of a nested system."
+        },
+        {
+          "name": "make_pass_decorator",
+          "lineno": 51,
+          "end_lineno": 97,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "object_type",
+            "ensure"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": "Given an object type this creates a decorator that will work\nsimilar to :func:`pass_obj` but instead of passing the object of the\ncurrent context, it will find the innermost context of type\n:func:`obj"
+        },
+        {
+          "name": "pass_meta_key",
+          "lineno": 100,
+          "end_lineno": 130,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "key"
+          ],
+          "kwonlyargs": [
+            "doc_description"
+          ],
+          "complexity": 2,
+          "docstring": "Create a decorator that passes a key from\n:attr:`click.Context.meta` as the first argument to the decorated\nfunction.\n\n:param key: Key in ``Context.meta`` to pass.\n:param doc_description: Description "
+        },
+        {
+          "name": "command",
+          "lineno": 138,
+          "end_lineno": 138,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "name"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "command",
+          "lineno": 144,
+          "end_lineno": 148,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "name",
+            "cls"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "command",
+          "lineno": 153,
+          "end_lineno": 158,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "name"
+          ],
+          "kwonlyargs": [
+            "cls"
+          ],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "command",
+          "lineno": 163,
+          "end_lineno": 165,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "name",
+            "cls"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "command",
+          "lineno": 168,
+          "end_lineno": 255,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "name",
+            "cls"
+          ],
+          "kwonlyargs": [],
+          "complexity": 12,
+          "docstring": "Creates a new :class:`Command` and uses the decorated function as\ncallback.  This will also automatically attach all decorated\n:func:`option`\\s and :func:`argument`\\s as parameters to the command.\n\nTh"
+        },
+        {
+          "name": "group",
+          "lineno": 263,
+          "end_lineno": 263,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "name"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "group",
+          "lineno": 269,
+          "end_lineno": 273,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "name",
+            "cls"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "group",
+          "lineno": 278,
+          "end_lineno": 283,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "name"
+          ],
+          "kwonlyargs": [
+            "cls"
+          ],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "group",
+          "lineno": 288,
+          "end_lineno": 290,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "name",
+            "cls"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "group",
+          "lineno": 293,
+          "end_lineno": 311,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "name",
+            "cls"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": "Creates a new :class:`Group` with a function as callback.  This\nworks otherwise the same as :func:`command` just that the `cls`\nparameter is set to :class:`Group`.\n\n.. versionchanged:: 8.1\n    This de"
+        },
+        {
+          "name": "_param_memo",
+          "lineno": 314,
+          "end_lineno": 321,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "f",
+            "param"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": ""
+        },
+        {
+          "name": "argument",
+          "lineno": 324,
+          "end_lineno": 349,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [
+            "cls"
+          ],
+          "complexity": 2,
+          "docstring": "Attaches an argument to the command.  All positional arguments are\npassed as parameter declarations to :class:`Argument`; all keyword\narguments are forwarded unchanged (except ``cls``).\nThis is equiva"
+        },
+        {
+          "name": "option",
+          "lineno": 352,
+          "end_lineno": 377,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [
+            "cls"
+          ],
+          "complexity": 2,
+          "docstring": "Attaches an option to the command.  All positional arguments are\npassed as parameter declarations to :class:`Option`; all keyword\narguments are forwarded unchanged (except ``cls``).\nThis is equivalent"
+        },
+        {
+          "name": "confirmation_option",
+          "lineno": 380,
+          "end_lineno": 401,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": "Add a ``--yes`` option which shows a prompt before continuing if\nnot passed. If the prompt is declined, the program will exit.\n\n:param param_decls: One or more option names. Defaults to the single\n   "
+        },
+        {
+          "name": "password_option",
+          "lineno": 404,
+          "end_lineno": 418,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Add a ``--password`` option which prompts for a password, hiding\ninput and asking to enter the value again for confirmation.\n\n:param param_decls: One or more option names. Defaults to the single\n    v"
+        },
+        {
+          "name": "version_option",
+          "lineno": 421,
+          "end_lineno": 556,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "version"
+          ],
+          "kwonlyargs": [
+            "package_name",
+            "prog_name",
+            "message"
+          ],
+          "complexity": 19,
+          "docstring": "Add a ``--version`` option which immediately prints the version\nnumber and exits the program.\n\nIf ``version`` is not provided, Click will try to detect it using\n:func:`importlib.metadata.version` to g"
+        },
+        {
+          "name": "custom_version_option",
+          "lineno": 559,
+          "end_lineno": 598,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "callback"
+          ],
+          "kwonlyargs": [],
+          "complexity": 4,
+          "docstring": "Add a ``--version`` option whose output is produced by ``callback``.\n\nThis is the customizable companion to :func:`version_option`. Where\n:func:`version_option` is intentionally limited to a fixed mes"
+        },
+        {
+          "name": "help_option",
+          "lineno": 601,
+          "end_lineno": 625,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [],
+          "complexity": 4,
+          "docstring": "Pre-configured ``--help`` option which immediately prints the help page\nand exits the program.\n\n:param param_decls: One or more option names. Defaults to the single\n    value ``\"--help\"``.\n:param kwar"
+        }
+      ],
+      "classes": [],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "click.core",
+        "click.core.Argument",
+        "click.core.Command",
+        "click.core.Context",
+        "click.core.Group",
+        "click.core.Option",
+        "click.core.Parameter",
+        "click.globals",
+        "click.globals.get_current_context",
+        "click.utils",
+        "click.utils.echo",
+        "functools",
+        "functools.update_wrapper",
+        "gettext",
+        "gettext.gettext",
+        "importlib.metadata",
+        "inspect",
+        "typing"
+      ],
+      "type_imports": [
+        "typing_extensions"
+      ]
+    },
+    {
+      "path": "src/click/exceptions.py",
+      "module_name": "click.exceptions",
+      "is_package": false,
+      "loc": 378,
+      "complexity": 60,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "_join_param_hints",
+          "lineno": 19,
+          "end_lineno": 23,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "param_hint"
+          ],
+          "kwonlyargs": [],
+          "complexity": 4,
+          "docstring": ""
+        },
+        {
+          "name": "_format_possibilities",
+          "lineno": 26,
+          "end_lineno": 32,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "possibilities"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        }
+      ],
+      "classes": [
+        {
+          "name": "ClickException",
+          "lineno": 35,
+          "end_lineno": 65,
+          "bases": [
+            "Exception"
+          ],
+          "methods": [
+            "__init__",
+            "format_message",
+            "__str__",
+            "show"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "message"
+            ],
+            "format_message": [
+              "self"
+            ],
+            "__str__": [
+              "self"
+            ],
+            "show": [
+              "self",
+              "file"
+            ]
+          },
+          "complexity": 5,
+          "decorators": []
+        },
+        {
+          "name": "UsageError",
+          "lineno": 68,
+          "end_lineno": 111,
+          "bases": [
+            "ClickException"
+          ],
+          "methods": [
+            "__init__",
+            "show"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "message",
+              "ctx"
+            ],
+            "show": [
+              "self",
+              "file"
+            ]
+          },
+          "complexity": 7,
+          "decorators": []
+        },
+        {
+          "name": "BadParameter",
+          "lineno": 114,
+          "end_lineno": 156,
+          "bases": [
+            "UsageError"
+          ],
+          "methods": [
+            "__init__",
+            "format_message"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "message",
+              "ctx",
+              "param",
+              "param_hint"
+            ],
+            "format_message": [
+              "self"
+            ]
+          },
+          "complexity": 4,
+          "decorators": []
+        },
+        {
+          "name": "MissingParameter",
+          "lineno": 159,
+          "end_lineno": 229,
+          "bases": [
+            "BadParameter"
+          ],
+          "methods": [
+            "__init__",
+            "format_message",
+            "__str__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "message",
+              "ctx",
+              "param",
+              "param_hint",
+              "param_type"
+            ],
+            "format_message": [
+              "self"
+            ],
+            "__str__": [
+              "self"
+            ]
+          },
+          "complexity": 18,
+          "decorators": []
+        },
+        {
+          "name": "NoSuchOption",
+          "lineno": 232,
+          "end_lineno": 265,
+          "bases": [
+            "UsageError"
+          ],
+          "methods": [
+            "__init__",
+            "format_message"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "option_name",
+              "message",
+              "possibilities",
+              "ctx"
+            ],
+            "format_message": [
+              "self"
+            ]
+          },
+          "complexity": 5,
+          "decorators": []
+        },
+        {
+          "name": "NoSuchCommand",
+          "lineno": 268,
+          "end_lineno": 301,
+          "bases": [
+            "UsageError"
+          ],
+          "methods": [
+            "__init__",
+            "format_message"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "command_name",
+              "message",
+              "possibilities",
+              "ctx"
+            ],
+            "format_message": [
+              "self"
+            ]
+          },
+          "complexity": 5,
+          "decorators": []
+        },
+        {
+          "name": "BadOptionUsage",
+          "lineno": 304,
+          "end_lineno": 320,
+          "bases": [
+            "UsageError"
+          ],
+          "methods": [
+            "__init__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "option_name",
+              "message",
+              "ctx"
+            ]
+          },
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "BadArgumentUsage",
+          "lineno": 323,
+          "end_lineno": 329,
+          "bases": [
+            "UsageError"
+          ],
+          "methods": [],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "NoArgsIsHelpError",
+          "lineno": 332,
+          "end_lineno": 339,
+          "bases": [
+            "UsageError"
+          ],
+          "methods": [
+            "__init__",
+            "show"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "ctx"
+            ],
+            "show": [
+              "self",
+              "file"
+            ]
+          },
+          "complexity": 2,
+          "decorators": []
+        },
+        {
+          "name": "FileError",
+          "lineno": 342,
+          "end_lineno": 359,
+          "bases": [
+            "ClickException"
+          ],
+          "methods": [
+            "__init__",
+            "format_message"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "filename",
+              "hint"
+            ],
+            "format_message": [
+              "self"
+            ]
+          },
+          "complexity": 3,
+          "decorators": []
+        },
+        {
+          "name": "Abort",
+          "lineno": 362,
+          "end_lineno": 363,
+          "bases": [
+            "RuntimeError"
+          ],
+          "methods": [],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "Exit",
+          "lineno": 366,
+          "end_lineno": 378,
+          "bases": [
+            "RuntimeError"
+          ],
+          "methods": [
+            "__init__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "code"
+            ]
+          },
+          "complexity": 1,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "click._compat",
+        "click._compat.get_text_stderr",
+        "click.globals",
+        "click.globals.resolve_color_default",
+        "click.utils",
+        "click.utils.echo",
+        "click.utils.format_filename",
+        "collections.abc",
+        "difflib",
+        "difflib.get_close_matches",
+        "gettext",
+        "gettext.gettext",
+        "gettext.ngettext",
+        "typing"
+      ],
+      "type_imports": [
+        "click.core",
+        "click.core.Command",
+        "click.core.Context",
+        "click.core.Parameter"
+      ]
+    },
+    {
+      "path": "src/click/formatting.py",
+      "module_name": "click.formatting",
+      "is_package": false,
+      "loc": 320,
+      "complexity": 48,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "measure_table",
+          "lineno": 14,
+          "end_lineno": 21,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "rows"
+          ],
+          "kwonlyargs": [],
+          "complexity": 4,
+          "docstring": ""
+        },
+        {
+          "name": "iter_rows",
+          "lineno": 24,
+          "end_lineno": 28,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "rows",
+            "col_count"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "wrap_text",
+          "lineno": 31,
+          "end_lineno": 107,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "text",
+            "width",
+            "initial_indent",
+            "subsequent_indent",
+            "preserve_paragraphs"
+          ],
+          "kwonlyargs": [],
+          "complexity": 12,
+          "docstring": "A helper function that intelligently wraps text.  By default, it\nassumes that it operates on a single paragraph of text but if the\n`preserve_paragraphs` parameter is provided it will intelligently\nhan"
+        },
+        {
+          "name": "join_options",
+          "lineno": 302,
+          "end_lineno": 320,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "options"
+          ],
+          "kwonlyargs": [],
+          "complexity": 4,
+          "docstring": "Given a list of option strings this joins them in the most appropriate\nway and returns them in the form ``(formatted_string,\nany_prefix_is_slash)`` where the second item in the tuple is a flag that\nin"
+        }
+      ],
+      "classes": [
+        {
+          "name": "HelpFormatter",
+          "lineno": 110,
+          "end_lineno": 299,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "write",
+            "indent",
+            "dedent",
+            "write_usage",
+            "write_heading",
+            "write_paragraph",
+            "write_text",
+            "write_dl",
+            "section",
+            "indentation",
+            "getvalue"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "indent_increment",
+              "width",
+              "max_width"
+            ],
+            "write": [
+              "self",
+              "string"
+            ],
+            "indent": [
+              "self"
+            ],
+            "dedent": [
+              "self"
+            ],
+            "write_usage": [
+              "self",
+              "prog",
+              "args",
+              "prefix"
+            ],
+            "write_heading": [
+              "self",
+              "heading"
+            ],
+            "write_paragraph": [
+              "self"
+            ],
+            "write_text": [
+              "self",
+              "text"
+            ],
+            "write_dl": [
+              "self",
+              "rows",
+              "col_max",
+              "col_spacing"
+            ],
+            "section": [
+              "self",
+              "name"
+            ],
+            "indentation": [
+              "self"
+            ],
+            "getvalue": [
+              "self"
+            ]
+          },
+          "complexity": 25,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "click._compat",
+        "click._compat.term_len",
+        "click._textwrap",
+        "click._textwrap.TextWrapper",
+        "click.parser",
+        "click.parser._split_opt",
+        "collections.abc",
+        "contextlib",
+        "contextlib.contextmanager",
+        "gettext",
+        "gettext.gettext",
+        "shutil"
+      ],
+      "type_imports": []
+    },
+    {
+      "path": "src/click/globals.py",
+      "module_name": "click.globals",
+      "is_package": false,
+      "loc": 67,
+      "complexity": 11,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "get_current_context",
+          "lineno": 13,
+          "end_lineno": 13,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "silent"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "get_current_context",
+          "lineno": 17,
+          "end_lineno": 17,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "silent"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "get_current_context",
+          "lineno": 20,
+          "end_lineno": 41,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "silent"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": "Returns the current click context.  This can be used as a way to\naccess the current context object from anywhere.  This is a more implicit\nalternative to the :func:`pass_context` decorator.  This func"
+        },
+        {
+          "name": "push_context",
+          "lineno": 44,
+          "end_lineno": 46,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "ctx"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": "Pushes a new context to the current stack."
+        },
+        {
+          "name": "pop_context",
+          "lineno": 49,
+          "end_lineno": 51,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": "Removes the top level from the stack."
+        },
+        {
+          "name": "resolve_color_default",
+          "lineno": 54,
+          "end_lineno": 67,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "color"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": "Internal helper to get the default value of the color flag.  If a\nvalue is passed it's returned unchanged, otherwise it's looked up from\nthe current context."
+        }
+      ],
+      "classes": [],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "threading",
+        "threading.local",
+        "typing"
+      ],
+      "type_imports": [
+        "click.core",
+        "click.core.Context"
+      ]
+    },
+    {
+      "path": "src/click/parser.py",
+      "module_name": "click.parser",
+      "is_package": false,
+      "loc": 533,
+      "complexity": 90,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "_unpack_args",
+          "lineno": 51,
+          "end_lineno": 108,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "args",
+            "nargs_spec"
+          ],
+          "kwonlyargs": [],
+          "complexity": 12,
+          "docstring": "Given an iterable of arguments and an iterable of nargs specifications,\nit returns a tuple with all the unpacked arguments at the first index\nand all remaining arguments as the second.\n\nThe nargs spec"
+        },
+        {
+          "name": "_split_opt",
+          "lineno": 111,
+          "end_lineno": 117,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "opt"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": ""
+        },
+        {
+          "name": "_normalize_opt",
+          "lineno": 120,
+          "end_lineno": 124,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "opt",
+            "ctx"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": ""
+        },
+        {
+          "name": "__getattr__",
+          "lineno": 503,
+          "end_lineno": 533,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "name"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": ""
+        }
+      ],
+      "classes": [
+        {
+          "name": "_Option",
+          "lineno": 127,
+          "end_lineno": 182,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "takes_value",
+            "process"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "obj",
+              "opts",
+              "dest",
+              "action",
+              "nargs",
+              "const"
+            ],
+            "takes_value": [
+              "self"
+            ],
+            "process": [
+              "self",
+              "value",
+              "state"
+            ]
+          },
+          "complexity": 13,
+          "decorators": []
+        },
+        {
+          "name": "_Argument",
+          "lineno": 185,
+          "end_lineno": 213,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "process"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "obj",
+              "dest",
+              "nargs"
+            ],
+            "process": [
+              "self",
+              "value",
+              "state"
+            ]
+          },
+          "complexity": 7,
+          "decorators": []
+        },
+        {
+          "name": "_ParsingState",
+          "lineno": 216,
+          "end_lineno": 221,
+          "bases": [],
+          "methods": [
+            "__init__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "rargs"
+            ]
+          },
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "_OptionParser",
+          "lineno": 224,
+          "end_lineno": 500,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "add_option",
+            "add_argument",
+            "parse_args",
+            "_process_args_for_args",
+            "_process_args_for_options",
+            "_match_long_opt",
+            "_match_short_opt",
+            "_get_value_from_state",
+            "_process_opts"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "ctx"
+            ],
+            "add_option": [
+              "self",
+              "obj",
+              "opts",
+              "dest",
+              "action",
+              "nargs",
+              "const"
+            ],
+            "add_argument": [
+              "self",
+              "obj",
+              "dest",
+              "nargs"
+            ],
+            "parse_args": [
+              "self",
+              "args"
+            ],
+            "_process_args_for_args": [
+              "self",
+              "state"
+            ],
+            "_process_args_for_options": [
+              "self",
+              "state"
+            ],
+            "_match_long_opt": [
+              "self",
+              "opt",
+              "explicit_value",
+              "state"
+            ],
+            "_match_short_opt": [
+              "self",
+              "arg",
+              "state"
+            ],
+            "_get_value_from_state": [
+              "self",
+              "option_name",
+              "option",
+              "state"
+            ],
+            "_process_opts": [
+              "self",
+              "arg",
+              "state"
+            ]
+          },
+          "complexity": 47,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "click._utils",
+        "click._utils.FLAG_NEEDS_VALUE",
+        "click._utils.UNSET",
+        "click.exceptions",
+        "click.exceptions.BadArgumentUsage",
+        "click.exceptions.BadOptionUsage",
+        "click.exceptions.NoSuchOption",
+        "click.exceptions.UsageError",
+        "click.shell_completion",
+        "click.shell_completion.split_arg_string",
+        "collections",
+        "collections.abc",
+        "collections.deque",
+        "gettext",
+        "gettext.gettext",
+        "gettext.ngettext",
+        "typing",
+        "warnings"
+      ],
+      "type_imports": [
+        "click._utils",
+        "click._utils.T_FLAG_NEEDS_VALUE",
+        "click._utils.T_UNSET",
+        "click.core",
+        "click.core.Argument",
+        "click.core.Context",
+        "click.core.Option",
+        "click.core.Parameter"
+      ]
+    },
+    {
+      "path": "src/click/shell_completion.py",
+      "module_name": "click.shell_completion",
+      "is_package": false,
+      "loc": 796,
+      "complexity": 88,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "shell_complete",
+          "lineno": 19,
+          "end_lineno": 55,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "cli",
+            "ctx_args",
+            "prog_name",
+            "complete_var",
+            "instruction"
+          ],
+          "kwonlyargs": [],
+          "complexity": 4,
+          "docstring": "Perform shell completion for the given CLI program.\n\n:param cli: Command being called.\n:param ctx_args: Extra arguments to pass to\n    ``cli.make_context``.\n:param prog_name: Name of the executable in"
+        },
+        {
+          "name": "add_completion_class",
+          "lineno": 560,
+          "end_lineno": 577,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "cls",
+            "name"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Register a :class:`ShellComplete` subclass under the given name.\nThe name will be provided by the completion instruction environment\nvariable during completion.\n\n:param cls: The completion class that "
+        },
+        {
+          "name": "get_completion_class",
+          "lineno": 581,
+          "end_lineno": 581,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "shell"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "get_completion_class",
+          "lineno": 583,
+          "end_lineno": 583,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "shell"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "get_completion_class",
+          "lineno": 585,
+          "end_lineno": 585,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "shell"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "get_completion_class",
+          "lineno": 587,
+          "end_lineno": 587,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "shell"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "get_completion_class",
+          "lineno": 588,
+          "end_lineno": 595,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "shell"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": "Look up a registered :class:`ShellComplete` subclass by the name\nprovided by the completion instruction environment variable. If the\nname isn't registered, returns ``None``.\n\n:param shell: Name the cl"
+        },
+        {
+          "name": "split_arg_string",
+          "lineno": 598,
+          "end_lineno": 631,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "string"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Split an argument string as with :func:`shlex.split`, but don't\nfail if the string is incomplete. Ignores a missing closing quote or\nincomplete escape sequence and uses the partial token as-is.\n\n.. co"
+        },
+        {
+          "name": "_is_incomplete_argument",
+          "lineno": 634,
+          "end_lineno": 654,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "ctx",
+            "param"
+          ],
+          "kwonlyargs": [],
+          "complexity": 6,
+          "docstring": "Determine if the given parameter is an argument that can still\naccept values.\n\n:param ctx: Invocation context for the command represented by the\n    parsed complete args.\n:param param: Argument object"
+        },
+        {
+          "name": "_start_of_option",
+          "lineno": 657,
+          "end_lineno": 663,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "ctx",
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Check if the value looks like the start of an option."
+        },
+        {
+          "name": "_is_incomplete_option",
+          "lineno": 666,
+          "end_lineno": 688,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "ctx",
+            "args",
+            "param"
+          ],
+          "kwonlyargs": [],
+          "complexity": 8,
+          "docstring": "Determine if the given parameter is an option that needs a value.\n\n:param args: List of complete args before the incomplete value.\n:param param: Option object being checked."
+        },
+        {
+          "name": "_resolve_context",
+          "lineno": 691,
+          "end_lineno": 749,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "cli",
+            "ctx_args",
+            "prog_name",
+            "args"
+          ],
+          "kwonlyargs": [],
+          "complexity": 10,
+          "docstring": "Produce the context hierarchy starting with the command and\ntraversing the complete arguments. This only follows the commands,\nit doesn't trigger input prompts or callbacks.\n\n:param cli: Command being"
+        },
+        {
+          "name": "_resolve_incomplete",
+          "lineno": 752,
+          "end_lineno": 796,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "ctx",
+            "args",
+            "incomplete"
+          ],
+          "kwonlyargs": [],
+          "complexity": 10,
+          "docstring": "Find the Click object that will handle the completion of the\nincomplete value. Return the object and the incomplete value.\n\n:param ctx: Invocation context for the command represented by\n    the parsed"
+        }
+      ],
+      "classes": [
+        {
+          "name": "CompletionItem",
+          "lineno": 67,
+          "end_lineno": 101,
+          "bases": [
+            "t.Generic[_ValueT_co]"
+          ],
+          "methods": [
+            "__init__",
+            "__getattr__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "value",
+              "type",
+              "help",
+              "**kwargs"
+            ],
+            "__getattr__": [
+              "self",
+              "name"
+            ]
+          },
+          "complexity": 2,
+          "decorators": []
+        },
+        {
+          "name": "_SourceVarsDict",
+          "lineno": 271,
+          "end_lineno": 274,
+          "bases": [
+            "t.TypedDict"
+          ],
+          "methods": [],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "ShellComplete",
+          "lineno": 277,
+          "end_lineno": 385,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "func_name",
+            "source_vars",
+            "source",
+            "get_completion_args",
+            "get_completions",
+            "format_completion",
+            "complete"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "cli",
+              "ctx_args",
+              "prog_name",
+              "complete_var"
+            ],
+            "func_name": [
+              "self"
+            ],
+            "source_vars": [
+              "self"
+            ],
+            "source": [
+              "self"
+            ],
+            "get_completion_args": [
+              "self"
+            ],
+            "get_completions": [
+              "self",
+              "args",
+              "incomplete"
+            ],
+            "format_completion": [
+              "self",
+              "item"
+            ],
+            "complete": [
+              "self"
+            ]
+          },
+          "complexity": 9,
+          "decorators": []
+        },
+        {
+          "name": "BashComplete",
+          "lineno": 388,
+          "end_lineno": 444,
+          "bases": [
+            "ShellComplete"
+          ],
+          "methods": [
+            "_check_version",
+            "source",
+            "get_completion_args",
+            "format_completion"
+          ],
+          "method_signatures": {
+            "_check_version": [],
+            "source": [
+              "self"
+            ],
+            "get_completion_args": [
+              "self"
+            ],
+            "format_completion": [
+              "self",
+              "item"
+            ]
+          },
+          "complexity": 10,
+          "decorators": []
+        },
+        {
+          "name": "ZshComplete",
+          "lineno": 447,
+          "end_lineno": 476,
+          "bases": [
+            "ShellComplete"
+          ],
+          "methods": [
+            "get_completion_args",
+            "format_completion"
+          ],
+          "method_signatures": {
+            "get_completion_args": [
+              "self"
+            ],
+            "format_completion": [
+              "self",
+              "item"
+            ]
+          },
+          "complexity": 5,
+          "decorators": []
+        },
+        {
+          "name": "FishComplete",
+          "lineno": 479,
+          "end_lineno": 513,
+          "bases": [
+            "ShellComplete"
+          ],
+          "methods": [
+            "get_completion_args",
+            "format_completion"
+          ],
+          "method_signatures": {
+            "get_completion_args": [
+              "self"
+            ],
+            "format_completion": [
+              "self",
+              "item"
+            ]
+          },
+          "complexity": 7,
+          "decorators": []
+        },
+        {
+          "name": "PowerShellComplete",
+          "lineno": 516,
+          "end_lineno": 547,
+          "bases": [
+            "ShellComplete"
+          ],
+          "methods": [
+            "get_completion_args",
+            "format_completion"
+          ],
+          "method_signatures": {
+            "get_completion_args": [
+              "self"
+            ],
+            "format_completion": [
+              "self",
+              "item"
+            ]
+          },
+          "complexity": 4,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "click.core",
+        "click.core.Argument",
+        "click.core.Command",
+        "click.core.Context",
+        "click.core.Group",
+        "click.core.Option",
+        "click.core.Parameter",
+        "click.core.ParameterSource",
+        "click.utils",
+        "click.utils.echo",
+        "collections.abc",
+        "gettext",
+        "gettext.gettext",
+        "os",
+        "re",
+        "shlex",
+        "shutil",
+        "subprocess",
+        "typing"
+      ],
+      "type_imports": [
+        "typing_extensions",
+        "typing_extensions.TypeVar"
+      ]
+    },
+    {
+      "path": "src/click/termui.py",
+      "module_name": "click.termui",
+      "is_package": false,
+      "loc": 1024,
+      "complexity": 118,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "_mask_hidden_input",
+          "lineno": 61,
+          "end_lineno": 76,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "message",
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Replace occurrences of ``value`` in ``message`` with a fixed mask.\n\nBoth ``repr(value)`` (the form built-in :class:`ParamType` errors use\nvia ``{value!r}``) and the raw value are masked. The raw-value"
+        },
+        {
+          "name": "hidden_prompt_func",
+          "lineno": 79,
+          "end_lineno": 82,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "prompt"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "_readline_prompt",
+          "lineno": 85,
+          "end_lineno": 105,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "func",
+            "text",
+            "err"
+          ],
+          "kwonlyargs": [],
+          "complexity": 5,
+          "docstring": "Call a prompt function, passing the full prompt so readline can\nhandle line editing and cursor positioning correctly.\n\nThe prompt is handed to *func* (such as :func:`input`) rather than\nwritten throug"
+        },
+        {
+          "name": "_build_prompt",
+          "lineno": 108,
+          "end_lineno": 125,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "text",
+            "suffix",
+            "show_default",
+            "default",
+            "show_choices",
+            "type"
+          ],
+          "kwonlyargs": [],
+          "complexity": 7,
+          "docstring": ""
+        },
+        {
+          "name": "_format_default",
+          "lineno": 128,
+          "end_lineno": 135,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "default"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": ""
+        },
+        {
+          "name": "prompt",
+          "lineno": 139,
+          "end_lineno": 150,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "text",
+            "default",
+            "hide_input",
+            "confirmation_prompt",
+            "type",
+            "value_proc",
+            "prompt_suffix",
+            "show_default",
+            "err",
+            "show_choices"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "prompt",
+          "lineno": 154,
+          "end_lineno": 165,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "text",
+            "default",
+            "hide_input",
+            "confirmation_prompt",
+            "type",
+            "value_proc",
+            "prompt_suffix",
+            "show_default",
+            "err",
+            "show_choices"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "prompt",
+          "lineno": 168,
+          "end_lineno": 286,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "text",
+            "default",
+            "hide_input",
+            "confirmation_prompt",
+            "type",
+            "value_proc",
+            "prompt_suffix",
+            "show_default",
+            "err",
+            "show_choices"
+          ],
+          "kwonlyargs": [],
+          "complexity": 19,
+          "docstring": "Prompts a user for input.  This is a convenience function that can\nbe used to prompt a user for input later.\n\nIf the user aborts the input by sending an interrupt signal, this\nfunction will catch it a"
+        },
+        {
+          "name": "confirm",
+          "lineno": 289,
+          "end_lineno": 345,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "text",
+            "default",
+            "abort",
+            "prompt_suffix",
+            "show_default",
+            "err"
+          ],
+          "kwonlyargs": [],
+          "complexity": 11,
+          "docstring": "Prompts for confirmation (yes/no question).\n\nIf the user aborts the input by sending a interrupt signal this\nfunction will catch it and raise a :exc:`Abort` exception.\n\n:param text: the question to as"
+        },
+        {
+          "name": "get_pager_file",
+          "lineno": 348,
+          "end_lineno": 364,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "color"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": "Context manager.\n\nYields a writable file-like object which can be used as an output pager.\n\n.. versionadded:: 8.4.0\n\n:param color: controls if the pager supports ANSI colors or not.  The\n             "
+        },
+        {
+          "name": "echo_via_pager",
+          "lineno": 367,
+          "end_lineno": 399,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "text_or_generator",
+            "color"
+          ],
+          "kwonlyargs": [],
+          "complexity": 7,
+          "docstring": "This function takes a text and shows it via an environment specific\npager on stdout.\n\n.. versionchanged:: 3.0\n   Added the `color` flag.\n\n:param text_or_generator: the text to page, or alternatively, "
+        },
+        {
+          "name": "progressbar",
+          "lineno": 403,
+          "end_lineno": 419,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [],
+          "kwonlyargs": [
+            "length",
+            "label",
+            "hidden",
+            "show_eta",
+            "show_percent",
+            "show_pos",
+            "fill_char",
+            "empty_char",
+            "bar_template",
+            "info_sep",
+            "width",
+            "file",
+            "color",
+            "update_min_steps"
+          ],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "progressbar",
+          "lineno": 423,
+          "end_lineno": 440,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "iterable",
+            "length",
+            "label",
+            "hidden",
+            "show_eta",
+            "show_percent",
+            "show_pos",
+            "item_show_func",
+            "fill_char",
+            "empty_char",
+            "bar_template",
+            "info_sep",
+            "width",
+            "file",
+            "color",
+            "update_min_steps"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "progressbar",
+          "lineno": 443,
+          "end_lineno": 599,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "iterable",
+            "length",
+            "label",
+            "hidden",
+            "show_eta",
+            "show_percent",
+            "show_pos",
+            "item_show_func",
+            "fill_char",
+            "empty_char",
+            "bar_template",
+            "info_sep",
+            "width",
+            "file",
+            "color",
+            "update_min_steps"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": "This function creates an iterable context manager that can be used\nto iterate over something while showing a progress bar.  It will\neither iterate over the `iterable` or `length` items (that are count"
+        },
+        {
+          "name": "clear",
+          "lineno": 602,
+          "end_lineno": 613,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Clears the terminal screen.  This will have the effect of clearing\nthe whole visible space of the terminal and moving the cursor to the\ntop left.  This does not do anything if not connected to a termi"
+        },
+        {
+          "name": "_interpret_color",
+          "lineno": 616,
+          "end_lineno": 638,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "color",
+            "offset"
+          ],
+          "kwonlyargs": [],
+          "complexity": 12,
+          "docstring": "Interprets a color value and returns the corresponding ANSI code."
+        },
+        {
+          "name": "style",
+          "lineno": 641,
+          "end_lineno": 765,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "text",
+            "fg",
+            "bg",
+            "bold",
+            "dim",
+            "underline",
+            "overline",
+            "italic",
+            "blink",
+            "reverse",
+            "strikethrough",
+            "reset"
+          ],
+          "kwonlyargs": [],
+          "complexity": 21,
+          "docstring": "Styles a text with ANSI styles and returns the new string.  By\ndefault the styling is self contained which means that at the end\nof the string a reset code is issued.  This can be prevented by\npassing"
+        },
+        {
+          "name": "unstyle",
+          "lineno": 768,
+          "end_lineno": 777,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "text"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": "Removes ANSI styling information from a string.  Usually it's not\nnecessary to use this function as Click's echo function will\nautomatically remove styling if necessary.\n\n.. versionadded:: 2.0\n\n:param"
+        },
+        {
+          "name": "secho",
+          "lineno": 780,
+          "end_lineno": 811,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "message",
+            "file",
+            "nl",
+            "err",
+            "color"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": "This function combines :func:`echo` and :func:`style` into one\ncall.  As such the following two calls are the same::\n\n    click.secho('Hello World!', fg='green')\n    click.echo(click.style('Hello Worl"
+        },
+        {
+          "name": "edit",
+          "lineno": 815,
+          "end_lineno": 821,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "text",
+            "editor",
+            "env",
+            "require_save",
+            "extension"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "edit",
+          "lineno": 825,
+          "end_lineno": 831,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "text",
+            "editor",
+            "env",
+            "require_save",
+            "extension"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "edit",
+          "lineno": 835,
+          "end_lineno": 845,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "text",
+            "editor",
+            "env",
+            "require_save",
+            "extension",
+            "filename"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "edit",
+          "lineno": 848,
+          "end_lineno": 920,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "text",
+            "editor",
+            "env",
+            "require_save",
+            "extension",
+            "filename"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": "Edits the given text in the defined editor.  If an editor is given\n(should be the full path to the executable but the regular operating\nsystem search path is used for finding the executable) it overri"
+        },
+        {
+          "name": "launch",
+          "lineno": 923,
+          "end_lineno": 949,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "url",
+            "wait",
+            "locate"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": "This function launches the given URL (or filename) in the default\nviewer application for this file type.  If this is an executable, it\nmight launch the executable in a new session.  The return value i"
+        },
+        {
+          "name": "getchar",
+          "lineno": 957,
+          "end_lineno": 984,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "echo"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Fetches a single character from the terminal and returns it.  This\nwill always return a unicode character and under certain rare\ncircumstances this might return more than one character.  The\nsituation"
+        },
+        {
+          "name": "raw_terminal",
+          "lineno": 987,
+          "end_lineno": 990,
+          "is_async": false,
+          "decorators": [],
+          "args": [],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "pause",
+          "lineno": 993,
+          "end_lineno": 1024,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "info",
+            "err"
+          ],
+          "kwonlyargs": [],
+          "complexity": 7,
+          "docstring": "This command stops execution and waits for the user to press any\nkey to continue.  This is similar to the Windows batch \"pause\"\ncommand.  If the program is not run through a terminal, this command\nwil"
+        }
+      ],
+      "classes": [],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "click",
+        "click._compat",
+        "click._compat.isatty",
+        "click._compat.strip_ansi",
+        "click._termui_impl",
+        "click._termui_impl.Editor",
+        "click._termui_impl.ProgressBar",
+        "click._termui_impl.get_pager_file",
+        "click._termui_impl.getchar",
+        "click._termui_impl.open_url",
+        "click._termui_impl.raw_terminal",
+        "click.exceptions",
+        "click.exceptions.Abort",
+        "click.exceptions.UsageError",
+        "click.globals",
+        "click.globals.resolve_color_default",
+        "click.types",
+        "click.types.Choice",
+        "click.types.ParamType",
+        "click.types.convert_type",
+        "click.utils",
+        "click.utils._LazyFile",
+        "click.utils.echo",
+        "collections.abc",
+        "contextlib",
+        "contextlib.AbstractContextManager",
+        "contextlib.redirect_stdout",
+        "getpass",
+        "gettext",
+        "gettext.gettext",
+        "inspect",
+        "io",
+        "itertools",
+        "os",
+        "re",
+        "sys",
+        "typing"
+      ],
+      "type_imports": [
+        "click._termui_impl",
+        "click._termui_impl.ProgressBar"
+      ]
+    },
+    {
+      "path": "src/click/testing.py",
+      "module_name": "click.testing",
+      "is_package": false,
+      "loc": 796,
+      "complexity": 88,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "_pause_echo",
+          "lineno": 71,
+          "end_lineno": 77,
+          "is_async": false,
+          "decorators": [
+            "contextlib.contextmanager"
+          ],
+          "args": [
+            "stream"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "make_input_stream",
+          "lineno": 211,
+          "end_lineno": 228,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "input",
+            "charset"
+          ],
+          "kwonlyargs": [],
+          "complexity": 5,
+          "docstring": ""
+        }
+      ],
+      "classes": [
+        {
+          "name": "EchoingStdin",
+          "lineno": 32,
+          "end_lineno": 67,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "__getattr__",
+            "_echo",
+            "read",
+            "read1",
+            "readline",
+            "readlines",
+            "__iter__",
+            "__repr__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "input",
+              "output"
+            ],
+            "__getattr__": [
+              "self",
+              "x"
+            ],
+            "_echo": [
+              "self",
+              "rv"
+            ],
+            "read": [
+              "self",
+              "n"
+            ],
+            "read1": [
+              "self",
+              "n"
+            ],
+            "readline": [
+              "self",
+              "n"
+            ],
+            "readlines": [
+              "self"
+            ],
+            "__iter__": [
+              "self"
+            ],
+            "__repr__": [
+              "self"
+            ]
+          },
+          "complexity": 12,
+          "decorators": []
+        },
+        {
+          "name": "_FDCapture",
+          "lineno": 80,
+          "end_lineno": 114,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "start",
+            "stop"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "targetfd"
+            ],
+            "start": [
+              "self"
+            ],
+            "stop": [
+              "self"
+            ]
+          },
+          "complexity": 3,
+          "decorators": []
+        },
+        {
+          "name": "BytesIOCopy",
+          "lineno": 117,
+          "end_lineno": 135,
+          "bases": [
+            "io.BytesIO"
+          ],
+          "methods": [
+            "__init__",
+            "flush",
+            "write"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "copy_to"
+            ],
+            "flush": [
+              "self"
+            ],
+            "write": [
+              "self",
+              "b"
+            ]
+          },
+          "complexity": 3,
+          "decorators": []
+        },
+        {
+          "name": "StreamMixer",
+          "lineno": 138,
+          "end_lineno": 153,
+          "bases": [],
+          "methods": [
+            "__init__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self"
+            ]
+          },
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "_NamedTextIOWrapper",
+          "lineno": 156,
+          "end_lineno": 208,
+          "bases": [
+            "io.TextIOWrapper"
+          ],
+          "methods": [
+            "__init__",
+            "close",
+            "fileno",
+            "name",
+            "mode"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "buffer",
+              "name",
+              "mode",
+              "**kwargs"
+            ],
+            "close": [
+              "self"
+            ],
+            "fileno": [
+              "self"
+            ],
+            "name": [
+              "self"
+            ],
+            "mode": [
+              "self"
+            ]
+          },
+          "complexity": 6,
+          "decorators": []
+        },
+        {
+          "name": "Result",
+          "lineno": 231,
+          "end_lineno": 314,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "output",
+            "stdout",
+            "stderr",
+            "__repr__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "runner",
+              "stdout_bytes",
+              "stderr_bytes",
+              "output_bytes",
+              "return_value",
+              "exit_code",
+              "exception",
+              "exc_info"
+            ],
+            "output": [
+              "self"
+            ],
+            "stdout": [
+              "self"
+            ],
+            "stderr": [
+              "self"
+            ],
+            "__repr__": [
+              "self"
+            ]
+          },
+          "complexity": 6,
+          "decorators": []
+        },
+        {
+          "name": "CliRunner",
+          "lineno": 317,
+          "end_lineno": 796,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "get_default_prog_name",
+            "make_env",
+            "isolation",
+            "invoke",
+            "isolated_filesystem"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "charset",
+              "env",
+              "echo_stdin",
+              "catch_exceptions",
+              "capture"
+            ],
+            "get_default_prog_name": [
+              "self",
+              "cli"
+            ],
+            "make_env": [
+              "self",
+              "overrides"
+            ],
+            "isolation": [
+              "self",
+              "input",
+              "env",
+              "color"
+            ],
+            "invoke": [
+              "self",
+              "cli",
+              "args",
+              "input",
+              "env",
+              "catch_exceptions",
+              "color",
+              "**extra"
+            ],
+            "isolated_filesystem": [
+              "self",
+              "temp_dir"
+            ]
+          },
+          "complexity": 49,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "click",
+        "click._compat",
+        "click._compat._find_binary_reader",
+        "click.formatting",
+        "click.termui",
+        "click.utils",
+        "collections.abc",
+        "contextlib",
+        "io",
+        "os",
+        "pdb",
+        "shlex",
+        "shutil",
+        "sys",
+        "tempfile",
+        "types",
+        "types.TracebackType",
+        "typing",
+        "warnings"
+      ],
+      "type_imports": [
+        "_typeshed",
+        "_typeshed.ReadableBuffer",
+        "click.core",
+        "click.core.Command"
+      ]
+    },
+    {
+      "path": "src/click/types.py",
+      "module_name": "click.types",
+      "is_package": false,
+      "loc": 1437,
+      "complexity": 201,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "_is_file_like",
+          "lineno": 1046,
+          "end_lineno": 1047,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        },
+        {
+          "name": "_guess_type",
+          "lineno": 1311,
+          "end_lineno": 1343,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "ty",
+            "default"
+          ],
+          "kwonlyargs": [],
+          "complexity": 6,
+          "docstring": "Infer a type from *ty* or *default*.\n\nReturns *ty* unchanged when it is not ``None``.  Otherwise inspects\n*default* to produce a ``type``, a ``tuple`` of types (for tuple\ndefaults), or ``None``."
+        },
+        {
+          "name": "convert_type",
+          "lineno": 1347,
+          "end_lineno": 1347,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "ty",
+            "default"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "convert_type",
+          "lineno": 1349,
+          "end_lineno": 1351,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "ty",
+            "default"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "convert_type",
+          "lineno": 1353,
+          "end_lineno": 1355,
+          "is_async": false,
+          "decorators": [
+            "t.overload"
+          ],
+          "args": [
+            "ty",
+            "default"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "convert_type",
+          "lineno": 1356,
+          "end_lineno": 1397,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "ty",
+            "default"
+          ],
+          "kwonlyargs": [],
+          "complexity": 12,
+          "docstring": "Find the most appropriate :class:`ParamType` for the given Python\ntype. If the type isn't provided, it can be inferred from a default\nvalue."
+        }
+      ],
+      "classes": [
+        {
+          "name": "ParamTypeInfoDict",
+          "lineno": 60,
+          "end_lineno": 62,
+          "bases": [
+            "t.TypedDict"
+          ],
+          "methods": [],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "ParamType",
+          "lineno": 65,
+          "end_lineno": 239,
+          "bases": [
+            "t.Generic[_ValueT_co, _InputT_contra]",
+            "abc.ABC"
+          ],
+          "methods": [
+            "to_info_dict",
+            "__call__",
+            "__call__",
+            "__call__",
+            "get_metavar",
+            "get_missing_message",
+            "convert",
+            "split_envvar_value",
+            "fail",
+            "shell_complete"
+          ],
+          "method_signatures": {
+            "to_info_dict": [
+              "self"
+            ],
+            "__call__": [
+              "self",
+              "value",
+              "param",
+              "ctx"
+            ],
+            "get_metavar": [
+              "self",
+              "param",
+              "ctx"
+            ],
+            "get_missing_message": [
+              "self",
+              "param",
+              "ctx"
+            ],
+            "convert": [
+              "self",
+              "value",
+              "param",
+              "ctx"
+            ],
+            "split_envvar_value": [
+              "self",
+              "rv"
+            ],
+            "fail": [
+              "self",
+              "message",
+              "param",
+              "ctx"
+            ],
+            "shell_complete": [
+              "self",
+              "ctx",
+              "param",
+              "incomplete"
+            ]
+          },
+          "complexity": 13,
+          "decorators": []
+        },
+        {
+          "name": "CompositeParamType",
+          "lineno": 242,
+          "end_lineno": 247,
+          "bases": [
+            "ParamType[_ValueT_co]"
+          ],
+          "methods": [
+            "arity"
+          ],
+          "method_signatures": {
+            "arity": [
+              "self"
+            ]
+          },
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "FuncParamType",
+          "lineno": 264,
+          "end_lineno": 289,
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_contra, _ValueT_co]"
+          ],
+          "methods": [
+            "__init__",
+            "to_info_dict",
+            "convert"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "func"
+            ],
+            "to_info_dict": [
+              "self"
+            ],
+            "convert": [
+              "self",
+              "value",
+              "param",
+              "ctx"
+            ]
+          },
+          "complexity": 6,
+          "decorators": []
+        },
+        {
+          "name": "UnprocessedParamType",
+          "lineno": 292,
+          "end_lineno": 301,
+          "bases": [
+            "ParamType[t.Any]"
+          ],
+          "methods": [
+            "convert",
+            "__repr__"
+          ],
+          "method_signatures": {
+            "convert": [
+              "self",
+              "value",
+              "param",
+              "ctx"
+            ],
+            "__repr__": [
+              "self"
+            ]
+          },
+          "complexity": 2,
+          "decorators": []
+        },
+        {
+          "name": "StringParamType",
+          "lineno": 304,
+          "end_lineno": 326,
+          "bases": [
+            "ParamType[str]"
+          ],
+          "methods": [
+            "convert",
+            "__repr__"
+          ],
+          "method_signatures": {
+            "convert": [
+              "self",
+              "value",
+              "param",
+              "ctx"
+            ],
+            "__repr__": [
+              "self"
+            ]
+          },
+          "complexity": 6,
+          "decorators": []
+        },
+        {
+          "name": "Choice",
+          "lineno": 342,
+          "end_lineno": 515,
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_co]"
+          ],
+          "methods": [
+            "__init__",
+            "to_info_dict",
+            "_normalized_mapping",
+            "normalize_choice",
+            "get_metavar",
+            "get_missing_message",
+            "convert",
+            "get_invalid_choice_message",
+            "__repr__",
+            "shell_complete"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "choices",
+              "case_sensitive"
+            ],
+            "to_info_dict": [
+              "self"
+            ],
+            "_normalized_mapping": [
+              "self",
+              "ctx"
+            ],
+            "normalize_choice": [
+              "self",
+              "choice",
+              "ctx"
+            ],
+            "get_metavar": [
+              "self",
+              "param",
+              "ctx"
+            ],
+            "get_missing_message": [
+              "self",
+              "param",
+              "ctx"
+            ],
+            "convert": [
+              "self",
+              "value",
+              "param",
+              "ctx"
+            ],
+            "get_invalid_choice_message": [
+              "self",
+              "value",
+              "ctx"
+            ],
+            "__repr__": [
+              "self"
+            ],
+            "shell_complete": [
+              "self",
+              "ctx",
+              "param",
+              "incomplete"
+            ]
+          },
+          "complexity": 31,
+          "decorators": []
+        },
+        {
+          "name": "DateTimeInfoDict",
+          "lineno": 518,
+          "end_lineno": 519,
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "methods": [],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "DateTime",
+          "lineno": 522,
+          "end_lineno": 590,
+          "bases": [
+            "ParamType[datetime]"
+          ],
+          "methods": [
+            "__init__",
+            "to_info_dict",
+            "get_metavar",
+            "_try_to_convert_date",
+            "convert",
+            "__repr__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "formats"
+            ],
+            "to_info_dict": [
+              "self"
+            ],
+            "get_metavar": [
+              "self",
+              "param",
+              "ctx"
+            ],
+            "_try_to_convert_date": [
+              "self",
+              "value",
+              "format"
+            ],
+            "convert": [
+              "self",
+              "value",
+              "param",
+              "ctx"
+            ],
+            "__repr__": [
+              "self"
+            ]
+          },
+          "complexity": 11,
+          "decorators": []
+        },
+        {
+          "name": "_NumberParamTypeBase",
+          "lineno": 593,
+          "end_lineno": 610,
+          "bases": [
+            "ParamType[_ValueT_co]",
+            "t.Generic[_ValueT_contra, _ValueT_co]"
+          ],
+          "methods": [
+            "convert"
+          ],
+          "method_signatures": {
+            "convert": [
+              "self",
+              "value",
+              "param",
+              "ctx"
+            ]
+          },
+          "complexity": 2,
+          "decorators": []
+        },
+        {
+          "name": "_NumberRangeBase",
+          "lineno": 632,
+          "end_lineno": 733,
+          "bases": [
+            "_NumberParamTypeBase[_ValueT_contra, _FloatValueT_co]",
+            "t.Generic[_ValueT_contra, _FloatValueT_co]"
+          ],
+          "methods": [
+            "__init__",
+            "to_info_dict",
+            "convert",
+            "_clamp",
+            "_describe_range",
+            "__repr__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "min",
+              "max",
+              "min_open",
+              "max_open",
+              "clamp"
+            ],
+            "to_info_dict": [
+              "self"
+            ],
+            "convert": [
+              "self",
+              "value",
+              "param",
+              "ctx"
+            ],
+            "_clamp": [
+              "self",
+              "bound",
+              "dir",
+              "open"
+            ],
+            "_describe_range": [
+              "self"
+            ],
+            "__repr__": [
+              "self"
+            ]
+          },
+          "complexity": 24,
+          "decorators": []
+        },
+        {
+          "name": "IntParamType",
+          "lineno": 736,
+          "end_lineno": 741,
+          "bases": [
+            "_NumberParamTypeBase[t.SupportsInt | t.SupportsIndex, int]"
+          ],
+          "methods": [
+            "__repr__"
+          ],
+          "method_signatures": {
+            "__repr__": [
+              "self"
+            ]
+          },
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "IntRange",
+          "lineno": 744,
+          "end_lineno": 765,
+          "bases": [
+            "_NumberRangeBase[int, int]",
+            "IntParamType"
+          ],
+          "methods": [
+            "_clamp"
+          ],
+          "method_signatures": {
+            "_clamp": [
+              "self",
+              "bound",
+              "dir",
+              "open"
+            ]
+          },
+          "complexity": 2,
+          "decorators": []
+        },
+        {
+          "name": "FloatParamType",
+          "lineno": 768,
+          "end_lineno": 773,
+          "bases": [
+            "_NumberParamTypeBase[t.SupportsFloat | t.SupportsIndex, float]"
+          ],
+          "methods": [
+            "__repr__"
+          ],
+          "method_signatures": {
+            "__repr__": [
+              "self"
+            ]
+          },
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "FloatRange",
+          "lineno": 776,
+          "end_lineno": 816,
+          "bases": [
+            "_NumberRangeBase[float, float]",
+            "FloatParamType"
+          ],
+          "methods": [
+            "__init__",
+            "_clamp"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "min",
+              "max",
+              "min_open",
+              "max_open",
+              "clamp"
+            ],
+            "_clamp": [
+              "self",
+              "bound",
+              "dir",
+              "open"
+            ]
+          },
+          "complexity": 6,
+          "decorators": []
+        },
+        {
+          "name": "BoolParamType",
+          "lineno": 819,
+          "end_lineno": 885,
+          "bases": [
+            "ParamType[bool]"
+          ],
+          "methods": [
+            "str_to_bool",
+            "convert",
+            "__repr__"
+          ],
+          "method_signatures": {
+            "str_to_bool": [
+              "value"
+            ],
+            "convert": [
+              "self",
+              "value",
+              "param",
+              "ctx"
+            ],
+            "__repr__": [
+              "self"
+            ]
+          },
+          "complexity": 5,
+          "decorators": []
+        },
+        {
+          "name": "UUIDParameterType",
+          "lineno": 888,
+          "end_lineno": 907,
+          "bases": [
+            "ParamType[uuid.UUID]"
+          ],
+          "methods": [
+            "convert",
+            "__repr__"
+          ],
+          "method_signatures": {
+            "convert": [
+              "self",
+              "value",
+              "param",
+              "ctx"
+            ],
+            "__repr__": [
+              "self"
+            ]
+          },
+          "complexity": 4,
+          "decorators": []
+        },
+        {
+          "name": "FileInfoDict",
+          "lineno": 910,
+          "end_lineno": 912,
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "methods": [],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "File",
+          "lineno": 915,
+          "end_lineno": 1043,
+          "bases": [
+            "ParamType[t.IO[t.Any]]"
+          ],
+          "methods": [
+            "__init__",
+            "to_info_dict",
+            "resolve_lazy_flag",
+            "convert",
+            "shell_complete"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "mode",
+              "encoding",
+              "errors",
+              "lazy",
+              "atomic"
+            ],
+            "to_info_dict": [
+              "self"
+            ],
+            "resolve_lazy_flag": [
+              "self",
+              "value"
+            ],
+            "convert": [
+              "self",
+              "value",
+              "param",
+              "ctx"
+            ],
+            "shell_complete": [
+              "self",
+              "ctx",
+              "param",
+              "incomplete"
+            ]
+          },
+          "complexity": 14,
+          "decorators": []
+        },
+        {
+          "name": "PathInfoDict",
+          "lineno": 1050,
+          "end_lineno": 1056,
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "methods": [],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "Path",
+          "lineno": 1059,
+          "end_lineno": 1251,
+          "bases": [
+            "ParamType[_PathT_co, str | os.PathLike[str]]",
+            "t.Generic[_PathT_co]"
+          ],
+          "methods": [
+            "__init__",
+            "to_info_dict",
+            "coerce_path_result",
+            "convert",
+            "shell_complete"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "exists",
+              "file_okay",
+              "dir_okay",
+              "writable",
+              "readable",
+              "resolve_path",
+              "allow_dash",
+              "path_type",
+              "executable"
+            ],
+            "to_info_dict": [
+              "self"
+            ],
+            "coerce_path_result": [
+              "self",
+              "value"
+            ],
+            "convert": [
+              "self",
+              "value",
+              "param",
+              "ctx"
+            ],
+            "shell_complete": [
+              "self",
+              "ctx",
+              "param",
+              "incomplete"
+            ]
+          },
+          "complexity": 32,
+          "decorators": []
+        },
+        {
+          "name": "TupleInfoDict",
+          "lineno": 1254,
+          "end_lineno": 1255,
+          "bases": [
+            "ParamTypeInfoDict"
+          ],
+          "methods": [],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        },
+        {
+          "name": "Tuple",
+          "lineno": 1258,
+          "end_lineno": 1308,
+          "bases": [
+            "CompositeParamType[tuple[t.Any, ...]]"
+          ],
+          "methods": [
+            "__init__",
+            "to_info_dict",
+            "name",
+            "arity",
+            "convert"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "types"
+            ],
+            "to_info_dict": [
+              "self"
+            ],
+            "name": [
+              "self"
+            ],
+            "arity": [
+              "self"
+            ],
+            "convert": [
+              "self",
+              "value",
+              "param",
+              "ctx"
+            ]
+          },
+          "complexity": 10,
+          "decorators": []
+        },
+        {
+          "name": "OptionHelpExtra",
+          "lineno": 1433,
+          "end_lineno": 1437,
+          "bases": [
+            "t.TypedDict"
+          ],
+          "methods": [],
+          "method_signatures": {},
+          "complexity": 1,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "abc",
+        "click._compat",
+        "click._compat._get_argv_encoding",
+        "click._compat.open_stream",
+        "click.exceptions",
+        "click.exceptions.BadParameter",
+        "click.shell_completion",
+        "click.shell_completion.CompletionItem",
+        "click.utils",
+        "click.utils._LazyFile",
+        "click.utils._safecall",
+        "click.utils.format_filename",
+        "collections.abc",
+        "datetime",
+        "datetime.datetime",
+        "enum",
+        "gettext",
+        "gettext.gettext",
+        "gettext.ngettext",
+        "operator",
+        "os",
+        "stat",
+        "sys",
+        "typing",
+        "uuid"
+      ],
+      "type_imports": [
+        "click.core",
+        "click.core.Context",
+        "click.core.Parameter",
+        "click.shell_completion",
+        "click.shell_completion.CompletionItem",
+        "typing_extensions"
+      ]
+    },
+    {
+      "path": "src/click/utils.py",
+      "module_name": "click.utils",
+      "is_package": false,
+      "loc": 676,
+      "complexity": 88,
+      "has_tests": true,
+      "functions": [
+        {
+          "name": "_posixify",
+          "lineno": 32,
+          "end_lineno": 33,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "name"
+          ],
+          "kwonlyargs": [],
+          "complexity": 1,
+          "docstring": ""
+        },
+        {
+          "name": "_safecall",
+          "lineno": 36,
+          "end_lineno": 49,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "func"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Wraps a function so that it swallows exceptions.\n\n:meta private:"
+        },
+        {
+          "name": "make_str",
+          "lineno": 52,
+          "end_lineno": 59,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "value"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": "Converts a value into a valid string."
+        },
+        {
+          "name": "_make_default_short_help",
+          "lineno": 62,
+          "end_lineno": 100,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "help",
+            "max_length"
+          ],
+          "kwonlyargs": [],
+          "complexity": 10,
+          "docstring": "Returns a condensed version of help string.\n\n:meta private:"
+        },
+        {
+          "name": "echo",
+          "lineno": 240,
+          "end_lineno": 334,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "message",
+            "file",
+            "nl",
+            "err",
+            "color"
+          ],
+          "kwonlyargs": [],
+          "complexity": 11,
+          "docstring": "Print a message and newline to stdout or a file. This should be\nused instead of :func:`print` because it provides better support\nfor different data, files, and environments.\n\nCompared to :func:`print`"
+        },
+        {
+          "name": "_get_binary_stream",
+          "lineno": 337,
+          "end_lineno": 351,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "name"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Returns a system stream for byte processing.\n\n.. deprecated:: 8.5.0\n    Will be removed in Click 9.0.\n\n:param name: the name of the stream to open.  Valid names are ``'stdin'``,\n             ``'stdout"
+        },
+        {
+          "name": "_get_text_stream",
+          "lineno": 354,
+          "end_lineno": 378,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "name",
+            "encoding",
+            "errors"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": "Returns a system stream for text processing.\n\n.. deprecated:: 8.5.0\n    Will be removed in Click 9.0.\n\nThis usually returns a wrapped stream around a binary stream returned from\n:func:`get_binary_stre"
+        },
+        {
+          "name": "open_file",
+          "lineno": 381,
+          "end_lineno": 427,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "filename",
+            "mode",
+            "encoding",
+            "errors",
+            "lazy",
+            "atomic"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": "Open a file, with extra behavior to handle ``'-'`` to indicate\na standard stream, lazy open on write, and atomic write. Similar to\nthe behavior of the :class:`~click.File` param type.\n\nIf ``'-'`` is g"
+        },
+        {
+          "name": "format_filename",
+          "lineno": 430,
+          "end_lineno": 469,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "filename",
+            "shorten"
+          ],
+          "kwonlyargs": [],
+          "complexity": 3,
+          "docstring": "Format a filename as a string for display. Ensures the filename can be\ndisplayed by replacing any invalid bytes or surrogate escapes in the name\nwith the replacement character ``\ufffd``.\n\nInvalid bytes or"
+        },
+        {
+          "name": "get_app_dir",
+          "lineno": 472,
+          "end_lineno": 518,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "app_name",
+            "roaming",
+            "force_posix"
+          ],
+          "kwonlyargs": [],
+          "complexity": 6,
+          "docstring": "Returns the config folder for the application.  The default behavior\nis to return whatever is most appropriate for the operating system.\n\nTo give you an idea, for an app called ``\"Foo Bar\"``, somethin"
+        },
+        {
+          "name": "_detect_program_name",
+          "lineno": 550,
+          "end_lineno": 602,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "path",
+            "_main"
+          ],
+          "kwonlyargs": [],
+          "complexity": 9,
+          "docstring": "Determine the command used to run the program, for use in help\ntext. If a file or entry point was executed, the file name is\nreturned. If ``python -m`` was used to execute a module or package,\n``pytho"
+        },
+        {
+          "name": "_expand_args",
+          "lineno": 605,
+          "end_lineno": 654,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "args"
+          ],
+          "kwonlyargs": [
+            "user",
+            "env",
+            "glob_recursive"
+          ],
+          "complexity": 6,
+          "docstring": "Simulate Unix shell expansion with Python functions.\n\nSee :func:`glob.glob`, :func:`os.path.expanduser`, and\n:func:`os.path.expandvars`.\n\nThis is intended for use on Windows, where the shell does not "
+        },
+        {
+          "name": "__getattr__",
+          "lineno": 657,
+          "end_lineno": 676,
+          "is_async": false,
+          "decorators": [],
+          "args": [
+            "name"
+          ],
+          "kwonlyargs": [],
+          "complexity": 2,
+          "docstring": ""
+        }
+      ],
+      "classes": [
+        {
+          "name": "_LazyFile",
+          "lineno": 103,
+          "end_lineno": 196,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "__getattr__",
+            "__repr__",
+            "open",
+            "close",
+            "close_intelligently",
+            "__enter__",
+            "__exit__",
+            "__iter__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "filename",
+              "mode",
+              "encoding",
+              "errors",
+              "atomic"
+            ],
+            "__getattr__": [
+              "self",
+              "name"
+            ],
+            "__repr__": [
+              "self"
+            ],
+            "open": [
+              "self"
+            ],
+            "close": [
+              "self"
+            ],
+            "close_intelligently": [
+              "self"
+            ],
+            "__enter__": [
+              "self"
+            ],
+            "__exit__": [
+              "self",
+              "exc_type",
+              "exc_value",
+              "tb"
+            ],
+            "__iter__": [
+              "self"
+            ]
+          },
+          "complexity": 16,
+          "decorators": []
+        },
+        {
+          "name": "_KeepOpenFile",
+          "lineno": 199,
+          "end_lineno": 237,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "__getattr__",
+            "__enter__",
+            "__exit__",
+            "__repr__",
+            "__iter__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "file"
+            ],
+            "__getattr__": [
+              "self",
+              "name"
+            ],
+            "__enter__": [
+              "self"
+            ],
+            "__exit__": [
+              "self",
+              "exc_type",
+              "exc_value",
+              "tb"
+            ],
+            "__repr__": [
+              "self"
+            ],
+            "__iter__": [
+              "self"
+            ]
+          },
+          "complexity": 6,
+          "decorators": []
+        },
+        {
+          "name": "_PacifyFlushWrapper",
+          "lineno": 521,
+          "end_lineno": 547,
+          "bases": [],
+          "methods": [
+            "__init__",
+            "flush",
+            "__getattr__"
+          ],
+          "method_signatures": {
+            "__init__": [
+              "self",
+              "wrapped"
+            ],
+            "flush": [
+              "self"
+            ],
+            "__getattr__": [
+              "self",
+              "attr"
+            ]
+          },
+          "complexity": 5,
+          "decorators": []
+        }
+      ],
+      "imports": [
+        "__future__",
+        "__future__.annotations",
+        "click._compat",
+        "click._compat.WIN",
+        "click._compat._default_text_stderr",
+        "click._compat._default_text_stdout",
+        "click._compat._find_binary_writer",
+        "click._compat.binary_streams",
+        "click._compat.open_stream",
+        "click._compat.should_strip_ansi",
+        "click._compat.strip_ansi",
+        "click._compat.text_streams",
+        "click.exceptions",
+        "click.exceptions.FileError",
+        "click.globals",
+        "click.globals.resolve_color_default",
+        "collections.abc",
+        "errno",
+        "functools",
+        "functools.update_wrapper",
+        "gettext",
+        "gettext.gettext",
+        "glob",
+        "glob.glob",
+        "os",
+        "re",
+        "sys",
+        "textwrap",
+        "types",
+        "types.ModuleType",
+        "types.TracebackType",
+        "typing",
+        "warnings"
+      ],
+      "type_imports": [
+        "typing_extensions"
+      ]
+    }
+  ],
+  "all_public_functions": [
+    "click._compat.is_ascii_encoding",
+    "click._compat.get_best_encoding",
+    "click._compat.get_binary_stdin",
+    "click._compat.get_binary_stdout",
+    "click._compat.get_binary_stderr",
+    "click._compat.get_text_stdin",
+    "click._compat.get_text_stdout",
+    "click._compat.get_text_stderr",
+    "click._compat.open_stream",
+    "click._compat.strip_ansi",
+    "click._compat.should_strip_ansi",
+    "click._compat.term_len",
+    "click._compat.isatty",
+    "click._termui_impl.get_pager_file",
+    "click._termui_impl.open_url",
+    "click.core.batch",
+    "click.core.augment_usage_errors",
+    "click.core.iter_params_for_processing",
+    "click.decorators.pass_context",
+    "click.decorators.pass_obj",
+    "click.decorators.make_pass_decorator",
+    "click.decorators.pass_meta_key",
+    "click.decorators.command",
+    "click.decorators.command",
+    "click.decorators.command",
+    "click.decorators.command",
+    "click.decorators.command",
+    "click.decorators.group",
+    "click.decorators.group",
+    "click.decorators.group",
+    "click.decorators.group",
+    "click.decorators.group",
+    "click.decorators.argument",
+    "click.decorators.option",
+    "click.decorators.confirmation_option",
+    "click.decorators.password_option",
+    "click.decorators.version_option",
+    "click.decorators.custom_version_option",
+    "click.decorators.help_option",
+    "click.formatting.measure_table",
+    "click.formatting.iter_rows",
+    "click.formatting.wrap_text",
+    "click.formatting.join_options",
+    "click.globals.get_current_context",
+    "click.globals.get_current_context",
+    "click.globals.get_current_context",
+    "click.globals.push_context",
+    "click.globals.pop_context",
+    "click.globals.resolve_color_default",
+    "click.shell_completion.shell_complete",
+    "click.shell_completion.add_completion_class",
+    "click.shell_completion.get_completion_class",
+    "click.shell_completion.get_completion_class",
+    "click.shell_completion.get_completion_class",
+    "click.shell_completion.get_completion_class",
+    "click.shell_completion.get_completion_class",
+    "click.shell_completion.split_arg_string",
+    "click.termui.hidden_prompt_func",
+    "click.termui.prompt",
+    "click.termui.prompt",
+    "click.termui.prompt",
+    "click.termui.confirm",
+    "click.termui.get_pager_file",
+    "click.termui.echo_via_pager",
+    "click.termui.progressbar",
+    "click.termui.progressbar",
+    "click.termui.progressbar",
+    "click.termui.clear",
+    "click.termui.style",
+    "click.termui.unstyle",
+    "click.termui.secho",
+    "click.termui.edit",
+    "click.termui.edit",
+    "click.termui.edit",
+    "click.termui.edit",
+    "click.termui.launch",
+    "click.termui.getchar",
+    "click.termui.raw_terminal",
+    "click.termui.pause",
+    "click.testing.make_input_stream",
+    "click.types.convert_type",
+    "click.types.convert_type",
+    "click.types.convert_type",
+    "click.types.convert_type",
+    "click.utils.make_str",
+    "click.utils.echo",
+    "click.utils.open_file",
+    "click.utils.format_filename",
+    "click.utils.get_app_dir"
+  ],
+  "all_public_classes": [
+    "click._termui_impl.ProgressBar",
+    "click._termui_impl.Editor",
+    "click._textwrap.TextWrapper",
+    "click._utils.Sentinel",
+    "click._winconsole.ConsoleStream",
+    "click.core.ParameterSource",
+    "click.core.Context",
+    "click.core.Command",
+    "click.core.Group",
+    "click.core.CommandCollection",
+    "click.core.Parameter",
+    "click.core.Option",
+    "click.core.Argument",
+    "click.exceptions.ClickException",
+    "click.exceptions.UsageError",
+    "click.exceptions.BadParameter",
+    "click.exceptions.MissingParameter",
+    "click.exceptions.NoSuchOption",
+    "click.exceptions.NoSuchCommand",
+    "click.exceptions.BadOptionUsage",
+    "click.exceptions.BadArgumentUsage",
+    "click.exceptions.NoArgsIsHelpError",
+    "click.exceptions.FileError",
+    "click.exceptions.Abort",
+    "click.exceptions.Exit",
+    "click.formatting.HelpFormatter",
+    "click.shell_completion.CompletionItem",
+    "click.shell_completion.ShellComplete",
+    "click.shell_completion.BashComplete",
+    "click.shell_completion.ZshComplete",
+    "click.shell_completion.FishComplete",
+    "click.shell_completion.PowerShellComplete",
+    "click.testing.EchoingStdin",
+    "click.testing.BytesIOCopy",
+    "click.testing.StreamMixer",
+    "click.testing.Result",
+    "click.testing.CliRunner",
+    "click.types.ParamTypeInfoDict",
+    "click.types.ParamType",
+    "click.types.CompositeParamType",
+    "click.types.FuncParamType",
+    "click.types.UnprocessedParamType",
+    "click.types.StringParamType",
+    "click.types.Choice",
+    "click.types.DateTimeInfoDict",
+    "click.types.DateTime",
+    "click.types.IntParamType",
+    "click.types.IntRange",
+    "click.types.FloatParamType",
+    "click.types.FloatRange",
+    "click.types.BoolParamType",
+    "click.types.UUIDParameterType",
+    "click.types.FileInfoDict",
+    "click.types.File",
+    "click.types.PathInfoDict",
+    "click.types.Path",
+    "click.types.TupleInfoDict",
+    "click.types.Tuple",
+    "click.types.OptionHelpExtra"
+  ],
+  "decorator_usage": {
+    "contextlib.contextmanager": 5,
+    "contextmanager": 1,
+    "t.overload": 24
+  },
+  "extension_points": [
+    "click.core.Context",
+    "click.core.Command",
+    "click.core.Group",
+    "click.core.Parameter",
+    "click.core.Option",
+    "click.decorators",
+    "click.testing.CliRunner"
+  ],
+  "extension_point_details": [
+    {
+      "qualified_name": "click.core.Context",
+      "module": "click.core",
+      "class_name": "Context",
+      "file_path": "src/click/core.py",
+      "lineno": 213,
+      "hook_methods": [
+        "get_help",
+        "invoke",
+        "invoke",
+        "invoke"
+      ],
+      "init_params": [
+        "self",
+        "command",
+        "parent",
+        "info_name",
+        "obj",
+        "auto_envvar_prefix",
+        "default_map",
+        "terminal_width",
+        "max_content_width",
+        "resilient_parsing",
+        "allow_extra_args",
+        "allow_interspersed_args",
+        "ignore_unknown_options",
+        "help_option_names",
+        "token_normalize_func",
+        "color",
+        "show_default"
+      ],
+      "bases": []
+    },
+    {
+      "qualified_name": "click.core.Command",
+      "module": "click.core",
+      "class_name": "Command",
+      "file_path": "src/click/core.py",
+      "lineno": 960,
+      "hook_methods": [
+        "get_params",
+        "format_usage",
+        "make_parser",
+        "get_help",
+        "make_context",
+        "parse_args",
+        "invoke",
+        "main",
+        "main",
+        "main"
+      ],
+      "init_params": [
+        "self",
+        "name",
+        "context_settings",
+        "callback",
+        "params",
+        "help",
+        "epilog",
+        "short_help",
+        "options_metavar",
+        "add_help_option",
+        "no_args_is_help",
+        "hidden",
+        "deprecated"
+      ],
+      "bases": []
+    },
+    {
+      "qualified_name": "click.core.Group",
+      "module": "click.core",
+      "class_name": "Group",
+      "file_path": "src/click/core.py",
+      "lineno": 1671,
+      "hook_methods": [
+        "result_callback",
+        "parse_args",
+        "invoke"
+      ],
+      "init_params": [
+        "self",
+        "name",
+        "commands",
+        "invoke_without_command",
+        "no_args_is_help",
+        "subcommand_metavar",
+        "chain",
+        "result_callback",
+        "**kwargs"
+      ],
+      "bases": [
+        "Command"
+      ]
+    },
+    {
+      "qualified_name": "click.core.Parameter",
+      "module": "click.core",
+      "class_name": "Parameter",
+      "file_path": "src/click/core.py",
+      "lineno": 2209,
+      "hook_methods": [
+        "consume_value",
+        "type_cast_value",
+        "process_value",
+        "resolve_envvar_value",
+        "handle_parse_result"
+      ],
+      "init_params": [
+        "self",
+        "param_decls",
+        "type",
+        "required",
+        "default",
+        "callback",
+        "nargs",
+        "multiple",
+        "metavar",
+        "expose_value",
+        "is_eager",
+        "envvar",
+        "shell_complete",
+        "deprecated",
+        "help"
+      ],
+      "bases": [
+        "ABC"
+      ]
+    },
+    {
+      "qualified_name": "click.core.Option",
+      "module": "click.core",
+      "class_name": "Option",
+      "file_path": "src/click/core.py",
+      "lineno": 2891,
+      "hook_methods": [
+        "resolve_envvar_value",
+        "consume_value",
+        "process_value"
+      ],
+      "init_params": [
+        "self",
+        "param_decls",
+        "show_default",
+        "prompt",
+        "confirmation_prompt",
+        "prompt_required",
+        "hide_input",
+        "is_flag",
+        "flag_value",
+        "multiple",
+        "count",
+        "allow_from_autoenv",
+        "type",
+        "help",
+        "hidden",
+        "show_choices",
+        "show_envvar",
+        "deprecated",
+        "**attrs"
+      ],
+      "bases": [
+        "Parameter"
+      ]
+    },
+    {
+      "qualified_name": "click.decorators",
+      "module": "click.decorators",
+      "class_name": "(decorator module)",
+      "file_path": "src/click/decorators.py",
+      "lineno": 1,
+      "hook_methods": [
+        "pass_context",
+        "pass_obj",
+        "make_pass_decorator",
+        "pass_meta_key",
+        "command",
+        "command",
+        "command",
+        "command",
+        "command",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "argument",
+        "option",
+        "confirmation_option",
+        "password_option",
+        "version_option",
+        "custom_version_option",
+        "help_option"
+      ],
+      "init_params": [],
+      "bases": []
+    },
+    {
+      "qualified_name": "click.testing.CliRunner",
+      "module": "click.testing",
+      "class_name": "CliRunner",
+      "file_path": "src/click/testing.py",
+      "lineno": 317,
+      "hook_methods": [
+        "invoke"
+      ],
+      "init_params": [
+        "self",
+        "charset",
+        "env",
+        "echo_stdin",
+        "catch_exceptions",
+        "capture"
+      ],
+      "bases": []
+    }
+  ]
+}

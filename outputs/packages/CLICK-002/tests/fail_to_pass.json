@@ -1,0 +1,5 @@
+[
+  "/tests/feature_tests/test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse",
+  "/tests/feature_tests/test_click_002_feature.py::test_preset_options_appear_in_help_and_direct_apply",
+  "/tests/feature_tests/test_click_002_feature.py::test_preset_conflict_on_duplicate_apply_and_name"
+]

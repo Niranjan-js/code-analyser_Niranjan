@@ -1,0 +1,684 @@
+{
+  "generated_at_utc": "2026-12-03T13:43:22Z",
+  "repo": "https://github.com/pallets/click.git",
+  "verified_sha": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "clean_tree": true,
+  "baseline_upstream": {
+    "returncode": 0,
+    "passed": 2350,
+    "skipped": 108,
+    "xfailed": 1
+  },
+  "tasks_audited": 5,
+  "nop_verified_count": 5,
+  "oracle_verified_count": 5,
+  "total_mutants_generated": 25,
+  "total_mutants_killed": 25,
+  "overall_mutation_score": 1.0,
+  "harbor_schema_valid_count": 5,
+  "docker_executed": false,
+  "docker_note": "Docker/WSL not installed on this Windows host; Harbor lint/schema and local clean-clone worktree NOP/ORACLE ran cleanly.",
+  "duration_seconds": 277.03,
+  "tasks": [
+    {
+      "task_id": "CLICK-001",
+      "extension_point": "click.core.Option",
+      "novelty": {
+        "is_novel": true,
+        "confidence": 1.0,
+        "semantic_similarity": {
+          "executed": true,
+          "max_similarity": 0.3956,
+          "threshold": 0.78,
+          "nearest_unit": "src/click/core.py::resolve_envvar_value",
+          "top_matches": [
+            {
+              "unit": "src/click/core.py::resolve_envvar_value",
+              "similarity": 0.3956
+            },
+            {
+              "unit": "src/click/core.py::resolve_envvar_value",
+              "similarity": 0.2557
+            },
+            {
+              "unit": "src/click/core.py::value_from_envvar",
+              "similarity": 0.2164
+            }
+          ],
+          "collision": false
+        }
+      },
+      "nop": {
+        "verified": true,
+        "failed_count": 4,
+        "error_count": 0
+      },
+      "oracle": {
+        "verified": true,
+        "feature_passed": 4,
+        "feature_failed": 0,
+        "pass_to_pass_count": 40,
+        "fail_to_pass_count": 4
+      },
+      "mutation": {
+        "unmutated_passed": true,
+        "generated": 5,
+        "killed": 5,
+        "survived": 0,
+        "score": 1.0,
+        "mutants": [
+          {
+            "mutant_id": "CLICK-001-M01",
+            "index": 0,
+            "file": "src/click/precedence.py",
+            "line": 57,
+            "operator": "return_none",
+            "before_snippet": "return _default_profile",
+            "after_snippet": "return None",
+            "description": "return None @ line 57",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_001_feature.py::test_precedence_profile_inactive_and_singleton"
+          },
+          {
+            "mutant_id": "CLICK-001-M02",
+            "index": 1,
+            "file": "src/click/precedence.py",
+            "line": 30,
+            "operator": "return_none",
+            "before_snippet": "return cleaned or None",
+            "after_snippet": "return None",
+            "description": "return None @ line 30",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_001_feature.py::test_precedence_profile_cli_override_and_ctx_meta"
+          },
+          {
+            "mutant_id": "CLICK-001-M03",
+            "index": 2,
+            "file": "src/click/precedence.py",
+            "line": 37,
+            "operator": "return_none",
+            "before_snippet": "return (env_var_name,)",
+            "after_snippet": "return None",
+            "description": "return None @ line 37",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_001_feature.py::test_precedence_profile_inactive_and_singleton"
+          },
+          {
+            "mutant_id": "CLICK-001-M04",
+            "index": 3,
+            "file": "src/click/precedence.py",
+            "line": 36,
+            "operator": "return_none",
+            "before_snippet": "return (prefixed, env_var_name)",
+            "after_snippet": "return None",
+            "description": "return None @ line 36",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_001_feature.py::test_precedence_profile_cli_override_and_ctx_meta"
+          },
+          {
+            "mutant_id": "CLICK-001-M05",
+            "index": 4,
+            "file": "src/click/precedence.py",
+            "line": 43,
+            "operator": "return_none",
+            "before_snippet": "return val",
+            "after_snippet": "return None",
+            "description": "return None @ line 43",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_001_feature.py::test_precedence_profile_cli_override_and_ctx_meta"
+          }
+        ]
+      },
+      "harbor_package": {
+        "schema_valid": true,
+        "lint_findings": 0,
+        "sha256": {
+          "task.toml": "b53d307f6245e153446467e1d09814a4904510c2113885f7df47a7e772e21507",
+          "instruction.md": "60d16c03cb90321656c57f2e9fb848003520b5549a8e4b8b3df3d5e58b859860",
+          "solution/reference.patch": "67cbf6c5c191fa933e624cabfad9f6970222b4edb1c56e0efcab652daddc990a",
+          "solution/solve.sh": "bf2c00cc4700b7fec072e65826c3dae574cdec6b06ecd1b3c72edfdbe1fbd22f",
+          "tests/test.sh": "63b2a0e24b19eb3b97295612d1c8ca93e14271c54f93ae5e8b45f5062194ac5a",
+          "environment/Dockerfile": "6c4c2c06001b556f0248a236a131e88394540fdfb0a44d21c764845c524d337f"
+        }
+      }
+    },
+    {
+      "task_id": "CLICK-002",
+      "extension_point": "click.decorators",
+      "novelty": {
+        "is_novel": true,
+        "confidence": 1.0,
+        "semantic_similarity": {
+          "executed": true,
+          "max_similarity": 0.1852,
+          "threshold": 0.78,
+          "nearest_unit": "src/click/decorators.py::command",
+          "top_matches": [
+            {
+              "unit": "src/click/decorators.py::command",
+              "similarity": 0.1852
+            },
+            {
+              "unit": "src/click/decorators.py::command",
+              "similarity": 0.1852
+            },
+            {
+              "unit": "src/click/decorators.py::command",
+              "similarity": 0.1852
+            }
+          ],
+          "collision": false
+        }
+      },
+      "nop": {
+        "verified": true,
+        "failed_count": 3,
+        "error_count": 0
+      },
+      "oracle": {
+        "verified": true,
+        "feature_passed": 3,
+        "feature_failed": 0,
+        "pass_to_pass_count": 40,
+        "fail_to_pass_count": 3
+      },
+      "mutation": {
+        "unmutated_passed": true,
+        "generated": 8,
+        "killed": 8,
+        "survived": 0,
+        "score": 1.0,
+        "mutants": [
+          {
+            "mutant_id": "CLICK-002-M01",
+            "index": 0,
+            "file": "src/click/presets.py",
+            "line": 17,
+            "operator": "return_none",
+            "before_snippet": "return copy.deepcopy(param)",
+            "after_snippet": "return None",
+            "description": "return None @ line 17",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse"
+          },
+          {
+            "mutant_id": "CLICK-002-M02",
+            "index": 1,
+            "file": "src/click/presets.py",
+            "line": 93,
+            "operator": "return_none",
+            "before_snippet": "return decorator",
+            "after_snippet": "return None",
+            "description": "return None @ line 93",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse"
+          },
+          {
+            "mutant_id": "CLICK-002-M03",
+            "index": 2,
+            "file": "src/click/presets.py",
+            "line": 106,
+            "operator": "return_none",
+            "before_snippet": "return decorator",
+            "after_snippet": "return None",
+            "description": "return None @ line 106",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse"
+          },
+          {
+            "mutant_id": "CLICK-002-M04",
+            "index": 3,
+            "file": "src/click/presets.py",
+            "line": 45,
+            "operator": "return_none",
+            "before_snippet": "return func",
+            "after_snippet": "return None",
+            "description": "return None @ line 45",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse"
+          },
+          {
+            "mutant_id": "CLICK-002-M05",
+            "index": 4,
+            "file": "src/click/presets.py",
+            "line": 70,
+            "operator": "negate_bool",
+            "before_snippet": "if not hasattr(target, \"__click_params__\"):",
+            "after_snippet": "if hasattr(target, \"__click_params__\"):",
+            "description": "negate 'if not' @ line 70",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse"
+          },
+          {
+            "mutant_id": "CLICK-002-M06",
+            "index": 5,
+            "file": "src/click/presets.py",
+            "line": 73,
+            "operator": "return_none",
+            "before_snippet": "return target",
+            "after_snippet": "return None",
+            "description": "return None @ line 73",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse"
+          },
+          {
+            "mutant_id": "CLICK-002-M07",
+            "index": 6,
+            "file": "src/click/presets.py",
+            "line": 79,
+            "operator": "return_none",
+            "before_snippet": "return cls._registry[name]",
+            "after_snippet": "return None",
+            "description": "return None @ line 79",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse"
+          },
+          {
+            "mutant_id": "CLICK-002-M08",
+            "index": 7,
+            "file": "src/click/presets.py",
+            "line": 91,
+            "operator": "return_none",
+            "before_snippet": "return p.include(func)",
+            "after_snippet": "return None",
+            "description": "return None @ line 91",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_002_feature.py::test_preset_decorator_and_multi_command_reuse"
+          }
+        ]
+      },
+      "harbor_package": {
+        "schema_valid": true,
+        "lint_findings": 0,
+        "sha256": {
+          "task.toml": "5bcacc287e7ab11fa39bfdedca040e0e680f8363eb683a86b7784ffad076282a",
+          "instruction.md": "b043bda13fbf901dd9e55c15abc76127ff78cb4ec2c4ff340fe8a91ff77cfc74",
+          "solution/reference.patch": "c3b8b7748fc38d5119868041b89d50f88099876cf996e931384949c1c305b52b",
+          "solution/solve.sh": "2509ccda7e786d29e0e7b40c8872af87fd3ee4031284e9af88b9e928d41bd424",
+          "tests/test.sh": "fd728c625f1cb461f9f77824ccb4bdb93185cc78daa6ddd7910a830b9879b72d",
+          "environment/Dockerfile": "25810682000e2e96e197d93c6589761d6af9e90e7a2b4eb540f70330817c6b66"
+        }
+      }
+    },
+    {
+      "task_id": "CLICK-003",
+      "extension_point": "click.core.Context",
+      "novelty": {
+        "is_novel": true,
+        "confidence": 1.0,
+        "semantic_similarity": {
+          "executed": true,
+          "max_similarity": 0.2475,
+          "threshold": 0.78,
+          "nearest_unit": "src/click/core.py::make_context",
+          "top_matches": [
+            {
+              "unit": "src/click/core.py::make_context",
+              "similarity": 0.2475
+            },
+            {
+              "unit": "src/click/core.py::get_help_record",
+              "similarity": 0.2436
+            },
+            {
+              "unit": "src/click/core.py::get_help_record",
+              "similarity": 0.2436
+            }
+          ],
+          "collision": false
+        }
+      },
+      "nop": {
+        "verified": true,
+        "failed_count": 3,
+        "error_count": 0
+      },
+      "oracle": {
+        "verified": true,
+        "feature_passed": 3,
+        "feature_failed": 0,
+        "pass_to_pass_count": 40,
+        "fail_to_pass_count": 3
+      },
+      "mutation": {
+        "unmutated_passed": true,
+        "generated": 3,
+        "killed": 3,
+        "survived": 0,
+        "score": 1.0,
+        "mutants": [
+          {
+            "mutant_id": "CLICK-003-M01",
+            "index": 0,
+            "file": "src/click/invocation.py",
+            "line": 39,
+            "operator": "return_none",
+            "before_snippet": "return {",
+            "after_snippet": "return None",
+            "description": "return None @ line 39",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_003_feature.py::test_invocation_record_serialization_and_validation"
+          },
+          {
+            "mutant_id": "CLICK-003-M02",
+            "index": 1,
+            "file": "src/click/invocation.py",
+            "line": 32,
+            "operator": "invert_not_in",
+            "before_snippet": "if source not in VALID_SOURCES:",
+            "after_snippet": "if source in VALID_SOURCES:",
+            "description": "invert 'not in' @ line 32",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_003_feature.py::test_invocation_record_sources_cli_env_default"
+          },
+          {
+            "mutant_id": "CLICK-003-M03",
+            "index": 2,
+            "file": "src/click/invocation.py",
+            "line": 33,
+            "operator": "suppress_raise",
+            "before_snippet": "raise ValueError(",
+            "after_snippet": "pass",
+            "description": "suppress raise @ line 33",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_003_feature.py::test_invocation_record_serialization_and_validation"
+          }
+        ]
+      },
+      "harbor_package": {
+        "schema_valid": true,
+        "lint_findings": 0,
+        "sha256": {
+          "task.toml": "3677848eed97601782bd1fc7c0758fcf570f51c479ad1a3eddb20f9bf40a8f9b",
+          "instruction.md": "8d037b21d06442ab5276fd58baf66fa74a52aef0d3c60222225cde3fae27ec4e",
+          "solution/reference.patch": "73bb0ec21d53491b3c63c2d141df3e68832c7fb6013e2422b31d875f34ab9e9a",
+          "solution/solve.sh": "e805f31b97bcfab97377bac3400e568fd2a83768f09e5d2356cfa966eb6ab433",
+          "tests/test.sh": "1d638f64612a5a14bc26659375da54a2486bbca74a6a412338ab7526aa4e67b2",
+          "environment/Dockerfile": "02983eb98db4deacdc4897288c1c0a484190324072525db1df8010c1286154f7"
+        }
+      }
+    },
+    {
+      "task_id": "CLICK-004",
+      "extension_point": "click.core.Parameter",
+      "novelty": {
+        "is_novel": true,
+        "confidence": 1.0,
+        "semantic_similarity": {
+          "executed": true,
+          "max_similarity": 0.2552,
+          "threshold": 0.78,
+          "nearest_unit": "src/click/exceptions.py::MissingParameter",
+          "top_matches": [
+            {
+              "unit": "src/click/exceptions.py::MissingParameter",
+              "similarity": 0.2552
+            },
+            {
+              "unit": "src/click/core.py::type_cast_value",
+              "similarity": 0.2307
+            },
+            {
+              "unit": "src/click/core.py::Parameter",
+              "similarity": 0.1999
+            }
+          ],
+          "collision": false
+        }
+      },
+      "nop": {
+        "verified": true,
+        "failed_count": 4,
+        "error_count": 0
+      },
+      "oracle": {
+        "verified": true,
+        "feature_passed": 4,
+        "feature_failed": 0,
+        "pass_to_pass_count": 40,
+        "fail_to_pass_count": 4
+      },
+      "mutation": {
+        "unmutated_passed": true,
+        "generated": 6,
+        "killed": 6,
+        "survived": 0,
+        "score": 1.0,
+        "mutants": [
+          {
+            "mutant_id": "CLICK-004-M01",
+            "index": 0,
+            "file": "src/click/normalizers.py",
+            "line": 11,
+            "operator": "return_none",
+            "before_snippet": "return value.strip()",
+            "after_snippet": "return None",
+            "description": "return None @ line 11",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_004_feature.py::test_option_normalizer_before_type_conversion"
+          },
+          {
+            "mutant_id": "CLICK-004-M02",
+            "index": 1,
+            "file": "src/click/normalizers.py",
+            "line": 16,
+            "operator": "return_none",
+            "before_snippet": "return value.lower()",
+            "after_snippet": "return None",
+            "description": "return None @ line 16",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_004_feature.py::test_option_normalizer_before_type_conversion"
+          },
+          {
+            "mutant_id": "CLICK-004-M03",
+            "index": 2,
+            "file": "src/click/normalizers.py",
+            "line": 21,
+            "operator": "return_none",
+            "before_snippet": "return value.upper()",
+            "after_snippet": "return None",
+            "description": "return None @ line 21",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_004_feature.py::test_normalizer_with_multiple_and_nargs"
+          },
+          {
+            "mutant_id": "CLICK-004-M04",
+            "index": 3,
+            "file": "src/click/normalizers.py",
+            "line": 31,
+            "operator": "return_none",
+            "before_snippet": "return re.sub(r\"[\\s_-]+\", \"-\", cleaned)",
+            "after_snippet": "return None",
+            "description": "return None @ line 31",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_004_feature.py::test_argument_normalizer_and_slugify"
+          },
+          {
+            "mutant_id": "CLICK-004-M05",
+            "index": 4,
+            "file": "src/click/normalizers.py",
+            "line": 43,
+            "operator": "return_none",
+            "before_snippet": "return _chained",
+            "after_snippet": "return None",
+            "description": "return None @ line 43",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_004_feature.py::test_option_normalizer_before_type_conversion"
+          },
+          {
+            "mutant_id": "CLICK-004-M06",
+            "index": 5,
+            "file": "src/click/normalizers.py",
+            "line": 41,
+            "operator": "return_none",
+            "before_snippet": "return result",
+            "after_snippet": "return None",
+            "description": "return None @ line 41",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_004_feature.py::test_option_normalizer_before_type_conversion"
+          }
+        ]
+      },
+      "harbor_package": {
+        "schema_valid": true,
+        "lint_findings": 0,
+        "sha256": {
+          "task.toml": "07053d73fea2921fa297f0b31fb0abe91901a0dac7bd2515f178ffcdfc14ce1d",
+          "instruction.md": "7428b1678ce83cdb0eac24f703473f6e19e06d85865035d87c5e386ddbd8cf9c",
+          "solution/reference.patch": "ff2afdf63b76e8931eef99127d9296863180408a67eced563d40c4810c17269f",
+          "solution/solve.sh": "a99a3be736fcd5b4bdb9b41c78792b1ae80ac8610f25ac363859c96c7023307b",
+          "tests/test.sh": "ea5bb9c6913104527d97d3b966ef84a99665276a1648be5d22f4d511a838fc4e",
+          "environment/Dockerfile": "fac068b86f22584ca7de6448945fc4f7260569c733271556288cdc4b4f757390"
+        }
+      }
+    },
+    {
+      "task_id": "CLICK-005",
+      "extension_point": "click.core.Command",
+      "novelty": {
+        "is_novel": true,
+        "confidence": 1.0,
+        "semantic_similarity": {
+          "executed": true,
+          "max_similarity": 0.2052,
+          "threshold": 0.78,
+          "nearest_unit": "src/click/core.py::invoke",
+          "top_matches": [
+            {
+              "unit": "src/click/core.py::invoke",
+              "similarity": 0.2052
+            },
+            {
+              "unit": "src/click/core.py::__init__",
+              "similarity": 0.1983
+            },
+            {
+              "unit": "src/click/core.py::Group",
+              "similarity": 0.1917
+            }
+          ],
+          "collision": false
+        }
+      },
+      "nop": {
+        "verified": true,
+        "failed_count": 4,
+        "error_count": 0
+      },
+      "oracle": {
+        "verified": true,
+        "feature_passed": 4,
+        "feature_failed": 0,
+        "pass_to_pass_count": 40,
+        "fail_to_pass_count": 4
+      },
+      "mutation": {
+        "unmutated_passed": true,
+        "generated": 3,
+        "killed": 3,
+        "survived": 0,
+        "score": 1.0,
+        "mutants": [
+          {
+            "mutant_id": "CLICK-005-M01",
+            "index": 0,
+            "file": "src/click/hooks.py",
+            "line": 17,
+            "operator": "return_none",
+            "before_snippet": "return cmd.before_invoke(hook)",
+            "after_snippet": "return None",
+            "description": "return None @ line 17",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_005_feature.py::test_command_hooks_isolated_between_commands"
+          },
+          {
+            "mutant_id": "CLICK-005-M02",
+            "index": 1,
+            "file": "src/click/hooks.py",
+            "line": 23,
+            "operator": "return_none",
+            "before_snippet": "return cmd.after_invoke(hook)",
+            "after_snippet": "return None",
+            "description": "return None @ line 23",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_005_feature.py::test_command_hooks_isolated_between_commands"
+          },
+          {
+            "mutant_id": "CLICK-005-M03",
+            "index": 2,
+            "file": "src/click/hooks.py",
+            "line": 27,
+            "operator": "return_none",
+            "before_snippet": "return len(cmd.before_hooks) + len(cmd.after_hooks)",
+            "after_snippet": "return None",
+            "description": "return None @ line 27",
+            "killed": true,
+            "status": "KILLED",
+            "returncode": 1,
+            "killing_test": "test_click_005_feature.py::test_command_hooks_isolated_between_commands"
+          }
+        ]
+      },
+      "harbor_package": {
+        "schema_valid": true,
+        "lint_findings": 0,
+        "sha256": {
+          "task.toml": "1adec532809be449e62cba4f7903113d5e11eecce91c5565c4c1e2db30034827",
+          "instruction.md": "aba21b31c9e6b349ffdacda94271ff3698130f0d33265fd2348b66d4d12aea30",
+          "solution/reference.patch": "dc876d91fabb50858fd7424e5290a6532230c6c449e067e4764e731af74e8c7a",
+          "solution/solve.sh": "6ad3fe79784d7816835da9110c0da16ecc2d244ea93058d7e66a7cf4e8f4e593",
+          "tests/test.sh": "afc622feb788c1d87fe583779eaf52bee09e3c9d6cadb3909b6d62d2e0abec3a",
+          "environment/Dockerfile": "0dd3d0529a4759237f8c022bd0728e3d63bcaccd8e6ee111929ae33616f587f2"
+        }
+      }
+    }
+  ]
+}

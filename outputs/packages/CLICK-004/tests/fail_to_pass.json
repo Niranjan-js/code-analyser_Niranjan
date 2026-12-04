@@ -1,0 +1,6 @@
+[
+  "/tests/feature_tests/test_click_004_feature.py::test_option_normalizer_before_type_conversion",
+  "/tests/feature_tests/test_click_004_feature.py::test_argument_normalizer_and_slugify",
+  "/tests/feature_tests/test_click_004_feature.py::test_normalizer_with_multiple_and_nargs",
+  "/tests/feature_tests/test_click_004_feature.py::test_builtin_normalizer_functions"
+]

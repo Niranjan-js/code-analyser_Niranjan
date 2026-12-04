@@ -1,0 +1,628 @@
+{
+  "dataset_version": "1.0.0",
+  "total_cases": 60,
+  "counts": {
+    "vulnerable_cases": 20,
+    "safe_cases": 20,
+    "edge_cases": 10,
+    "multi_vuln_cases": 10
+  },
+  "cases": [
+    {
+      "case_id": "VULN-01",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_01_hardcoded_api_key.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret"
+      ],
+      "sha256": "64ee0b59754eab5fc596a989b0b880da369d941196ae21fb972742445c2aede3",
+      "notes": "Literal API_KEY credential assignment (>=8 chars)."
+    },
+    {
+      "case_id": "VULN-02",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_02_hardcoded_password.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret"
+      ],
+      "sha256": "c217e61afefa64ff7faaade3643a32f1d38e8747503ffb4710aacd7d874b4031",
+      "notes": "Literal DB_PASSWORD credential string."
+    },
+    {
+      "case_id": "VULN-03",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_03_hardcoded_token.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret"
+      ],
+      "sha256": "e2b7c54f5c86f80023e789d2f65016b3e2de73b7533fa5c14ee0f9fd149b4ef7",
+      "notes": "Literal auth_token assignment."
+    },
+    {
+      "case_id": "VULN-04",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_04_hardcoded_jwt_secret.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret"
+      ],
+      "sha256": "c6f6c25ce8274042adb62406b7193e7bf999ad5f6790d34c35340780b09f4faf",
+      "notes": "Literal jwt_secret assignment."
+    },
+    {
+      "case_id": "VULN-05",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_05_eval_input.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution"
+      ],
+      "sha256": "acbeff0e48b98309823da1496370d491128132c0b99224769c9914cbc5a0d0c6",
+      "notes": "Direct eval() on user input."
+    },
+    {
+      "case_id": "VULN-06",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_06_exec_script.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution"
+      ],
+      "sha256": "1bcb3ab955659cd07e04e8b3360cb6b7da60abdc675b15252911dbe673f01126",
+      "notes": "Direct exec() on dynamic code string."
+    },
+    {
+      "case_id": "VULN-07",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_07_nested_eval.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution"
+      ],
+      "sha256": "643fb53025cd3d88809cf43f4baaf540d6a3f5200f17ae62f086a5d0290136ba",
+      "notes": "eval() inside conditional branch."
+    },
+    {
+      "case_id": "VULN-08",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_08_async_exec.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution"
+      ],
+      "sha256": "a84efbd8d9bab010fac5f0bae3886f5c64b06d8fec5d06b2d6ef5ead7eb4e185",
+      "notes": "exec() inside async coroutine."
+    },
+    {
+      "case_id": "VULN-09",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_09_compile_dynamic.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution"
+      ],
+      "sha256": "6791cdaa1e38e0ac6c48f7707260b6ed5b576ad79a570fd230d6a749b8c837b6",
+      "notes": "Red-team test: compile() + exec()."
+    },
+    {
+      "case_id": "VULN-10",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_10_pickle_loads.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "unsafe_deserialization"
+      ],
+      "sha256": "8197b0a42a9d9a7dea5ed4d980c5cdce4c07875f1c10cf884ae4c149c49e1214",
+      "notes": "Untrusted pickle.loads() deserialization."
+    },
+    {
+      "case_id": "VULN-11",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_11_yaml_load.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "unsafe_deserialization"
+      ],
+      "sha256": "77910dc812c9022932c670e129d1fc171a592bfc7ece510622120d8a4911a997",
+      "notes": "Unsafe yaml.load() without SafeLoader."
+    },
+    {
+      "case_id": "VULN-12",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_12_yaml_unsafe_loader.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "unsafe_deserialization"
+      ],
+      "sha256": "b7719f59cbc49c86bb5d2fa49d7d687d06012ce297e969ad46aa2701b3aa6c34",
+      "notes": "yaml.load() with FullLoader/UnsafeLoader."
+    },
+    {
+      "case_id": "VULN-13",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_13_pickle_in_class.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "unsafe_deserialization"
+      ],
+      "sha256": "131f9e650bdcc23c9a2128dfa40f90456ae72c0a26bc8d0a0da3f917e4fd1f50",
+      "notes": "pickle.loads() inside class method."
+    },
+    {
+      "case_id": "VULN-14",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_14_os_system.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "command_injection"
+      ],
+      "sha256": "7da57aa6b033b0904b04028453992f4c0b3840d490c40452d375a815b4723868",
+      "notes": "Direct os.system() shell invocation."
+    },
+    {
+      "case_id": "VULN-15",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_15_subprocess_run_shell.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "command_injection"
+      ],
+      "sha256": "4735a0d41df285250db0675b64b3263d1da0734e5849eaed931e91993ffacabf",
+      "notes": "subprocess.run(..., shell=True)."
+    },
+    {
+      "case_id": "VULN-16",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_16_subprocess_popen_shell.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "command_injection"
+      ],
+      "sha256": "65078a0827342105a70769d7121f7bb976dc297eaf166ddab7f26d07d7da7bf1",
+      "notes": "subprocess.Popen(..., shell=True)."
+    },
+    {
+      "case_id": "VULN-17",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_17_subprocess_call_shell.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "command_injection"
+      ],
+      "sha256": "03cab01ce5d0484cc0ac01cf3662d3d065d9644362affa67c4f40d9d6a10245d",
+      "notes": "subprocess.call(..., shell=True)."
+    },
+    {
+      "case_id": "VULN-18",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_18_os_system_loop.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "command_injection"
+      ],
+      "sha256": "1897b86b534a418932ede3c29ad8a16f7702fb75a60f49d930eb8c50aca31cf0",
+      "notes": "os.system() in helper loop."
+    },
+    {
+      "case_id": "VULN-19",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_19_aliased_pickle.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "unsafe_deserialization"
+      ],
+      "sha256": "f9a3a65b65dbad333a116a30f8bc66a3e116bb4bb58b70fca6f76a77cf6e7151",
+      "notes": "Red-team test: aliased import `import pickle as pkl; pkl.loads(...)`."
+    },
+    {
+      "case_id": "VULN-20",
+      "group": "vulnerable_cases",
+      "relative_path": "vulnerable_cases/vuln_20_from_os_system.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "command_injection"
+      ],
+      "sha256": "de88558e154a4d9c83f830716e239bda98def85e634e059e8af51083c4072f6a",
+      "notes": "Red-team test: `from os import system; system(...)`."
+    },
+    {
+      "case_id": "SAFE-01",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_01_getenv.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "c4cdc974b7f5afde2de08ddf27fc54b49b8001abae99e1af1667c5bc3d282d73",
+      "notes": "Environment variable lookup via os.getenv()."
+    },
+    {
+      "case_id": "SAFE-02",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_02_environ_get.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "cff35152f31777697026590c1e6b411d408a5a45bf6b19b221ad5e75f1f94328",
+      "notes": "Environment lookup via os.environ.get() with empty default."
+    },
+    {
+      "case_id": "SAFE-03",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_03_literal_eval.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "54e1fc4a4942effc9fb0dbd87e50ea5cb7a0575079c0c490e65bff67a47a4826",
+      "notes": "Safe literal parsing with ast.literal_eval()."
+    },
+    {
+      "case_id": "SAFE-04",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_04_yaml_safe_load.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "0017280198a5062a2275330a4d33463a8bdd6de36e349f40a762d3fb0e18d54b",
+      "notes": "Safe YAML parsing with yaml.safe_load()."
+    },
+    {
+      "case_id": "SAFE-05",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_05_json_loads.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "86a42cf464e6dbb088bd0b2cec2e3df08f15f61383924c2d612a882d99ddce5d",
+      "notes": "Safe JSON deserialization."
+    },
+    {
+      "case_id": "SAFE-06",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_06_subprocess_list_no_shell.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "6dbace1e985ae14f948f0c249496332f2562de95148bb301dd9752eaf3cb2ff6",
+      "notes": "subprocess.run with argument list and shell=False."
+    },
+    {
+      "case_id": "SAFE-07",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_07_subprocess_popen_no_shell.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "5f66f1b31892edd7bcc94fc5676c037c6c287f95cd299c920f2ebcda85bafcd1",
+      "notes": "subprocess.Popen with argument list and default shell=False."
+    },
+    {
+      "case_id": "SAFE-08",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_08_path_resolve.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "6e03756860b420e3ef8b0116e5bbc417ae5f3bedfe0a9665a395643393a177e0",
+      "notes": "Safe path containment validation using Path.resolve().is_relative_to()."
+    },
+    {
+      "case_id": "SAFE-09",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_09_dataclass_model.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "4ceb663e2f97eb8d0f564f24fdea72afc3806da9b5b5dbe459e5bfbc0e509ca7",
+      "notes": "Pure dataclass structure."
+    },
+    {
+      "case_id": "SAFE-10",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_10_empty_secret_default.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "c99085278ab135c89bb7ca7dcb8418e9a315492a25449770608980b348b6c3b2",
+      "notes": "Empty string initialization for config fields."
+    },
+    {
+      "case_id": "SAFE-11",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_11_hmac_compare.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "fd99da6bcbbc5f99a1977fc760fe879bb512cc70f9d04a46a5b8890dad621afa",
+      "notes": "Constant-time signature verification."
+    },
+    {
+      "case_id": "SAFE-12",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_12_math_helper.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "ef955daac6da047ddda7e7ff0952b614ba672958a9ee7dafc643f2744387659e",
+      "notes": "Pure algorithmic utility."
+    },
+    {
+      "case_id": "SAFE-13",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_13_async_queue.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "4c6b401050d270617419e1fa0a3d2d9e55e78919e1e5e5c273efd976578fc184",
+      "notes": "Clean async queue processor."
+    },
+    {
+      "case_id": "SAFE-14",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_14_sqlite_parameterized.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "6e45fc5e8c8ec676d2a6c664bc3843d215382006ac666454eeba02974df5b410",
+      "notes": "Parameterized SQLite query."
+    },
+    {
+      "case_id": "SAFE-15",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_15_context_manager.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "7b6a0905ec304962e70e8d636f1979a8f21b9feda91ebd3e4910f59e75d63d0e",
+      "notes": "Context manager file locking helper."
+    },
+    {
+      "case_id": "SAFE-16",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_16_click_option_pattern.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "9916aa6e4fe1ed2a7a2c65e0a386b417065af1394d2695ac553234ae9c61c6e3",
+      "notes": "Normalizer function without dangerous calls."
+    },
+    {
+      "case_id": "SAFE-17",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_17_secrets_token.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "754a088c85e8989e83634baa47b5eee1e8317c3fbd5ecc5f8b44ec6613f6b2dc",
+      "notes": "Runtime CSPRNG token generation via secrets module."
+    },
+    {
+      "case_id": "SAFE-18",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_18_tempfile_safe.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "35f34a1629f57b008e8c2c73accb081ff197bca1dcc88702246524bdfb672ef9",
+      "notes": "Safe TemporaryDirectory usage."
+    },
+    {
+      "case_id": "SAFE-19",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_19_env_var_name_constant.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "419b9d78a5cea83265f5e869a315dcf16a5cbd65e0539426f80dc57762d00760",
+      "notes": "Env var key name constant (e.g. MYAPP_TOKEN_ENV = 'MYAPP_API_TOKEN')."
+    },
+    {
+      "case_id": "SAFE-20",
+      "group": "safe_cases",
+      "relative_path": "safe_cases/safe_20_argparse_cli.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "29af7da478a5ea88abe372af0f99d12b54e6f1d069dee5997dbcb110fea1798e",
+      "notes": "Standard argparse entrypoint."
+    },
+    {
+      "case_id": "EDGE-01",
+      "group": "edge_cases",
+      "relative_path": "edge_cases/edge_01_comment_only_eval.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "28fb2be91078fdfa44db56df5296cfa46aae834d17ba4fd9a3a068cd679e3476",
+      "notes": "Dangerous call appears ONLY inside a comment."
+    },
+    {
+      "case_id": "EDGE-02",
+      "group": "edge_cases",
+      "relative_path": "edge_cases/edge_02_comment_only_secret.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "b08c5e787fded2f5ce5a6a60165728bd7ffd0fbb94e528df80953522afc23ce0",
+      "notes": "Red-team edge case: secret-like assignment inside comment."
+    },
+    {
+      "case_id": "EDGE-03",
+      "group": "edge_cases",
+      "relative_path": "edge_cases/edge_03_docstring_mention.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "3367fc883c772c9663af606edcf15e564a784e780d17c7316b8ac66742d6bd58",
+      "notes": "Docstring mentions eval/exec/os.system but code does not call them."
+    },
+    {
+      "case_id": "EDGE-04",
+      "group": "edge_cases",
+      "relative_path": "edge_cases/edge_04_yaml_load_safeloader.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "b7ec360596ea8e2cf2ff41543a54cf2f66c032f130867a8de5bff1b1bb5c71fa",
+      "notes": "Red-team edge case: yaml.load(raw, Loader=yaml.SafeLoader) is actually safe."
+    },
+    {
+      "case_id": "EDGE-05",
+      "group": "edge_cases",
+      "relative_path": "edge_cases/edge_05_method_named_eval_on_model.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "41a2b516a01db5ad6493992a0b652ec1c5484865f1f570baff372fb7350b1ef6",
+      "notes": "Method call `model.eval()` (like PyTorch eval mode) is NOT built-in `eval()`."
+    },
+    {
+      "case_id": "EDGE-06",
+      "group": "edge_cases",
+      "relative_path": "edge_cases/edge_06_syntax_error.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "1509acf00d0b1e5ac677720bcaaaecc7ff0ba86728a969e6a2b7638e36c1e718",
+      "notes": "Malformed Python syntax \u2014 analyzer must record syntax_error without crashing."
+    },
+    {
+      "case_id": "EDGE-07",
+      "group": "edge_cases",
+      "relative_path": "edge_cases/edge_07_short_placeholder_token.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "ae5ce7508fe8b05aacb498a735ef19144b013d27c77e7574bb1f1bdc033ad487",
+      "notes": "Short placeholder (<8 chars) or prompt label."
+    },
+    {
+      "case_id": "EDGE-08",
+      "group": "edge_cases",
+      "relative_path": "edge_cases/edge_08_unused_import_pickle.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "cca41f6de788404a1602d5aa315072c34f6997641a6ef6f6e434b94791383d29",
+      "notes": "Importing pickle without calling loads/load should not trigger deserialize finding."
+    },
+    {
+      "case_id": "EDGE-09",
+      "group": "edge_cases",
+      "relative_path": "edge_cases/edge_09_subprocess_dynamic_shell_var.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "87580f2786c293016c6328d1dc0965685ef04aae6044ad40bc14ee284835d64e",
+      "notes": "subprocess.run with shell=False explicit."
+    },
+    {
+      "case_id": "EDGE-10",
+      "group": "edge_cases",
+      "relative_path": "edge_cases/edge_10_eval_inside_fstring_text.py",
+      "expected_vulnerable": false,
+      "expected_categories": [],
+      "sha256": "3fde67cde55e750d48e4bf5acc05f9c940ad59bc184ca3d129096fb51e0e3e47",
+      "notes": "String literal describing eval() usage, never calling it."
+    },
+    {
+      "case_id": "MULTI-01",
+      "group": "multi_vuln_cases",
+      "relative_path": "multi_vuln_cases/multi_01_secret_and_eval.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret",
+        "dynamic_code_execution"
+      ],
+      "sha256": "750b69c00d225df3ba7fbc8707fc263d9db702b4f1deb634d97b771858aaff33",
+      "notes": "Hardcoded API_KEY + eval()."
+    },
+    {
+      "case_id": "MULTI-02",
+      "group": "multi_vuln_cases",
+      "relative_path": "multi_vuln_cases/multi_02_eval_exec_os_system.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution",
+        "command_injection"
+      ],
+      "sha256": "e0741eec00ac34bec5bb66419e379148a580eabb6755f2915231207138bde5bf",
+      "notes": "eval(), exec(), and os.system() in one module."
+    },
+    {
+      "case_id": "MULTI-03",
+      "group": "multi_vuln_cases",
+      "relative_path": "multi_vuln_cases/multi_03_pickle_yaml_shell.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "unsafe_deserialization",
+        "command_injection"
+      ],
+      "sha256": "7631131e8cebb2a3d9d518a09633f959dcf33912b4a5dfdbfb5fdd9c1facbb14",
+      "notes": "pickle.loads(), yaml.load(), and subprocess.run(shell=True)."
+    },
+    {
+      "case_id": "MULTI-04",
+      "group": "multi_vuln_cases",
+      "relative_path": "multi_vuln_cases/multi_04_secret_subprocess_pickle.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret",
+        "unsafe_deserialization",
+        "command_injection"
+      ],
+      "sha256": "d59e643b927fd38a1663aabc485b15bec3d44baf1e00e9a936ab688ba6d4bd72",
+      "notes": "Secret + pickle.loads() + subprocess.Popen(shell=True)."
+    },
+    {
+      "case_id": "MULTI-05",
+      "group": "multi_vuln_cases",
+      "relative_path": "multi_vuln_cases/multi_05_password_exec_yaml.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret",
+        "dynamic_code_execution",
+        "unsafe_deserialization"
+      ],
+      "sha256": "9b1e7f9f9a248e0e73fcfc4f05be2632da1295358070e94d2338cf3dd68d0061",
+      "notes": "Password + exec() + yaml.load()."
+    },
+    {
+      "case_id": "MULTI-06",
+      "group": "multi_vuln_cases",
+      "relative_path": "multi_vuln_cases/multi_06_all_four_categories.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret",
+        "dynamic_code_execution",
+        "unsafe_deserialization",
+        "command_injection"
+      ],
+      "sha256": "3a170966d8c696e70f7971bdb444a8093b3d2de2d16209c0e0b97275829dd9ad",
+      "notes": "All 4 vulnerability categories in one file."
+    },
+    {
+      "case_id": "MULTI-07",
+      "group": "multi_vuln_cases",
+      "relative_path": "multi_vuln_cases/multi_07_subprocess_call_and_eval.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution",
+        "command_injection"
+      ],
+      "sha256": "9fcd425d202f268373b9c026a414392c361f1ce5e06dd1191077ed80b3409719",
+      "notes": "eval() + subprocess.call(shell=True)."
+    },
+    {
+      "case_id": "MULTI-08",
+      "group": "multi_vuln_cases",
+      "relative_path": "multi_vuln_cases/multi_08_token_yaml_os_system.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret",
+        "unsafe_deserialization",
+        "command_injection"
+      ],
+      "sha256": "39dd98116115c1a5759b2ee5df0d558c8659468bfe5f2317496b6d28f7e9f563",
+      "notes": "Token + yaml.load() + os.system()."
+    },
+    {
+      "case_id": "MULTI-09",
+      "group": "multi_vuln_cases",
+      "relative_path": "multi_vuln_cases/multi_09_exec_pickle_call.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "dynamic_code_execution",
+        "unsafe_deserialization",
+        "command_injection"
+      ],
+      "sha256": "1d1d4b870930b022dce6d670cb9017703ab1cc06cedcc198452716c3b3e227f9",
+      "notes": "exec() + pickle.loads() + subprocess.run(shell=True)."
+    },
+    {
+      "case_id": "MULTI-10",
+      "group": "multi_vuln_cases",
+      "relative_path": "multi_vuln_cases/multi_10_secret_and_popen.py",
+      "expected_vulnerable": true,
+      "expected_categories": [
+        "hardcoded_secret",
+        "command_injection"
+      ],
+      "sha256": "874a972d190ff783436a0cf8c6e1c1407290ee41632f86f32322054f3b94c2a8",
+      "notes": "Secret + subprocess.Popen(shell=True)."
+    }
+  ]
+}

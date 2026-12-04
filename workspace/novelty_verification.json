@@ -1,0 +1,117 @@
+[
+  {
+    "task_id": "CLICK-001",
+    "is_novel": true,
+    "confidence": 1.0,
+    "verdict": "NOVEL (confidence=1.00)",
+    "evidence_for": [
+      "Target modules ['src/click/precedence.py'] do not exist in baseline",
+      "Symbols ['PrecedenceProfile', 'get_active_profile', 'set_active_profile'] absent from production AST",
+      "Extension hook signatures [('Context', 'precedence_profile'), ('Option', 'resolve_profile')] absent from target classes",
+      "Keywords ['PrecedenceProfile', 'precedence_profile', 'MYAPP_PROFILE'] absent across 17 source files",
+      "Test functions ['test_precedence_profile_cli_override_and_ctx_meta', 'test_precedence_profile_fallback_to_base_envvar', 'test_precedence_profile_auto_envvar_and_multivalue_flag', 'test_precedence_profile_inactive_and_singleton'] absent across 59 test files"
+    ],
+    "evidence_against": [],
+    "checks": {
+      "module_hits": [],
+      "symbol_hits": [],
+      "signature_hits": [],
+      "keyword_hits": [],
+      "test_hits": [],
+      "prod_files_scanned": 17,
+      "test_files_scanned": 59
+    }
+  },
+  {
+    "task_id": "CLICK-002",
+    "is_novel": true,
+    "confidence": 1.0,
+    "verdict": "NOVEL (confidence=1.00)",
+    "evidence_for": [
+      "Target modules ['src/click/presets.py'] do not exist in baseline",
+      "Symbols ['Preset', 'PresetConflictError', 'preset', 'apply_preset'] absent from production AST",
+      "Extension hook signatures [('Command', 'apply_preset')] absent from target classes",
+      "Keywords ['PresetConflictError', 'apply_preset', 'clear_registry'] absent across 17 source files",
+      "Test functions ['test_preset_decorator_and_multi_command_reuse', 'test_preset_options_appear_in_help_and_direct_apply', 'test_preset_conflict_on_duplicate_apply_and_name'] absent across 59 test files"
+    ],
+    "evidence_against": [],
+    "checks": {
+      "module_hits": [],
+      "symbol_hits": [],
+      "signature_hits": [],
+      "keyword_hits": [],
+      "test_hits": [],
+      "prod_files_scanned": 17,
+      "test_files_scanned": 59
+    }
+  },
+  {
+    "task_id": "CLICK-003",
+    "is_novel": true,
+    "confidence": 1.0,
+    "verdict": "NOVEL (confidence=1.00)",
+    "evidence_for": [
+      "Target modules ['src/click/invocation.py'] do not exist in baseline",
+      "Symbols ['InvocationRecord'] absent from production AST",
+      "Extension hook signatures [('Context', 'invocation_record')] absent from target classes",
+      "Keywords ['InvocationRecord', 'invocation_record', 'parent_invocation_id'] absent across 17 source files",
+      "Test functions ['test_invocation_record_sources_cli_env_default', 'test_invocation_record_nested_group_lineage', 'test_invocation_record_serialization_and_validation'] absent across 59 test files"
+    ],
+    "evidence_against": [],
+    "checks": {
+      "module_hits": [],
+      "symbol_hits": [],
+      "signature_hits": [],
+      "keyword_hits": [],
+      "test_hits": [],
+      "prod_files_scanned": 17,
+      "test_files_scanned": 59
+    }
+  },
+  {
+    "task_id": "CLICK-004",
+    "is_novel": true,
+    "confidence": 1.0,
+    "verdict": "NOVEL (confidence=1.00)",
+    "evidence_for": [
+      "Target modules ['src/click/normalizers.py'] do not exist in baseline",
+      "Symbols ['slugify', 'chain_normalizers'] absent from production AST",
+      "Extension hook signatures [('Parameter', 'normalizer'), ('Option', 'normalizer'), ('Argument', 'normalizer')] absent from target classes",
+      "Keywords ['click.normalizers', '_normalize_raw_value'] absent across 17 source files",
+      "Test functions ['test_option_normalizer_before_type_conversion', 'test_argument_normalizer_and_slugify', 'test_normalizer_with_multiple_and_nargs', 'test_builtin_normalizer_functions'] absent across 59 test files"
+    ],
+    "evidence_against": [],
+    "checks": {
+      "module_hits": [],
+      "symbol_hits": [],
+      "signature_hits": [],
+      "keyword_hits": [],
+      "test_hits": [],
+      "prod_files_scanned": 17,
+      "test_files_scanned": 59
+    }
+  },
+  {
+    "task_id": "CLICK-005",
+    "is_novel": true,
+    "confidence": 1.0,
+    "verdict": "NOVEL (confidence=1.00)",
+    "evidence_for": [
+      "Target modules ['src/click/hooks.py'] do not exist in baseline",
+      "Symbols ['before_invoke', 'after_invoke'] absent from production AST",
+      "Extension hook signatures [('Command', 'before_invoke'), ('Command', 'after_invoke'), ('Command', 'before_hooks'), ('Command', 'after_hooks')] absent from target classes",
+      "Keywords ['before_invoke', 'after_invoke', 'before_hooks', 'after_hooks'] absent across 17 source files",
+      "Test functions ['test_before_and_after_invoke_execution_order', 'test_after_invoke_runs_when_callback_raises', 'test_before_invoke_exception_aborts_and_skips_callback', 'test_command_hooks_isolated_between_commands'] absent across 59 test files"
+    ],
+    "evidence_against": [],
+    "checks": {
+      "module_hits": [],
+      "symbol_hits": [],
+      "signature_hits": [],
+      "keyword_hits": [],
+      "test_hits": [],
+      "prod_files_scanned": 17,
+      "test_files_scanned": 59
+    }
+  }
+]

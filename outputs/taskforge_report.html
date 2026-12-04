@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NIRAN TASKFORGE AI — Validation Report</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 1100px; margin: 40px auto; padding: 0 20px; color: #1f2937; }
+  h1, h2 { color: #0f172a; }
+  table { border-collapse: collapse; width: 100%; margin: 20px 0; }
+  th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: left; font-size: 0.92em; }
+  th { background: #0f172a; color: white; }
+  tr:nth-child(even) { background: #f8fafc; }
+  code { background: #f1f5f9; padding: 2px 5px; border-radius: 3px; }
+</style>
+</head>
+<body>
+<h1>NIRAN TASKFORGE AI — Architecture Intelligence Edition</h1>
+<p><strong>Repository:</strong> https://github.com/pallets/click.git @ <code>8.5.1</code> (SHA: <code>cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code>)</p>
+<p><strong>Baseline Upstream Tests:</strong> 2350 passed</p>
+<h2>Task Validation Matrix</h2>
+<table>
+  <tr>
+    <th>ID</th><th>Title</th><th>Extension Point</th>
+    <th>Local NOP</th><th>Local ORACLE</th><th>Full Upstream Reg.</th>
+    <th>Mutation Score</th><th>Harbor Schema</th>
+  </tr>
+  <tr><td><code>CLICK-001</code></td><td>Environment Variable Precedence Profiles</td><td><code>click.core.Option</code></td><td>PASS (0.0)</td><td>PASS (1.0)</td><td>PASS</td><td>1.0</td><td>VALID</td></tr>
+<tr><td><code>CLICK-002</code></td><td>Reusable Command Configuration Presets</td><td><code>click.decorators</code></td><td>PASS (0.0)</td><td>PASS (1.0)</td><td>PASS</td><td>1.0</td><td>VALID</td></tr>
+<tr><td><code>CLICK-003</code></td><td>Structured Command Invocation Metadata</td><td><code>click.core.Context</code></td><td>PASS (0.0)</td><td>PASS (1.0)</td><td>PASS</td><td>1.0</td><td>VALID</td></tr>
+<tr><td><code>CLICK-004</code></td><td>Configurable Argument Normalization Hooks</td><td><code>click.core.Parameter</code></td><td>PASS (0.0)</td><td>PASS (1.0)</td><td>PASS</td><td>1.0</td><td>VALID</td></tr>
+<tr><td><code>CLICK-005</code></td><td>Command Execution Lifecycle Hooks</td><td><code>click.core.Command</code></td><td>PASS (0.0)</td><td>PASS (1.0)</td><td>PASS</td><td>1.0</td><td>VALID</td></tr>
+
+</table>
+<h2>Docker Harbor Execution</h2>
+<p>Not executed (Docker daemon unavailable on host)</p>
+<h2>Warnings</h2>
+<ul><li>Containerized Harbor execution skipped (Docker daemon not running/installed). Local git-worktree NOP/ORACLE and Harbor 0.25.0 schema/lint checks were run honestly.</li></ul>
+<h2>Errors</h2>
+<ul><li>None</li></ul>
+</body>
+</html>

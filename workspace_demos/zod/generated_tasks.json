@@ -1,0 +1,196 @@
+[
+  {
+    "task_id": "ZOD-001",
+    "title": "Deterministic Schema Structural Fingerprinting",
+    "description": "Zod provides runtime parsing (`parse` / `safeParse`) and introspection via `_def.typeName`, but offers no built-in deterministic helper to serialize a schema's structural shape (object keys sorted, element/union/optional wrappers, literal values) into a canonical descriptor or stable hash digest.\n\nImplement `src/fingerprint.ts` (re-exported via `src/external.ts` / `src/index.ts`):\n  - `describeSchemaStructure(schema)` produces a deterministic canonical structural string.\n  - `fingerprintSchema(schema)` returns an FNV-1a 32-bit hex digest prefixed with `'zf1_'`.\n  - `schemasMatchStructurally(a, b)` compares two schemas structurally even when object keys were defined in different property orders.",
+    "feature_area": "schema introspection / structural fingerprinting",
+    "extension_point": "types.ZodType",
+    "acceptance_criteria": [
+      "describeSchemaStructure(schema) traverses primitive, optional, nullable, array, union, literal, and object schemas",
+      "fingerprintSchema(schema) returns stable 'zf1_<8hex>' identifiers",
+      "Object schemas with identical properties declared in different order produce identical fingerprints",
+      "Different constraints or optionality change the resulting structural fingerprint"
+    ],
+    "test_strategy": "Use Vitest to verify canonical structural descriptions, key-order invariance, and distinct digests.",
+    "novelty_evidence": [
+      "Target modules ['src/fingerprint.ts'] do not exist in baseline",
+      "Symbols ['fingerprintSchema', 'describeSchemaStructure', 'schemasMatchStructurally'] absent from production AST",
+      "Keywords ['fingerprintSchema', 'describeSchemaStructure', 'schemasMatchStructurally'] absent across 13 source files",
+      "Test functions ['fingerprintSchema returns deterministic zf1 digest', 'object schemas ignore key declaration order', 'distinct wrappers produce distinct fingerprints'] absent across 59 test files",
+      "Semantic similarity max=0.125 < 0.78 (nearest baseline concept: src/index.ts)"
+    ],
+    "difficulty": "medium",
+    "estimated_loc": 95,
+    "base_commit": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+    "repo_url": "https://github.com/colinhacks/zod.git",
+    "fail_to_pass_tests": [
+      "fingerprintSchema returns deterministic zf1 digest",
+      "object schemas ignore key declaration order",
+      "distinct wrappers produce distinct fingerprints"
+    ],
+    "pass_to_pass_tests": [],
+    "archify_grounding": {
+      "file_path": "src/types.ts",
+      "lineno": 169,
+      "hook_methods": [
+        "_parseSync",
+        "_parseAsync",
+        "parse",
+        "safeParse"
+      ],
+      "init_params": [],
+      "llm_adapter": "deterministic-offline"
+    }
+  },
+  {
+    "task_id": "ZOD-002",
+    "title": "Structured ZodError Path Summary Formatter",
+    "description": "Zod's `ZodError` exposes `flatten()` and `format()`, which either collapse deep paths to top-level field names or nest objects recursively, lacking a flat dot-path reporter and issue-code histogram for API error logging.\n\nImplement `src/helpers/errorFormatter.ts` (re-exported via `src/external.ts`):\n  - `groupIssuesByPath(error)` groups issue messages keyed by dot-joined path (`'<root>'` when empty).\n  - `formatErrorSummary(error, separator='; ')` produces single-line `'path: message'` diagnostic summaries.\n  - `countIssuesByCode(error)` computes a frequency map keyed by `ZodIssueCode`.",
+    "feature_area": "error diagnostics / path formatting",
+    "extension_point": "types.ZodObject",
+    "acceptance_criteria": [
+      "groupIssuesByPath maps empty paths to '<root>' and nested paths like ['user', 'tags', 0] to 'user.tags.0'",
+      "formatErrorSummary joins formatted entries reliably and handles empty ZodError instances",
+      "countIssuesByCode accurately aggregates multi-issue ZodError code counts"
+    ],
+    "test_strategy": "Parse invalid nested objects with safeParse and inspect formatted summaries and issue counts in Vitest.",
+    "novelty_evidence": [
+      "Target modules ['src/helpers/errorFormatter.ts'] do not exist in baseline",
+      "Symbols ['formatErrorSummary', 'groupIssuesByPath', 'countIssuesByCode'] absent from production AST",
+      "Keywords ['formatErrorSummary', 'groupIssuesByPath', 'countIssuesByCode'] absent across 13 source files",
+      "Test functions ['groupIssuesByPath maps root and nested dot paths', 'formatErrorSummary returns empty string for empty ZodError'] absent across 59 test files",
+      "Semantic similarity max=0.176 < 0.78 (nearest baseline concept: src/ZodError.ts)"
+    ],
+    "difficulty": "easy",
+    "estimated_loc": 65,
+    "base_commit": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+    "repo_url": "https://github.com/colinhacks/zod.git",
+    "fail_to_pass_tests": [
+      "groupIssuesByPath maps root and nested dot paths",
+      "formatErrorSummary returns empty string for empty ZodError"
+    ],
+    "pass_to_pass_tests": [],
+    "archify_grounding": {
+      "file_path": "src/types.ts",
+      "lineno": 2572,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "llm_adapter": "deterministic-offline"
+    }
+  },
+  {
+    "task_id": "ZOD-003",
+    "title": "Resilient Partial Object Extraction and Fallback Parsing",
+    "description": "Standard `ZodObject.safeParse` fails the entire object when a single property fails validation, leaving callers without a built-in helper to salvage valid fields or fall back on invalid input.\n\nImplement `src/helpers/safeExtract.ts` (re-exported via `src/external.ts`):\n  - `parseWithFallback(schema, data, fallback)` parses `data` with `schema` and returns `fallback` with `{ ok: false, data: fallback, error }` cleanly on failure.\n  - `pickValidFields(objectSchema, input)` independently validates every key in `objectSchema.shape` and returns `{ valid, rejectedPaths }`.",
+    "feature_area": "resilient parsing / fallback extraction",
+    "extension_point": "types.ZodString",
+    "acceptance_criteria": [
+      "parseWithFallback returns parsed data with ok=true when valid and typed fallback with ok=false when invalid",
+      "pickValidFields retains transformed valid properties while listing rejected property names in rejectedPaths",
+      "Non-object inputs return empty valid object and report '<root>' in rejectedPaths"
+    ],
+    "test_strategy": "Exercise parseWithFallback and pickValidFields across valid, partially invalid, and non-object inputs.",
+    "novelty_evidence": [
+      "Target modules ['src/helpers/safeExtract.ts'] do not exist in baseline",
+      "Symbols ['parseWithFallback', 'pickValidFields'] absent from production AST",
+      "Keywords ['parseWithFallback', 'pickValidFields'] absent across 13 source files",
+      "Test functions ['parseWithFallback returns data on success and fallback on failure', 'pickValidFields retains valid keys and tracks rejected paths'] absent across 59 test files",
+      "Semantic similarity max=0.173 < 0.78 (nearest baseline concept: src/standard-schema.ts)"
+    ],
+    "difficulty": "medium",
+    "estimated_loc": 75,
+    "base_commit": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+    "repo_url": "https://github.com/colinhacks/zod.git",
+    "fail_to_pass_tests": [
+      "parseWithFallback returns data on success and fallback on failure",
+      "pickValidFields retains valid keys and tracks rejected paths"
+    ],
+    "pass_to_pass_tests": [],
+    "archify_grounding": {
+      "file_path": "src/types.ts",
+      "lineno": 773,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "llm_adapter": "deterministic-offline"
+    }
+  },
+  {
+    "task_id": "ZOD-004",
+    "title": "Recursive Schema Nesting Depth and Leaf Path Inspector",
+    "description": "Large runtime schemas composed of deeply nested `ZodObject`, `ZodArray`, `ZodOptional`, and wrapper types have no built-in static traversal utility for measuring nesting depth or enumerating leaf validation paths.\n\nImplement `src/helpers/schemaInspector.ts` (re-exported via `src/external.ts`):\n  - `getSchemaDepth(schema)` returns the maximum structural nesting depth (minimum 1 for primitives).\n  - `collectSchemaPaths(schema)` enumerates `{ path, typeName, optional }` descriptors in sorted path order.\n  - `assertMaxSchemaDepth(schema, maxDepth)` returns `true` within budget or throws an explicit Error.",
+    "feature_area": "schema traversal / depth guard",
+    "extension_point": "types.ZodArray",
+    "acceptance_criteria": [
+      "getSchemaDepth returns 1 for primitives and increments across nested objects and arrays",
+      "collectSchemaPaths tracks optional wrappers and array item paths ('items[]')",
+      "assertMaxSchemaDepth throws descriptive Error when depth exceeds maxDepth"
+    ],
+    "test_strategy": "Inspect flat, deeply nested object/array/optional schemas with Vitest.",
+    "novelty_evidence": [
+      "Target modules ['src/helpers/schemaInspector.ts'] do not exist in baseline",
+      "Symbols ['getSchemaDepth', 'collectSchemaPaths', 'assertMaxSchemaDepth'] absent from production AST",
+      "Keywords ['getSchemaDepth', 'collectSchemaPaths', 'assertMaxSchemaDepth'] absent across 13 source files",
+      "Test functions ['getSchemaDepth and collectSchemaPaths measure nested shapes', 'assertMaxSchemaDepth handles unions and throws when depth exceeds maxDepth'] absent across 59 test files",
+      "Semantic similarity max=0.123 < 0.78 (nearest baseline concept: src/standard-schema.ts)"
+    ],
+    "difficulty": "medium",
+    "estimated_loc": 95,
+    "base_commit": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+    "repo_url": "https://github.com/colinhacks/zod.git",
+    "fail_to_pass_tests": [
+      "getSchemaDepth and collectSchemaPaths measure nested shapes",
+      "assertMaxSchemaDepth handles unions and throws when depth exceeds maxDepth"
+    ],
+    "pass_to_pass_tests": [],
+    "archify_grounding": {
+      "file_path": "src/types.ts",
+      "lineno": 2324,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "llm_adapter": "deterministic-offline"
+    }
+  },
+  {
+    "task_id": "ZOD-005",
+    "title": "Schema-Guided Sensitive Field Redaction",
+    "description": "Zod allows annotating schemas with `.describe(...)` metadata, but offers no built-in redactor to clone and mask sensitive fields prior to logging validated payloads.\n\nImplement `src/helpers/redactSensitive.ts` (re-exported via `src/external.ts`):\n  - `redactSensitiveFields(schema, data, mask='[REDACTED]')` recursively walks `data` alongside `schema`, redacting string/primitive leaf values when either the schema description contains sensitive markers (`secret`, `password`, `token`, `apiKey`) or the key name matches sensitive conventions.\n  - Preserves immutability (never mutates original `data`) and traverses nested objects and arrays.",
+    "feature_area": "data privacy / schema-guided redaction",
+    "extension_point": "types.ZodUnion",
+    "acceptance_criteria": [
+      "Fields annotated with sensitive .describe() labels or sensitive key names are replaced with mask",
+      "Nested objects and arrays of objects are redacted recursively",
+      "Original input object reference remains completely unmutated"
+    ],
+    "test_strategy": "Verify recursive redaction, immutability, and custom mask tokens using Vitest.",
+    "novelty_evidence": [
+      "Target modules ['src/helpers/redactSensitive.ts'] do not exist in baseline",
+      "Symbols ['redactSensitiveFields'] absent from production AST",
+      "Keywords ['redactSensitiveFields'] absent across 13 source files",
+      "Test functions ['redactSensitiveFields masks sensitive descriptions, arrays, and key names without mutating input'] absent across 59 test files",
+      "Semantic similarity max=0.082 < 0.78 (nearest baseline concept: src/index.ts)"
+    ],
+    "difficulty": "easy",
+    "estimated_loc": 80,
+    "base_commit": "e30870369d5b8f31ff4d0130d4439fd997deb523",
+    "repo_url": "https://github.com/colinhacks/zod.git",
+    "fail_to_pass_tests": [
+      "redactSensitiveFields masks sensitive descriptions, arrays, and key names without mutating input"
+    ],
+    "pass_to_pass_tests": [],
+    "archify_grounding": {
+      "file_path": "src/types.ts",
+      "lineno": 3088,
+      "hook_methods": [
+        "_parse"
+      ],
+      "init_params": [],
+      "llm_adapter": "deterministic-offline"
+    }
+  }
+]

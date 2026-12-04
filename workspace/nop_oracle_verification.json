@@ -1,0 +1,42 @@
+{
+  "CLICK-001": {
+    "nop_verified": true,
+    "nop_failed_count": 4,
+    "nop_error_count": 0,
+    "oracle_verified": true,
+    "oracle_passed_count": 4,
+    "oracle_failed_count": 0
+  },
+  "CLICK-002": {
+    "nop_verified": true,
+    "nop_failed_count": 3,
+    "nop_error_count": 0,
+    "oracle_verified": true,
+    "oracle_passed_count": 3,
+    "oracle_failed_count": 0
+  },
+  "CLICK-003": {
+    "nop_verified": true,
+    "nop_failed_count": 3,
+    "nop_error_count": 0,
+    "oracle_verified": true,
+    "oracle_passed_count": 3,
+    "oracle_failed_count": 0
+  },
+  "CLICK-004": {
+    "nop_verified": true,
+    "nop_failed_count": 4,
+    "nop_error_count": 0,
+    "oracle_verified": true,
+    "oracle_passed_count": 4,
+    "oracle_failed_count": 0
+  },
+  "CLICK-005": {
+    "nop_verified": true,
+    "nop_failed_count": 4,
+    "nop_error_count": 0,
+    "oracle_verified": true,
+    "oracle_passed_count": 4,
+    "oracle_failed_count": 0
+  }
+}

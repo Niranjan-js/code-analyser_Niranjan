@@ -1,0 +1,146 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..977ac02 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -40,6 +40,7 @@ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
++from .precedence import PrecedenceProfile as PrecedenceProfile
+ from .termui import clear as clear
+ from .termui import confirm as confirm
+ from .termui import echo_via_pager as echo_via_pager
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..7d229cd 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -37,6 +37,8 @@ from .globals import pop_context
+ from .globals import push_context
+ from .parser import _OptionParser
+ from .parser import _split_opt
++from .precedence import get_active_profile
++from .precedence import PrecedenceProfile
+ from .termui import confirm
+ from .termui import prompt
+ from .termui import style
+@@ -360,6 +362,7 @@ class Context:
+         token_normalize_func: t.Callable[[str], str] | None = None,
+         color: bool | None = None,
+         show_default: bool | None = None,
++        precedence_profile: PrecedenceProfile | str | None = None,
+     ) -> None:
+         #: the parent context or `None` if none exists.
+         self.parent = parent
+@@ -516,6 +519,16 @@ class Context:
+         # and both fall back to their default value.
+         self._param_default_explicit = {}
+         self._exit_stack = ExitStack()
++        if isinstance(precedence_profile, str):
++            precedence_profile = PrecedenceProfile(profile=precedence_profile)
++        elif precedence_profile is None and parent is not None:
++            precedence_profile = getattr(parent, 'precedence_profile', None)
++        self.precedence_profile: PrecedenceProfile | None = precedence_profile
++        if (
++            self.precedence_profile is not None
++            and self.precedence_profile.active_profile is not None
++        ):
++            self._meta['precedence_profile'] = self.precedence_profile.active_profile
+ 
+     @property
+     def protected_args(self) -> list[str]:
+@@ -2727,14 +2740,15 @@ class Parameter(ABC):
+         if not self.envvar:
+             return None
+ 
++        profile = getattr(ctx, 'precedence_profile', None) or get_active_profile()
+         if isinstance(self.envvar, str):
+-            rv = os.environ.get(self.envvar)
++            rv = profile.resolve(self.envvar) if profile else os.environ.get(self.envvar)
+ 
+             if rv:
+                 return rv
+         else:
+             for envvar in self.envvar:
+-                rv = os.environ.get(envvar)
++                rv = profile.resolve(envvar) if profile else os.environ.get(envvar)
+ 
+                 # Return the first non-empty value of the list of environment variables.
+                 if rv:
+@@ -3569,7 +3583,8 @@ class Option(Parameter):
+ 
+         if self.allow_from_autoenv and ctx.auto_envvar_prefix is not None and self.name:
+             envvar = f"{ctx.auto_envvar_prefix}_{self.name.upper()}"
+-            rv = os.environ.get(envvar)
++            profile = getattr(ctx, 'precedence_profile', None) or get_active_profile()
++            rv = profile.resolve(envvar) if profile else os.environ.get(envvar)
+ 
+             if rv:
+                 return rv
+diff --git a/src/click/precedence.py b/src/click/precedence.py
+new file mode 100644
+index 0000000..dc566ee
+--- /dev/null
++++ b/src/click/precedence.py
+@@ -0,0 +1,62 @@
++from __future__ import annotations
++
++import os
++import typing as t
++
++
++class PrecedenceProfile:
++    """Resolves environment variables using an active profile prefix before
++    falling back to the unprefixed variable name.
++    """
++
++    def __init__(
++        self,
++        profile_env_var: str = "MYAPP_PROFILE",
++        prefix_separator: str = "_",
++        profile: str | None = None,
++    ) -> None:
++        self.profile_env_var = profile_env_var
++        self.prefix_separator = prefix_separator
++        self._explicit_profile = profile
++
++    @property
++    def active_profile(self) -> str | None:
++        raw = (
++            self._explicit_profile
++            if self._explicit_profile is not None
++            else os.environ.get(self.profile_env_var, "")
++        )
++        cleaned = raw.strip().upper()
++        return cleaned or None
++
++    def candidate_names(self, env_var_name: str) -> tuple[str, ...]:
++        profile = self.active_profile
++        if profile:
++            prefixed = f"{profile}{self.prefix_separator}{env_var_name}"
++            return (prefixed, env_var_name)
++        return (env_var_name,)
++
++    def resolve(self, env_var_name: str) -> str | None:
++        for key in self.candidate_names(env_var_name):
++            val = os.environ.get(key)
++            if val:
++                return val
++        return None
++
++    def __repr__(self) -> str:
++        return (
++            f"PrecedenceProfile(profile_env_var={self.profile_env_var!r}, "
++            f"active_profile={self.active_profile!r})"
++        )
++
++
++_default_profile: PrecedenceProfile | None = None
++
++
++def get_active_profile() -> PrecedenceProfile | None:
++    return _default_profile
++
++
++def set_active_profile(profile: PrecedenceProfile | None) -> None:
++    global _default_profile
++    _default_profile = profile

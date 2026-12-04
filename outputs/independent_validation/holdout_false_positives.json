@@ -1,0 +1,22 @@
+{
+  "count": 1,
+  "items": [
+    {
+      "case_id": "H-PY-S03",
+      "group": "holdout_python_safe",
+      "language": "python",
+      "file": "holdout_python_safe/h_py_s03_nonsecret_config.py",
+      "review_rationale": "OAuth token endpoint URL and policy hint identifiers are public metadata, not secrets.",
+      "root_cause": "Non-secret identifier `password_policy` matched `_secret_name_re` because `_policy` was absent from `_non_secret_suffix_re` and its assigned literal length >= 8 chars.",
+      "unexpected_findings": [
+        {
+          "stride": "I",
+          "severity": "HIGH",
+          "title": "Potential hardcoded secret in h_py_s03_nonsecret_config (`password_policy`)",
+          "line": 2,
+          "mitigation": "Move credentials to environment variables or a secret manager."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,284 @@
+{
+  "generated_at_utc": "2026-12-03T13:49:04Z",
+  "tasks_count": 5,
+  "leaderboard": [
+    {
+      "agent": "oracle-reference",
+      "tasks_evaluated": 5,
+      "solved": 5,
+      "pass_at_1": 1.0,
+      "patch_apply_rate": 1.0,
+      "fail_to_pass_rate": 1.0,
+      "regression_preservation_rate": 1.0,
+      "avg_elapsed_seconds": 8.66,
+      "by_difficulty": {
+        "easy": {
+          "tasks": 1,
+          "solved": 1,
+          "pass_rate": 1.0
+        },
+        "hard": {
+          "tasks": 1,
+          "solved": 1,
+          "pass_rate": 1.0
+        },
+        "medium": {
+          "tasks": 3,
+          "solved": 3,
+          "pass_rate": 1.0
+        }
+      }
+    },
+    {
+      "agent": "blind-partial-stub",
+      "tasks_evaluated": 5,
+      "solved": 0,
+      "pass_at_1": 0.0,
+      "patch_apply_rate": 0.2,
+      "fail_to_pass_rate": 0.0,
+      "regression_preservation_rate": 1.0,
+      "avg_elapsed_seconds": 9.66,
+      "by_difficulty": {
+        "easy": {
+          "tasks": 1,
+          "solved": 0,
+          "pass_rate": 0.0
+        },
+        "hard": {
+          "tasks": 1,
+          "solved": 0,
+          "pass_rate": 0.0
+        },
+        "medium": {
+          "tasks": 3,
+          "solved": 0,
+          "pass_rate": 0.0
+        }
+      }
+    },
+    {
+      "agent": "nop-baseline",
+      "tasks_evaluated": 5,
+      "solved": 0,
+      "pass_at_1": 0.0,
+      "patch_apply_rate": 1.0,
+      "fail_to_pass_rate": 0.0,
+      "regression_preservation_rate": 1.0,
+      "avg_elapsed_seconds": 11.24,
+      "by_difficulty": {
+        "easy": {
+          "tasks": 1,
+          "solved": 0,
+          "pass_rate": 0.0
+        },
+        "hard": {
+          "tasks": 1,
+          "solved": 0,
+          "pass_rate": 0.0
+        },
+        "medium": {
+          "tasks": 3,
+          "solved": 0,
+          "pass_rate": 0.0
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "agent": "nop-baseline",
+      "task_id": "CLICK-001",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 12.01,
+      "diff_lines": 0,
+      "error": "outputs\\packages\\CLICK-001\\tests\\feature_tests\\test_click_001_feature.py::test_precedence_profile_auto_envvar_and_multivalue_flag\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-001\\tests\\feature_tests\\test_click_001_feature.py::test_precedence_profile_inactive_and_singleton\n============================== 4 failed in 1.24s =============================="
+    },
+    {
+      "agent": "nop-baseline",
+      "task_id": "CLICK-002",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 12.23,
+      "diff_lines": 0,
+      "error": "I\\outputs\\packages\\CLICK-002\\tests\\feature_tests\\test_click_002_feature.py::test_preset_options_appear_in_help_and_direct_apply\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-002\\tests\\feature_tests\\test_click_002_feature.py::test_preset_conflict_on_duplicate_apply_and_name\n============================== 3 failed in 1.06s =============================="
+    },
+    {
+      "agent": "nop-baseline",
+      "task_id": "CLICK-003",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 11.08,
+      "diff_lines": 0,
+      "error": "RGE-AI\\outputs\\packages\\CLICK-003\\tests\\feature_tests\\test_click_003_feature.py::test_invocation_record_nested_group_lineage\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-003\\tests\\feature_tests\\test_click_003_feature.py::test_invocation_record_serialization_and_validation\n============================== 3 failed in 1.02s =============================="
+    },
+    {
+      "agent": "nop-baseline",
+      "task_id": "CLICK-004",
+      "difficulty": "easy",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 12.1,
+      "diff_lines": 0,
+      "error": "evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-004\\tests\\feature_tests\\test_click_004_feature.py::test_normalizer_with_multiple_and_nargs\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-004\\tests\\feature_tests\\test_click_004_feature.py::test_builtin_normalizer_functions\n============================== 4 failed in 1.29s =============================="
+    },
+    {
+      "agent": "nop-baseline",
+      "task_id": "CLICK-005",
+      "difficulty": "hard",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 8.76,
+      "diff_lines": 0,
+      "error": "AI\\outputs\\packages\\CLICK-005\\tests\\feature_tests\\test_click_005_feature.py::test_before_invoke_exception_aborts_and_skips_callback\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-005\\tests\\feature_tests\\test_click_005_feature.py::test_command_hooks_isolated_between_commands\n============================== 4 failed in 1.00s =============================="
+    },
+    {
+      "agent": "oracle-reference",
+      "task_id": "CLICK-001",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": true,
+      "pass_to_pass_passed": true,
+      "reward": 1.0,
+      "elapsed_seconds": 8.13,
+      "diff_lines": 84,
+      "error": ""
+    },
+    {
+      "agent": "oracle-reference",
+      "task_id": "CLICK-002",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": true,
+      "pass_to_pass_passed": true,
+      "reward": 1.0,
+      "elapsed_seconds": 8.04,
+      "diff_lines": 112,
+      "error": ""
+    },
+    {
+      "agent": "oracle-reference",
+      "task_id": "CLICK-003",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": true,
+      "pass_to_pass_passed": true,
+      "reward": 1.0,
+      "elapsed_seconds": 9.67,
+      "diff_lines": 70,
+      "error": ""
+    },
+    {
+      "agent": "oracle-reference",
+      "task_id": "CLICK-004",
+      "difficulty": "easy",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": true,
+      "pass_to_pass_passed": true,
+      "reward": 1.0,
+      "elapsed_seconds": 9.18,
+      "diff_lines": 61,
+      "error": ""
+    },
+    {
+      "agent": "oracle-reference",
+      "task_id": "CLICK-005",
+      "difficulty": "hard",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": true,
+      "pass_to_pass_passed": true,
+      "reward": 1.0,
+      "elapsed_seconds": 8.28,
+      "diff_lines": 71,
+      "error": ""
+    },
+    {
+      "agent": "blind-partial-stub",
+      "task_id": "CLICK-001",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": false,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 9.04,
+      "diff_lines": 0,
+      "error": "outputs\\packages\\CLICK-001\\tests\\feature_tests\\test_click_001_feature.py::test_precedence_profile_auto_envvar_and_multivalue_flag\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-001\\tests\\feature_tests\\test_click_001_feature.py::test_precedence_profile_inactive_and_singleton\n============================== 4 failed in 0.91s =============================="
+    },
+    {
+      "agent": "blind-partial-stub",
+      "task_id": "CLICK-002",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": false,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 8.74,
+      "diff_lines": 0,
+      "error": "I\\outputs\\packages\\CLICK-002\\tests\\feature_tests\\test_click_002_feature.py::test_preset_options_appear_in_help_and_direct_apply\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-002\\tests\\feature_tests\\test_click_002_feature.py::test_preset_conflict_on_duplicate_apply_and_name\n============================== 3 failed in 1.07s =============================="
+    },
+    {
+      "agent": "blind-partial-stub",
+      "task_id": "CLICK-003",
+      "difficulty": "medium",
+      "prompt_leakage_free": true,
+      "patch_applied": false,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 10.29,
+      "diff_lines": 0,
+      "error": "RGE-AI\\outputs\\packages\\CLICK-003\\tests\\feature_tests\\test_click_003_feature.py::test_invocation_record_nested_group_lineage\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-003\\tests\\feature_tests\\test_click_003_feature.py::test_invocation_record_serialization_and_validation\n============================== 3 failed in 1.28s =============================="
+    },
+    {
+      "agent": "blind-partial-stub",
+      "task_id": "CLICK-004",
+      "difficulty": "easy",
+      "prompt_leakage_free": true,
+      "patch_applied": true,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 11.09,
+      "diff_lines": 11,
+      "error": "evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-004\\tests\\feature_tests\\test_click_004_feature.py::test_normalizer_with_multiple_and_nargs\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-004\\tests\\feature_tests\\test_click_004_feature.py::test_builtin_normalizer_functions\n============================== 4 failed in 1.11s =============================="
+    },
+    {
+      "agent": "blind-partial-stub",
+      "task_id": "CLICK-005",
+      "difficulty": "hard",
+      "prompt_leakage_free": true,
+      "patch_applied": false,
+      "fail_to_pass_passed": false,
+      "pass_to_pass_passed": true,
+      "reward": 0.0,
+      "elapsed_seconds": 9.13,
+      "diff_lines": 0,
+      "error": "AI\\outputs\\packages\\CLICK-005\\tests\\feature_tests\\test_click_005_feature.py::test_before_invoke_exception_aborts_and_skips_callback\nFAILED ..\\..\\..\\..\\Downloads\\niran code evaluater\\NIRAN-TASKFORGE-AI\\outputs\\packages\\CLICK-005\\tests\\feature_tests\\test_click_005_feature.py::test_command_hooks_isolated_between_commands\n============================== 4 failed in 1.23s =============================="
+    }
+  ]
+}

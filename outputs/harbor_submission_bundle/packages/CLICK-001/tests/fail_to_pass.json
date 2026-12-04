@@ -1,0 +1,6 @@
+[
+  "/tests/feature_tests/test_click_001_feature.py::test_precedence_profile_cli_override_and_ctx_meta",
+  "/tests/feature_tests/test_click_001_feature.py::test_precedence_profile_fallback_to_base_envvar",
+  "/tests/feature_tests/test_click_001_feature.py::test_precedence_profile_auto_envvar_and_multivalue_flag",
+  "/tests/feature_tests/test_click_001_feature.py::test_precedence_profile_inactive_and_singleton"
+]

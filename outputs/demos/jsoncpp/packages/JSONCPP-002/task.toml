@@ -1,0 +1,45 @@
+schema_version = "1.4"
+
+[task]
+name = "niran-taskforge/jsoncpp-002"
+version = "1.0.0"
+description = "Deterministic Canonical JSON Serializer — canonical serialization (include.json.writer.StreamWriterBuilder)"
+keywords = ["jsoncpp", "cpp", "feature-development", "niran-taskforge"]
+
+[[task.authors]]
+name = "NIRAN Team"
+
+[metadata]
+task_id = "JSONCPP-002"
+title = "Deterministic Canonical JSON Serializer"
+repo_url = "https://github.com/open-source-parsers/jsoncpp.git"
+base_commit = "89e2973c754a9c02a49974d839779b151e95afd6"
+difficulty = "medium"
+estimated_loc = 120
+feature_area = "canonical serialization"
+extension_point = "include.json.writer.StreamWriterBuilder"
+patch_checksum = "f690bac9bcd76da4bfa8dad619209be019cd0f940080987ec61263f6bdc2dd9e"
+nop_expected_reward = 0.0
+oracle_expected_reward = 1.0
+fail_to_pass = "tests/fail_to_pass.json"
+pass_to_pass = "tests/pass_to_pass.json"
+
+[metadata.harbor.lint]
+ignore = ["shared-verifier"]
+
+[verifier]
+timeout_sec = 600.0
+user = "root"
+environment_mode = "shared"
+
+[agent]
+timeout_sec = 900.0
+user = "agent"
+
+[environment]
+build_timeout_sec = 600.0
+workdir = "/repo"
+cpus = 2
+memory_mb = 2048
+
+[solution]

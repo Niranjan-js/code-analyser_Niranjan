@@ -1,0 +1,100 @@
+diff --git a/src/external.ts b/src/external.ts
+index 002e17d..7c96d4a 100644
+--- a/src/external.ts
++++ b/src/external.ts
+@@ -4,3 +4,4 @@ export * from "./helpers/typeAliases";
+ export * from "./helpers/util";
+ export * from "./types";
+ export * from "./ZodError";
++export * from "./helpers/schemaInspector";
+diff --git a/src/helpers/schemaInspector.ts b/src/helpers/schemaInspector.ts
+new file mode 100644
+index 0000000..084dc99
+--- /dev/null
++++ b/src/helpers/schemaInspector.ts
+@@ -0,0 +1,85 @@
++import type { ZodTypeAny } from "../types";
++
++export interface SchemaPathEntry {
++  path: string;
++  typeName: string;
++  optional: boolean;
++}
++
++export function getSchemaDepth(schema: ZodTypeAny): number {
++  if (!schema || !schema._def) return 0;
++  const def: any = schema._def;
++  const typeName: string = def.typeName || "";
++  if (typeName === "ZodObject") {
++    const shape = typeof def.shape === "function" ? def.shape() : def.shape || {};
++    const keys = Object.keys(shape);
++    if (keys.length === 0) return 1;
++    let maxChild = 0;
++    for (const k of keys) {
++      const d = getSchemaDepth(shape[k]);
++      if (d > maxChild) maxChild = d;
++    }
++    return 1 + maxChild;
++  }
++  if (typeName === "ZodArray") {
++    return 1 + getSchemaDepth(def.type);
++  }
++  if (typeName === "ZodOptional" || typeName === "ZodNullable" || typeName === "ZodDefault") {
++    return 1 + getSchemaDepth(def.innerType);
++  }
++  if (typeName === "ZodUnion" && Array.isArray(def.options)) {
++    let maxChild = 0;
++    for (const opt of def.options) {
++      const d = getSchemaDepth(opt);
++      if (d > maxChild) maxChild = d;
++    }
++    return 1 + maxChild;
++  }
++  return 1;
++}
++
++function walkSchemaPaths(
++  schema: ZodTypeAny,
++  prefix: string,
++  optional: boolean,
++  out: SchemaPathEntry[]
++): void {
++  const def: any = schema._def || {};
++  const typeName: string = def.typeName || "unknown";
++  if (typeName === "ZodOptional" || typeName === "ZodDefault") {
++    walkSchemaPaths(def.innerType, prefix, true, out);
++    return;
++  }
++  if (typeName === "ZodNullable") {
++    walkSchemaPaths(def.innerType, prefix, optional, out);
++    return;
++  }
++  if (typeName === "ZodObject") {
++    const shape = typeof def.shape === "function" ? def.shape() : def.shape || {};
++    for (const k of Object.keys(shape).sort()) {
++      const nextPath = prefix ? `${prefix}.${k}` : k;
++      walkSchemaPaths(shape[k], nextPath, optional, out);
++    }
++    return;
++  }
++  if (typeName === "ZodArray") {
++    const arrPath = prefix ? `${prefix}[]` : "[]";
++    walkSchemaPaths(def.type, arrPath, optional, out);
++    return;
++  }
++  out.push({ path: prefix || "<root>", typeName, optional });
++}
++
++export function collectSchemaPaths(schema: ZodTypeAny): SchemaPathEntry[] {
++  const out: SchemaPathEntry[] = [];
++  walkSchemaPaths(schema, "", false, out);
++  return out;
++}
++
++export function assertMaxSchemaDepth(schema: ZodTypeAny, maxDepth: number): boolean {
++  const actual = getSchemaDepth(schema);
++  if (actual > maxDepth) {
++    throw new Error(`Schema depth ${actual} exceeds maximum allowed depth ${maxDepth}`);
++  }
++  return true;
++}

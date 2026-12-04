@@ -1,0 +1,391 @@
+{
+  "repo_name": "jsoncpp",
+  "repo": "https://github.com/open-source-parsers/jsoncpp.git",
+  "tag": "1.9.6",
+  "base_commit": "89e2973c754a9c02a49974d839779b151e95afd6",
+  "is_clean": true,
+  "baseline_tests_passed": true,
+  "test_summary": {
+    "returncode": 0,
+    "framework": "ctest",
+    "passed": 3,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0,
+    "total_tests": 3,
+    "elapsed_seconds": 195.26,
+    "tests": [
+      {
+        "id": 1,
+        "name": "jsoncpp_readerwriter",
+        "status": "Passed",
+        "seconds": 101.28
+      },
+      {
+        "id": 2,
+        "name": "jsoncpp_readerwriter_json_checker",
+        "status": "Passed",
+        "seconds": 93.8
+      },
+      {
+        "id": 3,
+        "name": "jsoncpp_test",
+        "status": "Passed",
+        "seconds": 0.09
+      }
+    ],
+    "output_tail": "Test project C:/Users/Niranjan/AppData/Local/Temp/taskforge_cmake_builds/jsoncpp_b75cd0dec77b\n    Start 1: jsoncpp_readerwriter\n1/3 Test #1: jsoncpp_readerwriter ................   Passed  101.28 sec\n    Start 2: jsoncpp_readerwriter_json_checker\n2/3 Test #2: jsoncpp_readerwriter_json_checker ...   Passed   93.80 sec\n    Start 3: jsoncpp_test\n3/3 Test #3: jsoncpp_test ........................   Passed    0.09 sec\n\n100% tests passed out of 3\n\nTotal Test time (real) = 195.26 sec"
+  },
+  "ast_summary": {
+    "modules": 14,
+    "public_functions": 55,
+    "public_classes": 40,
+    "extension_points": [
+      "include.json.reader.Reader",
+      "include.json.reader.StructuredError",
+      "include.json.reader.CharReader",
+      "include.json.reader.Factory",
+      "include.json.reader.Impl",
+      "include.json.reader.CharReaderBuilder",
+      "include.json.value.Exception",
+      "include.json.value.Comments",
+      "include.json.value.ValueIteratorBase",
+      "include.json.writer.StreamWriter",
+      "include.json.writer.Factory",
+      "include.json.writer.StreamWriterBuilder",
+      "include.json.writer.Writer",
+      "include.json.writer.FastWriter",
+      "include.json.writer.StyledWriter",
+      "include.json.writer.StyledStreamWriter",
+      "src.lib_json.json_reader.OurFeatures",
+      "src.lib_json.json_reader.OurReader",
+      "src.lib_json.json_reader.OurCharReader",
+      "src.lib_json.json_reader.OurImpl",
+      "src.lib_json.json_writer.CommentStyle",
+      "src.lib_json.json_writer.BuiltStyledStreamWriter"
+    ],
+    "extension_point_details": [
+      {
+        "qualified_name": "include.json.reader.Reader",
+        "module": "include.json.reader",
+        "class_name": "Reader",
+        "file_path": "include/json/reader.h",
+        "lineno": 37,
+        "hook_methods": [
+          "parse"
+        ],
+        "init_params": [],
+        "bases": []
+      },
+      {
+        "qualified_name": "include.json.reader.StructuredError",
+        "module": "include.json.reader",
+        "class_name": "StructuredError",
+        "file_path": "include/json/reader.h",
+        "lineno": 47,
+        "hook_methods": [
+          "parse"
+        ],
+        "init_params": [],
+        "bases": []
+      },
+      {
+        "qualified_name": "include.json.reader.CharReader",
+        "module": "include.json.reader",
+        "class_name": "CharReader",
+        "file_path": "include/json/reader.h",
+        "lineno": 245,
+        "hook_methods": [
+          "parse",
+          "newCharReader"
+        ],
+        "init_params": [],
+        "bases": []
+      },
+      {
+        "qualified_name": "include.json.reader.Factory",
+        "module": "include.json.reader",
+        "class_name": "Factory",
+        "file_path": "include/json/reader.h",
+        "lineno": 278,
+        "hook_methods": [
+          "newCharReader",
+          "parse"
+        ],
+        "init_params": [],
+        "bases": []
+      },
+      {
+        "qualified_name": "include.json.reader.Impl",
+        "module": "include.json.reader",
+        "class_name": "Impl",
+        "file_path": "include/json/reader.h",
+        "lineno": 288,
+        "hook_methods": [
+          "parse"
+        ],
+        "init_params": [],
+        "bases": []
+      },
+      {
+        "qualified_name": "include.json.reader.CharReaderBuilder",
+        "module": "include.json.reader",
+        "class_name": "CharReaderBuilder",
+        "file_path": "include/json/reader.h",
+        "lineno": 314,
+        "hook_methods": [
+          "newCharReader"
+        ],
+        "init_params": [],
+        "bases": [
+          "CharReader::Factory"
+        ]
+      },
+      {
+        "qualified_name": "include.json.value.Exception",
+        "module": "include.json.value",
+        "class_name": "Exception",
+        "file_path": "include/json/value.h",
+        "lineno": 68,
+        "hook_methods": [
+          "what",
+          "RuntimeError",
+          "LogicError",
+          "throwRuntimeError",
+          "throwLogicError"
+        ],
+        "init_params": [],
+        "bases": [
+          "std::exception"
+        ]
+      },
+      {
+        "qualified_name": "include.json.value.Comments",
+        "module": "include.json.value",
+        "class_name": "Comments",
+        "file_path": "include/json/value.h",
+        "lineno": 658,
+        "hook_methods": [
+          "get"
+        ],
+        "init_params": [],
+        "bases": []
+      },
+      {
+        "qualified_name": "include.json.value.ValueIteratorBase",
+        "module": "include.json.value",
+        "class_name": "ValueIteratorBase",
+        "file_path": "include/json/value.h",
+        "lineno": 770,
+        "hook_methods": [
+          "key",
+          "index",
+          "name",
+          "JSONCPP_DEPRECATED",
+          "memberName"
+        ],
+        "init_params": [],
+        "bases": []
+      },
+      {
+        "qualified_name": "include.json.writer.StreamWriter",
+        "module": "include.json.writer",
+        "class_name": "StreamWriter",
+        "file_path": "include/json/writer.h",
+        "lineno": 42,
+        "hook_methods": [
+          "write",
+          "newStreamWriter"
+        ],
+        "init_params": [],
+        "bases": []
+      },
+      {
+        "qualified_name": "include.json.writer.Factory",
+        "module": "include.json.writer",
+        "class_name": "Factory",
+        "file_path": "include/json/writer.h",
+        "lineno": 59,
+        "hook_methods": [
+          "newStreamWriter"
+        ],
+        "init_params": [],
+        "bases": []
+      },
+      {
+        "qualified_name": "include.json.writer.StreamWriterBuilder",
+        "module": "include.json.writer",
+        "class_name": "StreamWriterBuilder",
+        "file_path": "include/json/writer.h",
+        "lineno": 90,
+        "hook_methods": [
+          "newStreamWriter",
+          "write"
+        ],
+        "init_params": [],
+        "bases": [
+          "StreamWriter::Factory"
+        ]
+      },
+      {
+        "qualified_name": "include.json.writer.Writer",
+        "module": "include.json.writer",
+        "class_name": "Writer",
+        "file_path": "include/json/writer.h",
+        "lineno": 151,
+        "hook_methods": [
+          "write"
+        ],
+        "init_params": [],
+        "bases": []
+      },
+      {
+        "qualified_name": "include.json.writer.FastWriter",
+        "module": "include.json.writer",
+        "class_name": "FastWriter",
+        "file_path": "include/json/writer.h",
+        "lineno": 171,
+        "hook_methods": [
+          "write"
+        ],
+        "init_params": [],
+        "bases": [
+          "Writer"
+        ]
+      },
+      {
+        "qualified_name": "include.json.writer.StyledWriter",
+        "module": "include.json.writer",
+        "class_name": "StyledWriter",
+        "file_path": "include/json/writer.h",
+        "lineno": 230,
+        "hook_methods": [
+          "write"
+        ],
+        "init_params": [],
+        "bases": [
+          "Writer"
+        ]
+      },
+      {
+        "qualified_name": "include.json.writer.StyledStreamWriter",
+        "module": "include.json.writer",
+        "class_name": "StyledStreamWriter",
+        "file_path": "include/json/writer.h",
+        "lineno": 298,
+        "hook_methods": [
+          "write"
+        ],
+        "init_params": [],
+        "bases": []
+      },
+      {
+        "qualified_name": "src.lib_json.json_reader.OurFeatures",
+        "module": "src.lib_json.json_reader",
+        "class_name": "OurFeatures",
+        "file_path": "src/lib_json/json_reader.cpp",
+        "lineno": 853,
+        "hook_methods": [
+          "parse"
+        ],
+        "init_params": [],
+        "bases": []
+      },
+      {
+        "qualified_name": "src.lib_json.json_reader.OurReader",
+        "module": "src.lib_json.json_reader",
+        "class_name": "OurReader",
+        "file_path": "src/lib_json/json_reader.cpp",
+        "lineno": 876,
+        "hook_methods": [
+          "parse"
+        ],
+        "init_params": [],
+        "bases": []
+      },
+      {
+        "qualified_name": "src.lib_json.json_reader.OurCharReader",
+        "module": "src.lib_json.json_reader",
+        "class_name": "OurCharReader",
+        "file_path": "src/lib_json/json_reader.cpp",
+        "lineno": 1845,
+        "hook_methods": [
+          "parse"
+        ],
+        "init_params": [],
+        "bases": [
+          "CharReader"
+        ]
+      },
+      {
+        "qualified_name": "src.lib_json.json_reader.OurImpl",
+        "module": "src.lib_json.json_reader",
+        "class_name": "OurImpl",
+        "file_path": "src/lib_json/json_reader.cpp",
+        "lineno": 1853,
+        "hook_methods": [
+          "parse"
+        ],
+        "init_params": [],
+        "bases": [
+          "Impl"
+        ]
+      },
+      {
+        "qualified_name": "src.lib_json.json_writer.CommentStyle",
+        "module": "src.lib_json.json_writer",
+        "class_name": "CommentStyle",
+        "file_path": "src/lib_json/json_writer.cpp",
+        "lineno": 874,
+        "hook_methods": [
+          "write"
+        ],
+        "init_params": [],
+        "bases": []
+      },
+      {
+        "qualified_name": "src.lib_json.json_writer.BuiltStyledStreamWriter",
+        "module": "src.lib_json.json_writer",
+        "class_name": "BuiltStyledStreamWriter",
+        "file_path": "src/lib_json/json_writer.cpp",
+        "lineno": 883,
+        "hook_methods": [
+          "write"
+        ],
+        "init_params": [],
+        "bases": [
+          "StreamWriter"
+        ]
+      }
+    ],
+    "decorator_usage": {}
+  },
+  "dependency_summary": {
+    "total_modules": 14,
+    "total_edges": 24,
+    "cycle_count": 0,
+    "max_fan_in": 5,
+    "max_fan_out": 5,
+    "unreferenced_modules": 4
+  },
+  "architecture_summary": {
+    "total_nodes": 14,
+    "total_edges": 24,
+    "extension_points": 22,
+    "extension_point_modules": [
+      "include.json.reader",
+      "include.json.value",
+      "include.json.writer",
+      "src.lib_json.json_reader",
+      "src.lib_json.json_writer"
+    ],
+    "hotspots": [
+      "src.lib_json.json_reader",
+      "src.lib_json.json_value",
+      "src.lib_json.json_writer",
+      "include.json.value",
+      "include.json.reader"
+    ],
+    "cycles": 0
+  }
+}

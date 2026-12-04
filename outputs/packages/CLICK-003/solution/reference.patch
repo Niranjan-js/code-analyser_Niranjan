@@ -1,0 +1,112 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..b1d39c8 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -40,6 +40,7 @@ from .exceptions import UsageError as UsageError
+ from .formatting import HelpFormatter as HelpFormatter
+ from .formatting import wrap_text as wrap_text
+ from .globals import get_current_context as get_current_context
++from .invocation import InvocationRecord as InvocationRecord
+ from .termui import clear as clear
+ from .termui import confirm as confirm
+ from .termui import echo_via_pager as echo_via_pager
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..da0bf6f 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -35,6 +35,7 @@ from .formatting import HelpFormatter
+ from .formatting import join_options
+ from .globals import pop_context
+ from .globals import push_context
++from .invocation import InvocationRecord
+ from .parser import _OptionParser
+ from .parser import _split_opt
+ from .termui import confirm
+@@ -516,6 +517,11 @@ class Context:
+         # and both fall back to their default value.
+         self._param_default_explicit = {}
+         self._exit_stack = ExitStack()
++        parent_inv = getattr(parent, 'invocation_record', None) if parent is not None else None
++        self.invocation_record = InvocationRecord(
++            command_name=self.info_name or self.command.name or '',
++            parent_invocation_id=parent_inv.invocation_id if parent_inv is not None else None,
++        )
+ 
+     @property
+     def protected_args(self) -> list[str]:
+@@ -1395,6 +1401,16 @@ class Command:
+ 
+         ctx.args = args
+         ctx._opt_prefixes.update(parser._opt_prefixes)
++        _source_map = {
++            ParameterSource.COMMANDLINE: 'cli',
++            ParameterSource.ENVIRONMENT: 'env',
++            ParameterSource.DEFAULT_MAP: 'default_map',
++            ParameterSource.DEFAULT: 'default',
++            ParameterSource.PROMPT: 'prompt',
++        }
++        for pname, psource in ctx._parameter_source.items():
++            if pname != _HELP_OPTION_STORAGE_NAME and psource in _source_map:
++                ctx.invocation_record.record_param(pname, _source_map[psource])
+         return args
+ 
+     def invoke(self, ctx: Context) -> t.Any:
+diff --git a/src/click/invocation.py b/src/click/invocation.py
+new file mode 100644
+index 0000000..22f1eee
+--- /dev/null
++++ b/src/click/invocation.py
+@@ -0,0 +1,53 @@
++from __future__ import annotations
++
++import os
++import uuid
++from datetime import datetime
++from datetime import timezone
++
++
++VALID_SOURCES = ("cli", "env", "default", "default_map", "prompt")
++
++
++class InvocationRecord:
++    """Structured metadata describing a single Click command invocation."""
++
++    def __init__(
++        self,
++        command_name: str,
++        invoked_params: dict[str, str] | None = None,
++        invocation_time: datetime | None = None,
++        pid: int | None = None,
++        invocation_id: str | None = None,
++        parent_invocation_id: str | None = None,
++    ) -> None:
++        self.command_name = command_name
++        self.invoked_params: dict[str, str] = dict(invoked_params or {})
++        self.invocation_time: datetime = invocation_time or datetime.now(timezone.utc)
++        self.pid: int = os.getpid() if pid is None else pid
++        self.invocation_id: str = invocation_id or str(uuid.uuid4())
++        self.parent_invocation_id: str | None = parent_invocation_id
++
++    def record_param(self, name: str, source: str) -> None:
++        if source not in VALID_SOURCES:
++            raise ValueError(
++                f"Invalid parameter source {source!r}; expected one of {VALID_SOURCES}."
++            )
++        self.invoked_params[name] = source
++
++    def to_dict(self) -> dict[str, object]:
++        return {
++            "command_name": self.command_name,
++            "invoked_params": dict(self.invoked_params),
++            "invocation_time": self.invocation_time.isoformat(),
++            "pid": self.pid,
++            "invocation_id": self.invocation_id,
++            "parent_invocation_id": self.parent_invocation_id,
++        }
++
++    def __repr__(self) -> str:
++        return (
++            f"InvocationRecord(command_name={self.command_name!r}, "
++            f"invocation_id={self.invocation_id!r}, "
++            f"invoked_params={self.invoked_params!r})"
++        )

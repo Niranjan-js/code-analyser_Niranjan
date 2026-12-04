@@ -1,0 +1,101 @@
+diff --git a/include/json/diff_merge.h b/include/json/diff_merge.h
+new file mode 100644
+index 0000000..a5aca44
+--- /dev/null
++++ b/include/json/diff_merge.h
+@@ -0,0 +1,15 @@
++#ifndef JSON_DIFF_MERGE_H_INCLUDED
++#define JSON_DIFF_MERGE_H_INCLUDED
++
++#if !defined(JSON_IS_AMALGAMATION)
++#include "value.h"
++#endif
++
++namespace Json {
++
++void JSON_API applyMergePatch(Value& target, const Value& patch);
++Value JSON_API computeMergePatch(const Value& source, const Value& target);
++
++} // namespace Json
++
++#endif // JSON_DIFF_MERGE_H_INCLUDED
+diff --git a/include/json/json.h b/include/json/json.h
+index 5c776a1..82aa050 100644
+--- a/include/json/json.h
++++ b/include/json/json.h
+@@ -11,5 +11,6 @@
+ #include "reader.h"
+ #include "value.h"
+ #include "writer.h"
++#include "diff_merge.h"
+ 
+ #endif // JSON_JSON_H_INCLUDED
+diff --git a/src/lib_json/CMakeLists.txt b/src/lib_json/CMakeLists.txt
+index 1526353..8e28e1c 100644
+--- a/src/lib_json/CMakeLists.txt
++++ b/src/lib_json/CMakeLists.txt
+@@ -36,6 +36,7 @@ set(PUBLIC_HEADERS
+     ${JSONCPP_INCLUDE_DIR}/json/version.h
+     ${JSONCPP_INCLUDE_DIR}/json/writer.h
+     ${JSONCPP_INCLUDE_DIR}/json/assertions.h
++    ${JSONCPP_INCLUDE_DIR}/json/diff_merge.h
+ )
+ 
+ source_group("Public API" FILES ${PUBLIC_HEADERS})
+@@ -46,6 +47,7 @@ set(JSONCPP_SOURCES
+     json_valueiterator.inl
+     json_value.cpp
+     json_writer.cpp
++    json_diff_merge.cpp
+ )
+ 
+ # Install instructions for this target
+diff --git a/src/lib_json/json_diff_merge.cpp b/src/lib_json/json_diff_merge.cpp
+new file mode 100644
+index 0000000..19c9527
+--- /dev/null
++++ b/src/lib_json/json_diff_merge.cpp
+@@ -0,0 +1,43 @@
++#include <json/diff_merge.h>
++
++namespace Json {
++
++void applyMergePatch(Value& target, const Value& patch) {
++  if (!patch.isObject()) {
++    target = patch;
++    return;
++  }
++  if (!target.isObject()) {
++    target = Value(objectValue);
++  }
++  for (const String& key : patch.getMemberNames()) {
++    const Value& pval = patch[key];
++    if (pval.isNull()) {
++      target.removeMember(key);
++    } else {
++      applyMergePatch(target[key], pval);
++    }
++  }
++}
++
++Value computeMergePatch(const Value& source, const Value& target) {
++  if (!source.isObject() || !target.isObject()) {
++    return target;
++  }
++  Value patch(objectValue);
++  for (const String& key : source.getMemberNames()) {
++    if (!target.isMember(key)) {
++      patch[key] = Value(nullValue);
++    } else if (source[key] != target[key]) {
++      patch[key] = computeMergePatch(source[key], target[key]);
++    }
++  }
++  for (const String& key : target.getMemberNames()) {
++    if (!source.isMember(key)) {
++      patch[key] = target[key];
++    }
++  }
++  return patch;
++}
++
++} // namespace Json

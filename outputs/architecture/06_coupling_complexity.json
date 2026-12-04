@@ -1,0 +1,243 @@
+{
+  "coupling": [
+    {
+      "module": "click.core",
+      "fan_in": 3,
+      "fan_out": 11,
+      "instability": 0.786
+    },
+    {
+      "module": "click.utils",
+      "fan_in": 9,
+      "fan_out": 3,
+      "instability": 0.25
+    },
+    {
+      "module": "click",
+      "fan_in": 3,
+      "fan_out": 9,
+      "instability": 0.75
+    },
+    {
+      "module": "click.termui",
+      "fan_in": 3,
+      "fan_out": 7,
+      "instability": 0.7
+    },
+    {
+      "module": "click.exceptions",
+      "fan_in": 7,
+      "fan_out": 3,
+      "instability": 0.3
+    },
+    {
+      "module": "click._compat",
+      "fan_in": 9,
+      "fan_out": 1,
+      "instability": 0.1
+    },
+    {
+      "module": "click.types",
+      "fan_in": 3,
+      "fan_out": 4,
+      "instability": 0.571
+    },
+    {
+      "module": "click.parser",
+      "fan_in": 3,
+      "fan_out": 3,
+      "instability": 0.5
+    },
+    {
+      "module": "click.globals",
+      "fan_in": 6,
+      "fan_out": 0,
+      "instability": 0.0
+    },
+    {
+      "module": "click.formatting",
+      "fan_in": 3,
+      "fan_out": 3,
+      "instability": 0.5
+    },
+    {
+      "module": "click.testing",
+      "fan_in": 0,
+      "fan_out": 5,
+      "instability": 1.0
+    },
+    {
+      "module": "click.shell_completion",
+      "fan_in": 3,
+      "fan_out": 2,
+      "instability": 0.4
+    },
+    {
+      "module": "click.decorators",
+      "fan_in": 2,
+      "fan_out": 3,
+      "instability": 0.6
+    },
+    {
+      "module": "click._termui_impl",
+      "fan_in": 1,
+      "fan_out": 3,
+      "instability": 0.75
+    },
+    {
+      "module": "click._winconsole",
+      "fan_in": 1,
+      "fan_out": 1,
+      "instability": 0.5
+    },
+    {
+      "module": "click._utils",
+      "fan_in": 2,
+      "fan_out": 0,
+      "instability": 0.0
+    },
+    {
+      "module": "click._textwrap",
+      "fan_in": 1,
+      "fan_out": 1,
+      "instability": 0.5
+    }
+  ],
+  "complexity_hotspots": [
+    {
+      "module": "click.core",
+      "path": "src/click/core.py",
+      "loc": 3825,
+      "functions": 10,
+      "classes": 11,
+      "cyclomatic_complexity": 654,
+      "complexity_score": 7260
+    },
+    {
+      "module": "click.types",
+      "path": "src/click/types.py",
+      "loc": 1437,
+      "functions": 6,
+      "classes": 24,
+      "cyclomatic_complexity": 201,
+      "complexity_score": 2802
+    },
+    {
+      "module": "click._termui_impl",
+      "path": "src/click/_termui_impl.py",
+      "loc": 970,
+      "functions": 9,
+      "classes": 3,
+      "cyclomatic_complexity": 169,
+      "complexity_score": 1860
+    },
+    {
+      "module": "click.termui",
+      "path": "src/click/termui.py",
+      "loc": 1024,
+      "functions": 27,
+      "classes": 0,
+      "cyclomatic_complexity": 118,
+      "complexity_score": 1614
+    },
+    {
+      "module": "click.shell_completion",
+      "path": "src/click/shell_completion.py",
+      "loc": 796,
+      "functions": 13,
+      "classes": 7,
+      "cyclomatic_complexity": 88,
+      "complexity_score": 1341
+    },
+    {
+      "module": "click.testing",
+      "path": "src/click/testing.py",
+      "loc": 796,
+      "functions": 2,
+      "classes": 7,
+      "cyclomatic_complexity": 88,
+      "complexity_score": 1341
+    },
+    {
+      "module": "click._compat",
+      "path": "src/click/_compat.py",
+      "loc": 590,
+      "functions": 27,
+      "classes": 3,
+      "cyclomatic_complexity": 117,
+      "complexity_score": 1220
+    },
+    {
+      "module": "click.utils",
+      "path": "src/click/utils.py",
+      "loc": 676,
+      "functions": 13,
+      "classes": 3,
+      "cyclomatic_complexity": 88,
+      "complexity_score": 1161
+    },
+    {
+      "module": "click.parser",
+      "path": "src/click/parser.py",
+      "loc": 533,
+      "functions": 4,
+      "classes": 4,
+      "cyclomatic_complexity": 90,
+      "complexity_score": 1043
+    },
+    {
+      "module": "click.decorators",
+      "path": "src/click/decorators.py",
+      "loc": 625,
+      "functions": 22,
+      "classes": 0,
+      "cyclomatic_complexity": 70,
+      "complexity_score": 975
+    },
+    {
+      "module": "click.exceptions",
+      "path": "src/click/exceptions.py",
+      "loc": 378,
+      "functions": 2,
+      "classes": 12,
+      "cyclomatic_complexity": 60,
+      "complexity_score": 858
+    },
+    {
+      "module": "click.formatting",
+      "path": "src/click/formatting.py",
+      "loc": 320,
+      "functions": 4,
+      "classes": 1,
+      "cyclomatic_complexity": 48,
+      "complexity_score": 575
+    },
+    {
+      "module": "click._winconsole",
+      "path": "src/click/_winconsole.py",
+      "loc": 292,
+      "functions": 5,
+      "classes": 4,
+      "cyclomatic_complexity": 40,
+      "complexity_score": 552
+    },
+    {
+      "module": "click._textwrap",
+      "path": "src/click/_textwrap.py",
+      "loc": 188,
+      "functions": 1,
+      "classes": 1,
+      "cyclomatic_complexity": 43,
+      "complexity_score": 418
+    },
+    {
+      "module": "click",
+      "path": "src/click/__init__.py",
+      "loc": 144,
+      "functions": 1,
+      "classes": 0,
+      "cyclomatic_complexity": 8,
+      "complexity_score": 184
+    }
+  ]
+}

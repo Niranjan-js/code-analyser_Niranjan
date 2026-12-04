@@ -1,0 +1,3 @@
+[
+  "/tests/feature_tests/test_zod_005_feature.test.ts::redactSensitiveFields masks sensitive descriptions, arrays, and key names without mutating input"
+]

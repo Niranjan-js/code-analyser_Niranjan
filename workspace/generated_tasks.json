@@ -1,0 +1,315 @@
+[
+  {
+    "task_id": "CLICK-001",
+    "title": "Environment Variable Precedence Profiles",
+    "description": "Click currently supports binding environment variable names to parameters via `envvar` and `Context.auto_envvar_prefix`, but has no profile-aware lookup layer that lets a single environment selector (such as `MYAPP_PROFILE=production`) prioritize profile-prefixed environment variables over unprefixed defaults.\n\nImplement `click.precedence.PrecedenceProfile` (also exported as `click.PrecedenceProfile`) and integrate it with `click.Context` and `click.Option` / `click.Parameter`:\n  - `PrecedenceProfile(profile_env_var='MYAPP_PROFILE', prefix_separator='_', profile=None)` resolves `{ACTIVE_PROFILE}_{ENVVAR}` before falling back to `{ENVVAR}`.\n  - `Context` accepts `precedence_profile` (also via `context_settings`), inherits it in subcontexts, and records `ctx.meta['precedence_profile']` when an active profile is present.\n  - `Option.resolve_envvar_value` and `Parameter.resolve_envvar_value` consult the active profile for both explicit `envvar` and `auto_envvar_prefix` variables, supporting single values, `multiple=True`, and boolean flags.",
+    "feature_area": "option / environment variable resolution",
+    "extension_point": "click.core.Option",
+    "acceptance_criteria": [
+      "Setting MYAPP_PROFILE=production causes PRODUCTION_PORT to take precedence over PORT",
+      "Active profile name is stored in ctx.meta['precedence_profile']",
+      "Falls back to unprefixed envvar when profile-prefixed variable is absent or empty",
+      "Works across CliRunner invocations with auto_envvar_prefix, multiple=True, and flag options"
+    ],
+    "test_strategy": "Use Click's CliRunner and monkeypatch.setenv to test profile precedence, fallback, auto_envvar_prefix, multi-value options, boolean flags, and ctx.meta['precedence_profile'].",
+    "novelty_evidence": [
+      "Target modules ['src/click/precedence.py'] do not exist in baseline",
+      "Symbols ['PrecedenceProfile', 'get_active_profile', 'set_active_profile'] absent from production AST",
+      "Extension hook signatures [('Context', 'precedence_profile'), ('Option', 'resolve_profile')] absent from target classes",
+      "Keywords ['PrecedenceProfile', 'precedence_profile', 'MYAPP_PROFILE'] absent across 17 source files",
+      "Test functions ['test_precedence_profile_cli_override_and_ctx_meta', 'test_precedence_profile_fallback_to_base_envvar', 'test_precedence_profile_auto_envvar_and_multivalue_flag', 'test_precedence_profile_inactive_and_singleton'] absent across 59 test files"
+    ],
+    "difficulty": "medium",
+    "estimated_loc": 115,
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "repo_url": "https://github.com/pallets/click.git",
+    "fail_to_pass_tests": [
+      "test_precedence_profile_cli_override_and_ctx_meta",
+      "test_precedence_profile_fallback_to_base_envvar",
+      "test_precedence_profile_auto_envvar_and_multivalue_flag",
+      "test_precedence_profile_inactive_and_singleton"
+    ],
+    "pass_to_pass_tests": [],
+    "archify_grounding": {
+      "file_path": "src/click/core.py",
+      "lineno": 2891,
+      "hook_methods": [
+        "resolve_envvar_value",
+        "consume_value",
+        "process_value"
+      ],
+      "init_params": [
+        "self",
+        "param_decls",
+        "show_default",
+        "prompt",
+        "confirmation_prompt",
+        "prompt_required",
+        "hide_input",
+        "is_flag",
+        "flag_value",
+        "multiple",
+        "count",
+        "allow_from_autoenv",
+        "type",
+        "help",
+        "hidden",
+        "show_choices",
+        "show_envvar",
+        "deprecated",
+        "**attrs"
+      ],
+      "llm_adapter": "deterministic-offline"
+    }
+  },
+  {
+    "task_id": "CLICK-002",
+    "title": "Reusable Command Configuration Presets",
+    "description": "Click provides `@click.option` and `@click.argument` decorators to attach parameters to individual commands, and `CommandCollection` to merge whole subcommands, but offers no built-in registry and decorator mechanism for capturing a named bundle of parameters and applying cloned copies across multiple commands.\n\nImplement `click.presets` (re-exporting `Preset`, `PresetConflictError`, `preset`, and `apply_preset` at the top-level `click` namespace and `click.decorators`):\n  - `@click.preset(name)` captures parameters attached to a stub callable into a named `Preset` instance.\n  - `@click.apply_preset(name)` attaches fresh cloned parameter instances to a decorated command callback or `Command`, and `apply_preset(cmd, name)` attaches them directly to an existing `Command` instance.\n  - Applying the same preset twice to one command or registering duplicate preset names raises `PresetConflictError`.",
+    "feature_area": "decorator / command composition",
+    "extension_point": "click.decorators",
+    "acceptance_criteria": [
+      "@click.preset('auth') captures options and arguments from a stub function",
+      "@click.apply_preset('auth') applies independent cloned options to multiple commands",
+      "Preset options appear in --help output and parse values via CliRunner",
+      "apply_preset(cmd, 'auth') attaches preset options to an already-created Command",
+      "Applying a preset twice to the same command or registering duplicate names raises PresetConflictError"
+    ],
+    "test_strategy": "Define presets with @click.preset, apply them to multiple @click.command targets, verify --help rendering, parameter isolation across commands, and PresetConflictError.",
+    "novelty_evidence": [
+      "Target modules ['src/click/presets.py'] do not exist in baseline",
+      "Symbols ['Preset', 'PresetConflictError', 'preset', 'apply_preset'] absent from production AST",
+      "Extension hook signatures [('Command', 'apply_preset')] absent from target classes",
+      "Keywords ['PresetConflictError', 'apply_preset', 'clear_registry'] absent across 17 source files",
+      "Test functions ['test_preset_decorator_and_multi_command_reuse', 'test_preset_options_appear_in_help_and_direct_apply', 'test_preset_conflict_on_duplicate_apply_and_name'] absent across 59 test files"
+    ],
+    "difficulty": "medium",
+    "estimated_loc": 125,
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "repo_url": "https://github.com/pallets/click.git",
+    "fail_to_pass_tests": [
+      "test_preset_decorator_and_multi_command_reuse",
+      "test_preset_options_appear_in_help_and_direct_apply",
+      "test_preset_conflict_on_duplicate_apply_and_name"
+    ],
+    "pass_to_pass_tests": [],
+    "archify_grounding": {
+      "file_path": "src/click/decorators.py",
+      "lineno": 1,
+      "hook_methods": [
+        "pass_context",
+        "pass_obj",
+        "make_pass_decorator",
+        "pass_meta_key",
+        "command",
+        "command",
+        "command",
+        "command",
+        "command",
+        "group",
+        "group",
+        "group",
+        "group",
+        "group",
+        "argument",
+        "option",
+        "confirmation_option",
+        "password_option",
+        "version_option",
+        "custom_version_option",
+        "help_option"
+      ],
+      "init_params": [],
+      "llm_adapter": "deterministic-offline"
+    }
+  },
+  {
+    "task_id": "CLICK-003",
+    "title": "Structured Command Invocation Metadata",
+    "description": "Click tracks individual parameter sources internally via `ParameterSource` and stores only `info_name` on `Context`, without producing a structured, serializable record of each command invocation and parent-child subcommand lineage.\n\nImplement `click.invocation.InvocationRecord` (exported as `click.InvocationRecord`) and integrate it into `Context` and `Command.parse_args`:\n  - Every `Context` initializes `ctx.invocation_record` with `command_name`, UTC `invocation_time`, `pid`, unique UUID4 `invocation_id`, and `parent_invocation_id` linked automatically to `parent.invocation_record.invocation_id`.\n  - After parameter parsing in `Command.parse_args`, `ctx.invocation_record.invoked_params` maps each parsed parameter name to its normalized source ('cli', 'env', 'default', 'default_map', or 'prompt').\n  - `InvocationRecord.to_dict()` produces a JSON-serializable summary dictionary.",
+    "feature_area": "context / invocation tracing",
+    "extension_point": "click.core.Context",
+    "acceptance_criteria": [
+      "ctx.invocation_record is an InvocationRecord attached during Context creation",
+      "invoked_params accurately reflects 'cli', 'env', and 'default' sources after parsing",
+      "invocation_time is a timezone-aware UTC datetime and invocation_id is a valid UUID4 string",
+      "Nested subcommand contexts link parent_invocation_id to their parent context's invocation_id",
+      "record_param rejects invalid source names and to_dict() returns JSON-serializable output"
+    ],
+    "test_strategy": "Invoke standalone commands and nested Group subcommands via CliRunner with CLI args, environment variables, and defaults, inspecting ctx.invocation_record.",
+    "novelty_evidence": [
+      "Target modules ['src/click/invocation.py'] do not exist in baseline",
+      "Symbols ['InvocationRecord'] absent from production AST",
+      "Extension hook signatures [('Context', 'invocation_record')] absent from target classes",
+      "Keywords ['InvocationRecord', 'invocation_record', 'parent_invocation_id'] absent across 17 source files",
+      "Test functions ['test_invocation_record_sources_cli_env_default', 'test_invocation_record_nested_group_lineage', 'test_invocation_record_serialization_and_validation'] absent across 59 test files"
+    ],
+    "difficulty": "medium",
+    "estimated_loc": 110,
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "repo_url": "https://github.com/pallets/click.git",
+    "fail_to_pass_tests": [
+      "test_invocation_record_sources_cli_env_default",
+      "test_invocation_record_nested_group_lineage",
+      "test_invocation_record_serialization_and_validation"
+    ],
+    "pass_to_pass_tests": [],
+    "archify_grounding": {
+      "file_path": "src/click/core.py",
+      "lineno": 213,
+      "hook_methods": [
+        "get_help",
+        "invoke",
+        "invoke",
+        "invoke"
+      ],
+      "init_params": [
+        "self",
+        "command",
+        "parent",
+        "info_name",
+        "obj",
+        "auto_envvar_prefix",
+        "default_map",
+        "terminal_width",
+        "max_content_width",
+        "resilient_parsing",
+        "allow_extra_args",
+        "allow_interspersed_args",
+        "ignore_unknown_options",
+        "help_option_names",
+        "token_normalize_func",
+        "color",
+        "show_default"
+      ],
+      "llm_adapter": "deterministic-offline"
+    }
+  },
+  {
+    "task_id": "CLICK-004",
+    "title": "Configurable Argument Normalization Hooks",
+    "description": "Click's `Context.token_normalize_func` normalizes option names, command names, and Choice keys, but Click provides no built-in per-parameter value normalization hook that transforms raw string input before `ParamType` conversion.\n\nImplement `click.normalizers` (exported as `click.normalizers`) and wire a `normalizer` parameter into `Parameter`, `Option`, and `Argument`:\n  - `click.normalizers` provides `strip`, `lower`, `upper`, `slugify`, and `chain(*fns)`.\n  - `Parameter(normalizer=...)` accepts a callable `str -> str` (forwarded by `Option` and `Argument`).\n  - In `Parameter.type_cast_value`, raw string values are normalized BEFORE `self.type` conversion runs (including `nargs > 1`, `nargs == -1`, and `multiple=True`).",
+    "feature_area": "type system / argument value processing",
+    "extension_point": "click.core.Parameter",
+    "acceptance_criteria": [
+      "click.option('--name', normalizer=click.normalizers.strip) strips input whitespace",
+      "Normalizer runs before type conversion so click.INT parses '  42  ' into integer 42",
+      "click.argument('slug', normalizer=chain(strip, slugify)) normalizes positional arguments",
+      "Supports multiple=True and nargs > 1 parameter values",
+      "click.normalizers provides strip, lower, upper, slugify, and chain helpers"
+    ],
+    "test_strategy": "Invoke Click commands via CliRunner passing padded/mixed-case options, integer options, arguments, nargs>1, and multiple=True options with normalizer hooks.",
+    "novelty_evidence": [
+      "Target modules ['src/click/normalizers.py'] do not exist in baseline",
+      "Symbols ['slugify', 'chain_normalizers'] absent from production AST",
+      "Extension hook signatures [('Parameter', 'normalizer'), ('Option', 'normalizer'), ('Argument', 'normalizer')] absent from target classes",
+      "Keywords ['click.normalizers', '_normalize_raw_value'] absent across 17 source files",
+      "Test functions ['test_option_normalizer_before_type_conversion', 'test_argument_normalizer_and_slugify', 'test_normalizer_with_multiple_and_nargs', 'test_builtin_normalizer_functions'] absent across 59 test files"
+    ],
+    "difficulty": "easy",
+    "estimated_loc": 95,
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "repo_url": "https://github.com/pallets/click.git",
+    "fail_to_pass_tests": [
+      "test_option_normalizer_before_type_conversion",
+      "test_argument_normalizer_and_slugify",
+      "test_normalizer_with_multiple_and_nargs",
+      "test_builtin_normalizer_functions"
+    ],
+    "pass_to_pass_tests": [],
+    "archify_grounding": {
+      "file_path": "src/click/core.py",
+      "lineno": 2209,
+      "hook_methods": [
+        "consume_value",
+        "type_cast_value",
+        "process_value",
+        "resolve_envvar_value",
+        "handle_parse_result"
+      ],
+      "init_params": [
+        "self",
+        "param_decls",
+        "type",
+        "required",
+        "default",
+        "callback",
+        "nargs",
+        "multiple",
+        "metavar",
+        "expose_value",
+        "is_eager",
+        "envvar",
+        "shell_complete",
+        "deprecated",
+        "help"
+      ],
+      "llm_adapter": "deterministic-offline"
+    }
+  },
+  {
+    "task_id": "CLICK-005",
+    "title": "Command Execution Lifecycle Hooks",
+    "description": "`click.Group` supports `result_callback` for post-processing group results, but `click.Command` provides no general pre-execution and post-execution lifecycle hook API for individual commands.\n\nImplement `before_invoke` and `after_invoke` lifecycle hooks directly on `click.Command` (alongside a helper module `click.hooks`):\n  - `Command.__init__` initializes isolated `before_hooks` and `after_hooks` lists.\n  - `@cmd.before_invoke` and `@cmd.after_invoke` register callbacks taking `(ctx: Context)`.\n  - `Command.invoke` runs `before_hooks` in registration order prior to the command callback; raising an exception in a `before_invoke` hook raises `click.Abort` and skips the command callback.\n  - `after_hooks` always execute in registration order in a `finally` block even when the command callback raises an exception.",
+    "feature_area": "command lifecycle / extensibility",
+    "extension_point": "click.core.Command",
+    "acceptance_criteria": [
+      "@cmd.before_invoke executes before cmd's callback and receives the active Context",
+      "@cmd.after_invoke executes after cmd's callback, including when the callback raises",
+      "Multiple before_invoke and after_invoke hooks execute strictly in registration order",
+      "Raising an exception inside a before_invoke hook raises click.Abort and skips the callback",
+      "Hooks registered on one Command instance do not leak into other Command instances"
+    ],
+    "test_strategy": "Invoke decorated commands via CliRunner recording hook/callback order, exception handling, abort behavior, and multi-command isolation.",
+    "novelty_evidence": [
+      "Target modules ['src/click/hooks.py'] do not exist in baseline",
+      "Symbols ['before_invoke', 'after_invoke'] absent from production AST",
+      "Extension hook signatures [('Command', 'before_invoke'), ('Command', 'after_invoke'), ('Command', 'before_hooks'), ('Command', 'after_hooks')] absent from target classes",
+      "Keywords ['before_invoke', 'after_invoke', 'before_hooks', 'after_hooks'] absent across 17 source files",
+      "Test functions ['test_before_and_after_invoke_execution_order', 'test_after_invoke_runs_when_callback_raises', 'test_before_invoke_exception_aborts_and_skips_callback', 'test_command_hooks_isolated_between_commands'] absent across 59 test files"
+    ],
+    "difficulty": "hard",
+    "estimated_loc": 110,
+    "base_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "repo_url": "https://github.com/pallets/click.git",
+    "fail_to_pass_tests": [
+      "test_before_and_after_invoke_execution_order",
+      "test_after_invoke_runs_when_callback_raises",
+      "test_before_invoke_exception_aborts_and_skips_callback",
+      "test_command_hooks_isolated_between_commands"
+    ],
+    "pass_to_pass_tests": [],
+    "archify_grounding": {
+      "file_path": "src/click/core.py",
+      "lineno": 960,
+      "hook_methods": [
+        "get_params",
+        "format_usage",
+        "make_parser",
+        "get_help",
+        "make_context",
+        "parse_args",
+        "invoke",
+        "main",
+        "main",
+        "main"
+      ],
+      "init_params": [
+        "self",
+        "name",
+        "context_settings",
+        "callback",
+        "params",
+        "help",
+        "epilog",
+        "short_help",
+        "options_metavar",
+        "add_help_option",
+        "no_args_is_help",
+        "hidden",
+        "deprecated"
+      ],
+      "llm_adapter": "deterministic-offline"
+    }
+  }
+]

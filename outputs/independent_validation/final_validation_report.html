@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>NIRAN TASKFORGE AI — Independent Ground Truth Validation Report</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 1120px; margin: 32px auto; padding: 0 20px; color: #1f1718; background: #fff8f7; }
+  h1 { color: #95002A; margin-bottom: 4px; }
+  h2 { color: #006A61; margin: 24px 0 8px; border-bottom: 1px solid #e3bdbf; padding-bottom: 4px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 16px 0; }
+  .kpi { background: #fff; border: 1px solid #e3bdbf; padding: 12px; border-radius: 3px; text-align: center; }
+  .kpi .val { font-size: 24px; font-weight: 700; color: #95002A; }
+  .kpi .lbl { font-size: 12px; color: #5b4041; }
+  table { width: 100%; border-collapse: collapse; background: #fff; margin: 10px 0; font-size: 13px; }
+  th { background: #95002A; color: #fff; padding: 8px; text-align: left; }
+  td { padding: 7px 8px; border-bottom: 1px solid #f0d3d4; }
+  code { background: #fff0f0; padding: 1px 4px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<h1>NIRAN TASKFORGE AI — Independent Ground Truth Validation Report</h1>
+<p><strong>Timestamp:</strong> 2026-12-04T08:51:31Z &nbsp;|&nbsp;
+<strong>Version:</strong> 1.0.0 &nbsp;|&nbsp;
+<strong>Click Baseline SHA:</strong> <code>cf19179e8e2fd54c601378cec9e0d21bb12b6fb1</code> &nbsp;|&nbsp;
+<strong>Checklist:</strong> <strong>14/15 verified</strong></p>
+
+<h2>1. Overall Security Detection Performance (60 Labelled Fixtures)</h2>
+<div class="kpi-row">
+  <div class="kpi"><div class="val">100.00%</div><div class="lbl">Precision (TP=30, FP=0)</div></div>
+  <div class="kpi"><div class="val">100.00%</div><div class="lbl">Recall (FN=0)</div></div>
+  <div class="kpi"><div class="val">100.00%</div><div class="lbl">F1-Score</div></div>
+  <div class="kpi"><div class="val">100.00%</div><div class="lbl">Accuracy (TN=30)</div></div>
+  <div class="kpi"><div class="val">14/15</div><div class="lbl">Acceptance Checklist</div></div>
+</div>
+
+<h2>2. Per-Category Detection Breakdown</h2>
+<table>
+  <tr><th>Category</th><th>TP</th><th>FP</th><th>FN</th><th>TN</th><th>Precision</th><th>Recall</th><th>F1</th><th>Accuracy</th></tr>
+  <tr><td><code>hardcoded_secret</code></td><td>10</td><td>0</td><td>0</td><td>50</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>100.00%</td></tr><tr><td><code>dynamic_code_execution</code></td><td>11</td><td>0</td><td>0</td><td>49</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>100.00%</td></tr><tr><td><code>unsafe_deserialization</code></td><td>11</td><td>0</td><td>0</td><td>49</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>100.00%</td></tr><tr><td><code>command_injection</code></td><td>14</td><td>0</td><td>0</td><td>46</td><td>100.00%</td><td>100.00%</td><td>100.00%</td><td>100.00%</td></tr>
+</table>
+
+<h2>3. False Positives Observed (0)</h2>
+<table><tr><th>Case ID</th><th>File</th><th>Details</th></tr><tr><td colspan='3'>None</td></tr></table>
+
+<h2>4. False Negatives Observed (0)</h2>
+<table><tr><th>Case ID</th><th>File</th><th>Details</th></tr><tr><td colspan='3'>None</td></tr></table>
+
+<h2>5. Independent Validation Checklist (14/15)</h2>
+<table><tr><th>#</th><th>Area</th><th>Requirement</th><th>Status</th></tr><tr><td>1</td><td>Repository Intelligence</td><td>AST extraction independently verified</td><td style='color:#15803D;font-weight:600'>VERIFIED</td></tr><tr><td>2</td><td>Repository Intelligence</td><td>Dependency graph manually verified</td><td style='color:#15803D;font-weight:600'>VERIFIED</td></tr><tr><td>3</td><td>Security</td><td>STRIDE &amp; code findings checked against 60 ground-truth fixtures</td><td style='color:#15803D;font-weight:600'>VERIFIED</td></tr><tr><td>4</td><td>Security</td><td>Precision, recall and F1 calculated (overall &amp; per-category)</td><td style='color:#15803D;font-weight:600'>VERIFIED</td></tr><tr><td>5</td><td>Security</td><td>False-positive and false-negative analysis completed</td><td style='color:#15803D;font-weight:600'>VERIFIED</td></tr><tr><td>6</td><td>Task Generation</td><td>Five tasks reviewed for genuine novelty &amp; zero solution leakage</td><td style='color:#15803D;font-weight:600'>VERIFIED</td></tr><tr><td>7</td><td>Reference Engine</td><td>All five patches reproduced from clean checkouts</td><td style='color:#15803D;font-weight:600'>VERIFIED</td></tr><tr><td>8</td><td>Testing</td><td>NOP and ORACLE independently reproduced</td><td style='color:#15803D;font-weight:600'>VERIFIED</td></tr><tr><td>9</td><td>Testing</td><td>5-class mutation tests &amp; Click 23-mutant audit completed</td><td style='color:#15803D;font-weight:600'>VERIFIED</td></tr><tr><td>10</td><td>Packaging</td><td>Five Harbor packages pass schema &amp; lint checks (0 findings)</td><td style='color:#15803D;font-weight:600'>VERIFIED</td></tr><tr><td>11</td><td>Packaging</td><td>Five Harbor packages executed in live Docker containers</td><td style='color:#B45309;font-weight:600'>PENDING / NOT VERIFIED</td></tr><tr><td>12</td><td>Workbench</td><td>Web API security &amp; failure-mode tests independently completed</td><td style='color:#15803D;font-weight:600'>VERIFIED</td></tr><tr><td>13</td><td>Red-Team &amp; Cross-Repo</td><td>Advanced red-team exploits &amp; Click/Zod/JsonCpp generalization verified</td><td style='color:#15803D;font-weight:600'>VERIFIED</td></tr><tr><td>14</td><td>External Holdout</td><td>Frozen 36-case holdout &amp; adversarial security evaluation + FP/FN audit</td><td style='color:#15803D;font-weight:600'>VERIFIED</td></tr><tr><td>15</td><td>Compiler Security Analysis</td><td>Unseen 18-case Holdout-v2 (TS/C++ string masking, PY dataflow, ZIP hardening)</td><td style='color:#15803D;font-weight:600'>VERIFIED</td></tr></table>
+</body></html>
