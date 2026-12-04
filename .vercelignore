@@ -1,0 +1,27 @@
+.git/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Exclude test suites, docs/screenshots, and heavy offline bundles from Vercel serverless slug
+tests/
+validation/
+scripts/
+docs/
+outputs/harbor_submission_bundle/
+outputs/logs/
+outputs/independent_validation/
+outputs/final_benchmark/
+
+# Exclude cloned upstream repos & runtime user dirs
+workspace/click/
+workspace/uploads/
+workspace/api_keys.json
+workspace/analysis_history.json
+workspace_demos/zod/zod/
+workspace_demos/jsoncpp/jsoncpp/
+**/node_modules/

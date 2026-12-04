@@ -407,3 +407,45 @@ class TestMultiRepoWebAPIs:
         assert web_server._detect_docker_running() is False
         assert web_server._detect_docker_running() is False
         assert calls["n"] == 1
+
+
+class TestVercelServerlessEntrypoint:
+    def test_root_main_asgi_app_and_vercel_readonly_mode(self, monkeypatch, tmp_path: Path):
+        import importlib
+        import sys
+
+        if str(PROJECT_ROOT) not in sys.path:
+            sys.path.insert(0, str(PROJECT_ROOT))
+        entry = importlib.import_module("main")
+        main_client = TestClient(entry.app)
+
+        assert main_client.get("/").status_code == 200
+        assert main_client.get("/api/health").json()["status"] == "ok"
+        assert main_client.get("/api/dashboard", params={"repo": "zod"}).json()["selected_repo"] == "zod"
+
+        # Verify VERCEL=1 avoids writing to project_root/workspace and safely blocks CLI jobs
+        monkeypatch.setenv("VERCEL", "1")
+        monkeypatch.setattr("tempfile.gettempdir", lambda: str(tmp_path))
+        ro_ws = tmp_path / "ro_ws"
+        ro_ws.mkdir()
+        vercel_app = create_app(
+            project_root=PROJECT_ROOT,
+            workspace=ro_ws,
+            output_dir=PROJECT_ROOT / "outputs",
+        )
+        v_client = TestClient(vercel_app)
+        h = v_client.get("/api/health")
+        assert h.status_code == 200
+        assert h.json()["docker_running"] is False
+
+        m = v_client.post(
+            "/api/analyze/manual",
+            json={"filename": "sample.py", "code": "import os\nos.system('id')\n"},
+        )
+        assert m.status_code == 200
+        assert not (ro_ws / "analysis_history.json").exists()
+        assert (tmp_path / "taskforge_runtime" / "analysis_history.json").is_file()
+
+        j = v_client.post("/api/jobs/run", json={"action": "run", "repo": "click"})
+        assert j.status_code == 400
+        assert "serverless" in j.json()["detail"].lower()

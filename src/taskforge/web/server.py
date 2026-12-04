@@ -70,6 +70,8 @@ _DOCKER_CHECK_TTL_SECONDS = 30.0
 
 def _detect_docker_running(force: bool = False) -> bool:
     global _DOCKER_CHECK_CACHE
+    if os.environ.get("VERCEL"):
+        return False
     now = time.monotonic()
     with _DOCKER_CHECK_LOCK:
         if (
@@ -232,6 +234,14 @@ class PipelineJobManager:
             ]
 
     def start(self, req: JobTriggerRequest) -> PipelineJob:
+        if os.environ.get("VERCEL"):
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "Live CLI pipeline execution is unavailable on read-only serverless deployments. "
+                    "Pre-computed Click, Zod, and JsonCpp artifacts are loaded automatically."
+                ),
+            )
         action = req.action.strip().lower()
         if action not in {"run", "prepare", "analyze", "validate"}:
             raise HTTPException(status_code=400, detail=f"Unsupported action: {action!r}")
@@ -412,7 +422,7 @@ def create_app(
     if static_dir.is_dir():
         app.mount("/static", StaticFiles(directory=str(static_dir)), name="static")
 
-    if not os.environ.get("PYTEST_CURRENT_TEST"):
+    if not os.environ.get("PYTEST_CURRENT_TEST") and not os.environ.get("VERCEL"):
         threading.Thread(target=_detect_docker_running, daemon=True).start()
 
     def _repo_dirs(repo: Optional[str]) -> tuple[Path, Path, str]:
@@ -836,9 +846,23 @@ def create_app(
         return StreamingResponse(_events(), media_type="text/event-stream")
 
     # ------------------------------------------------------------------ #
-    # KEY STORE — in-memory + persisted to workspace/api_keys.json        #
+    # RUNTIME STORAGE — falls back cleanly to tempdir on read-only FS    #
     # ------------------------------------------------------------------ #
-    _keys_file = ws / "api_keys.json"
+    _runtime_dir = ws
+    if os.environ.get("VERCEL"):
+        _runtime_dir = (Path(tempfile.gettempdir()) / "taskforge_runtime").resolve()
+        _runtime_dir.mkdir(parents=True, exist_ok=True)
+    else:
+        try:
+            (_runtime_dir / "uploads").mkdir(parents=True, exist_ok=True)
+        except OSError:
+            _runtime_dir = (Path(tempfile.gettempdir()) / "taskforge_runtime").resolve()
+            _runtime_dir.mkdir(parents=True, exist_ok=True)
+
+    # ------------------------------------------------------------------ #
+    # KEY STORE — in-memory + persisted to api_keys.json                 #
+    # ------------------------------------------------------------------ #
+    _keys_file = _runtime_dir / "api_keys.json"
     _keys_lock = threading.Lock()
 
     def _load_keys() -> dict[str, Any]:
@@ -850,6 +874,7 @@ def create_app(
         return {}
 
     def _save_keys(data: dict[str, Any]) -> None:
+        _keys_file.parent.mkdir(parents=True, exist_ok=True)
         _keys_file.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
     def _mask(key: str) -> str:
@@ -860,7 +885,7 @@ def create_app(
     # ------------------------------------------------------------------ #
     # HISTORY STORE                                                        #
     # ------------------------------------------------------------------ #
-    _history_file = ws / "analysis_history.json"
+    _history_file = _runtime_dir / "analysis_history.json"
     _history_lock = threading.Lock()
 
     def _load_history() -> list[dict[str, Any]]:
@@ -876,12 +901,13 @@ def create_app(
             hist = _load_history()
             hist.insert(0, entry)
             hist = hist[:100]  # Keep last 100
+            _history_file.parent.mkdir(parents=True, exist_ok=True)
             _history_file.write_text(json.dumps(hist, indent=2), encoding="utf-8")
 
     # ------------------------------------------------------------------ #
     # UPLOAD DIR                                                           #
     # ------------------------------------------------------------------ #
-    _upload_dir = ws / "uploads"
+    _upload_dir = _runtime_dir / "uploads"
     _upload_dir.mkdir(parents=True, exist_ok=True)
 
     # ------------------------------------------------------------------ #
