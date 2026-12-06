@@ -12,6 +12,7 @@ tests/
 validation/
 scripts/
 docs/
+outputs/deliverables/
 outputs/harbor_submission_bundle/
 outputs/logs/
 outputs/independent_validation/

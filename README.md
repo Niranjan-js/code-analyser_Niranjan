@@ -1,8 +1,19 @@
 # NIRAN TASKFORGE AI — Architecture Intelligence Edition
 
-**Innodata AI Hackathon | Track 1 — Coding Task Factory (`v1.0.0`)**
+**Innodata AI Hackathon | Track 1 — Coding Task Factory (`v1.0.0`)** · **Live Web Workbench:** [nirancodeanalyser.vercel.app](https://nirancodeanalyser.vercel.app)
 
 An automated, multi-language coding benchmark factory, architecture explorer, and security intelligence platform combining **Repository Intelligence**, **Archify Architecture Analysis**, **6-Layer Novelty Verification**, **Isolated Git Worktree Reference Patching**, **AST/Code Mutation Testing**, **Harbor v0.25.x Packaging**, **Blind Agent Evaluation**, and **Hardened Static Security Scanning**.
+
+---
+
+## Deliverables & Media (`outputs/deliverables/`)
+
+| Deliverable | Format | Highlights | Location |
+|---|---|---|---|
+| **Localhost Full Walkthrough Video (English Audio)** | MP4 (`1440x900`, H.264 + AAC) | `01:55.96` guided voiceover across `P1`–`P7`, Click/Zod/JsonCpp switching, manual code scanner, console & theme toggle | [NIRAN_TASKFORGE_AI_Localhost_Demo.mp4](outputs/deliverables/NIRAN_TASKFORGE_AI_Localhost_Demo.mp4) |
+| **Presentation Deck** | PPTX / PDF (`12` slides) | Executive Sharp Blueprint slides with charts, UI captures, `15`-task matrix, security & deployment | [PPTX](outputs/deliverables/NIRAN_TASKFORGE_AI_Presentation.pptx) · [PDF](outputs/deliverables/NIRAN_TASKFORGE_AI_Presentation.pdf) |
+| **Technical Engineering Specification** | DOCX / PDF (`11` pages) | Full module inventory, repository intelligence, Harbor `v1.4` spec, holdout audits & CLI runbook | [DOCX](outputs/deliverables/NIRAN_TASKFORGE_AI_Technical_Documentation.docx) · [PDF](outputs/deliverables/NIRAN_TASKFORGE_AI_Technical_Documentation.pdf) |
+| **IEEE Conference Research Paper** | DOCX / PDF (`4` pages) | Two-column IEEEtran paper (`Abstract`, `I.`–`VII.`, `TABLE I`–`III`, `Fig. 1`–`4`, `References`) | [DOCX](outputs/deliverables/NIRAN_TASKFORGE_AI_IEEE_Paper.docx) · [PDF](outputs/deliverables/NIRAN_TASKFORGE_AI_IEEE_Paper.pdf) |
 
 ---
 
@@ -92,7 +103,8 @@ Evaluating AI coding assistants on toy snippets fails to measure real software e
 - `src/taskforge/` — Core modules (`repository_intelligence/`, `archify_engine/`, `task_generation/`, `reference_engine/`, `testing_engine/`, `harbor_engine/`, `eval_engine/`, `web/`, `utils/`, `cli.py`)
 - `archify/` — Archify diagram & diagnostic templates/helpers
 - `config/factory.toml` — Repository definitions, validation thresholds, and Harbor timeouts
-- `docs/` — [Architecture documentation](docs/architecture.md) and captured [UI screenshots](docs/screenshots/)
+- `docs/` — [Architecture documentation](docs/architecture.md), high-resolution benchmark figures ([`docs/figures/`](docs/figures/)), and captured [UI screenshots](docs/screenshots/)
+- `outputs/deliverables/` — Full walkthrough MP4 video with English audio, 12-slide presentation (`.pptx`/`.pdf`), 11-page technical documentation (`.docx`/`.pdf`), and 4-page IEEE two-column paper (`.docx`/`.pdf`)
 - `outputs/` — Verified architecture deliverables, 15 Harbor packages, portable submission bundle, independent clean audits, eval leaderboards, security holdout reports, and `outputs/final_benchmark/BENCHMARK_REPORT.md`
 - `workspace/` & `workspace_demos/` — Generated diffs, feature tests, and JSON inspection artifacts (upstream git clones excluded via `.gitignore` and recreated automatically by `taskforge prepare`/`run`)
 - `tests/` & `validation/` — Automated unit, web API, eval harness, red-team, cross-repo, holdout, and reproducibility tests
@@ -140,3 +152,11 @@ bash outputs/harbor_submission_bundle/verify_in_docker.sh outputs/harbor_submiss
 ```
 
 > **Honest Scope Note:** All 15 Harbor `schema_version = "1.4"` packages pass `Task()` / `harbor.lint.lint_task()` (`lint_findings=0`) and isolated git-worktree NOP/ORACLE & mutation gates. Live container execution (`harbor run`) requires an active Docker daemon (`PENDING_HOST_DOCKER` on hosts where Docker Desktop / WSL2 is stopped). See [BENCHMARK_REPORT.md](outputs/final_benchmark/BENCHMARK_REPORT.md) for full details.
+
+---
+
+## Architecture & Benchmark Figures
+
+| System Architecture Pipeline | Verification & Blind Leaderboard | Security Detection Benchmarks |
+|---|---|---|
+| ![Architecture Pipeline](docs/figures/fig1_architecture_pipeline.png) | ![Multi-Repo & Leaderboard](docs/figures/fig2_multirepo_eval_mutation.png) | ![Security Benchmarks](docs/figures/fig3_security_benchmarks.png) |
